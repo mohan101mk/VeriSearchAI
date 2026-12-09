@@ -57,7 +57,7 @@ _THINKING: Final[dict[ThinkingLevel, types.ThinkingLevel | None]] = {
     "high": types.ThinkingLevel.HIGH,
 }
 
-OVERLOAD_COOLDOWN_S = 120.0
+OVERLOAD_COOLDOWN_S = 60.0
 
 _RETRY_DELAY_RE = re.compile(r"retryDelay'?\"?\s*[:=]\s*'?\"?(\d+(?:\.\d+)?)s")
 
@@ -76,11 +76,19 @@ class _ModelHealth:
         log.warning("disabling %s for %.0fs: %s", model, seconds, why)
         self._disabled_until[model] = time.monotonic() + seconds
 
+    def seconds_until_available(self, model: str) -> float:
+        until = self._disabled_until.get(model)
+        return 0.0 if until is None else max(0.0, until - time.monotonic())
+
     def reset(self) -> None:
         self._disabled_until.clear()
 
 
 MODEL_HEALTH = _ModelHealth()
+
+# When every model in a chain is benched but one only briefly (an overload
+# cooldown, not a daily quota), waiting for it beats failing the step.
+LAST_RESORT_WAIT_S = 75.0
 
 _semaphores: dict[int, asyncio.Semaphore] = {}
 
@@ -142,6 +150,27 @@ class GeminiClient:
             if not MODEL_HEALTH.available(model):
                 failures.append(f"{model}: disabled")
                 continue
+            result = await self._try_model(
+                model=model,
+                role=role,
+                node=node,
+                system=system,
+                prompt=prompt,
+                schema=schema,
+                thinking=thinking,
+                fallback=position > 0,
+                failures=failures,
+                spent=spent,
+            )
+            if result is not None:
+                return LLMCall(parsed=result, usage=tuple(spent))
+
+        # Last resort: wait out the shortest overload cooldown, then try that model once more.
+        waits = [(MODEL_HEALTH.seconds_until_available(m), i, m) for i, m in enumerate(chain)]
+        wait, position, model = min(waits)
+        if wait <= LAST_RESORT_WAIT_S:
+            log.warning("%s: every model benched; waiting %.0fs for %s", role.value, wait, model)
+            await asyncio.sleep(wait)
             result = await self._try_model(
                 model=model,
                 role=role,

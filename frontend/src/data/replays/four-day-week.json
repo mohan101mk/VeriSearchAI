@@ -1,0 +1,2947 @@
+{
+ "slug": "four-day-week",
+ "recorded_at": "2026-12-14T20:57:48+00:00",
+ "question": "What did the large four-day work week trials find about productivity and employee wellbeing?",
+ "depth": "quick",
+ "events": [
+  {
+   "seq": 1,
+   "elapsed_ms": 0,
+   "type": "run_started",
+   "run_id": "1e82b6c535a3",
+   "query": "What did the large four-day work week trials find about productivity and employee wellbeing?",
+   "depth": "quick",
+   "budget_usd": 0.3,
+   "max_audit_loops": 2,
+   "mock_mode": false,
+   "models": {
+    "scope": "gemini-3.1-pro-preview",
+    "supervisor": "gemini-3.1-pro-preview",
+    "compressor": "gemini-3.5-flash-lite",
+    "synthesizer": "gemini-3.1-pro-preview",
+    "claim_extractor": "gemini-3.6-flash",
+    "auditor": "gemini-3.1-pro-preview",
+    "judge": "gemini-3.6-flash"
+   }
+  },
+  {
+   "seq": 2,
+   "elapsed_ms": 20,
+   "type": "phase_change",
+   "phase": "scope",
+   "loop": 0,
+   "message": "Decomposing the question into sub-questions"
+  },
+  {
+   "seq": 3,
+   "elapsed_ms": 3194,
+   "type": "budget_update",
+   "spent_usd": 0.00078,
+   "budget_usd": 0.3,
+   "total_tokens": 539,
+   "input_tokens": 258,
+   "output_tokens": 281,
+   "last_node": "scope",
+   "last_model": "gemini-3.5-flash-lite",
+   "last_cost_usd": 0.00078,
+   "fallback": true
+  },
+  {
+   "seq": 4,
+   "elapsed_ms": 3194,
+   "type": "notice",
+   "level": "info",
+   "code": "model_fallback",
+   "message": "Scope answered by gemini-3.5-flash-lite (gemini-3.1-pro-preview unavailable on this key)."
+  },
+  {
+   "seq": 5,
+   "elapsed_ms": 3194,
+   "type": "scope_planned",
+   "sub_questions": [
+    {
+     "id": "Q1",
+     "question": "What were the primary productivity findings from the 2022-2023 large four-day work week trials in the UK and other countries?",
+     "rationale": "This facet covers the quantitative and qualitative impacts of the trials on business productivity and revenue.",
+     "search_queries": [
+      "four day work week trial productivity results UK Global 2022 2023"
+     ]
+    },
+    {
+     "id": "Q2",
+     "question": "How did the large four-day work week trials impact employee wellbeing, burnout, and mental health?",
+     "rationale": "This facet assesses the social and health outcomes for workers participating in the major trials.",
+     "search_queries": [
+      "four day work week trial employee wellbeing burnout mental health results"
+     ]
+    },
+    {
+     "id": "Q3",
+     "question": "What percentage of companies permanently adopted the four-day work week after participating in the major trials?",
+     "rationale": "This facet provides long-term institutional outcomes and retention rates of the four-day schedule post-trial.",
+     "search_queries": [
+      "percentage companies permanently adopting four day work week after trial"
+     ]
+    }
+   ]
+  },
+  {
+   "seq": 6,
+   "elapsed_ms": 3195,
+   "type": "phase_change",
+   "phase": "research",
+   "loop": 0,
+   "message": "Fanning out 3 parallel researcher workers"
+  },
+  {
+   "seq": 7,
+   "elapsed_ms": 3196,
+   "type": "worker_started",
+   "worker_id": "L0-Q1",
+   "kind": "initial",
+   "loop": 0,
+   "sub_question_id": "Q1",
+   "question": "What were the primary productivity findings from the 2022-2023 large four-day work week trials in the UK and other countries?",
+   "queries": [
+    "four day work week trial productivity results UK Global 2022 2023"
+   ],
+   "target_claim_ids": []
+  },
+  {
+   "seq": 8,
+   "elapsed_ms": 3196,
+   "type": "worker_started",
+   "worker_id": "L0-Q2",
+   "kind": "initial",
+   "loop": 0,
+   "sub_question_id": "Q2",
+   "question": "How did the large four-day work week trials impact employee wellbeing, burnout, and mental health?",
+   "queries": [
+    "four day work week trial employee wellbeing burnout mental health results"
+   ],
+   "target_claim_ids": []
+  },
+  {
+   "seq": 9,
+   "elapsed_ms": 3196,
+   "type": "worker_started",
+   "worker_id": "L0-Q3",
+   "kind": "initial",
+   "loop": 0,
+   "sub_question_id": "Q3",
+   "question": "What percentage of companies permanently adopted the four-day work week after participating in the major trials?",
+   "queries": [
+    "percentage companies permanently adopting four day work week after trial"
+   ],
+   "target_claim_ids": []
+  },
+  {
+   "seq": 10,
+   "elapsed_ms": 3686,
+   "type": "budget_update",
+   "spent_usd": 0.00878,
+   "budget_usd": 0.3,
+   "total_tokens": 539,
+   "input_tokens": 258,
+   "output_tokens": 281,
+   "last_node": "researcher_worker",
+   "last_model": "tavily:basic",
+   "last_cost_usd": 0.008,
+   "fallback": false
+  },
+  {
+   "seq": 11,
+   "elapsed_ms": 3687,
+   "type": "source_found",
+   "worker_id": "L0-Q2",
+   "query": "four day work week trial employee wellbeing burnout mental health results",
+   "url": "https://www.linkedin.com/posts/annettedixon_could-a-four-day-work-week-be-the-future-activity-7364416327609962496-jnEk",
+   "title": "Four-Day Work Week Trial Shows Positive Results | Annette Dixon posted on the topic | LinkedIn",
+   "preview": "Key findings from the four-day workweek trial: ¢ 67% of employees reported reduced burnout levels ¢ 41% experienced improved mental health ¢ Significant improvements in physical health and sleep quality ¢…"
+  },
+  {
+   "seq": 12,
+   "elapsed_ms": 3687,
+   "type": "source_found",
+   "worker_id": "L0-Q2",
+   "query": "four day work week trial employee wellbeing burnout mental health results",
+   "url": "https://www.computerworld.com/article/1619156/as-four-day-workweek-trial-ends-most-companies-stick-with-the-change.html",
+   "title": "As four-day workweek trial ends, most companies stick with the change – Computerworld",
+   "preview": "“Some of the most extensive benefits of shorter working hours were found in employees’ well-being,” the study concluded."
+  },
+  {
+   "seq": 13,
+   "elapsed_ms": 3687,
+   "type": "source_found",
+   "worker_id": "L0-Q2",
+   "query": "four day work week trial employee wellbeing burnout mental health results",
+   "url": "https://voxbooster.com/blog/four-day-workweek-statistics-2026",
+   "title": "Four-Day Workweek Statistics (2026): 45+ Data Points on Pilot Outcomes, Productivity and Revenue, and Worker Wellbeing — VoxBooster",
+   "preview": "Wellbeing is where the four-day week posts its most consistent results across every trial, regardless of country."
+  },
+  {
+   "seq": 14,
+   "elapsed_ms": 3687,
+   "type": "source_found",
+   "worker_id": "L0-Q2",
+   "query": "four day work week trial employee wellbeing burnout mental health results",
+   "url": "https://www.zmescience.com/science/psychology-science/nearly-3000-people-tried-a-four-day-workweek-with-no-pay-cut-and-the-results-were-great",
+   "title": "Nearly 3,000 People Tried a Four-Day Workweek With No Pay Cut and the Results Were Great",
+   "preview": "Employees who switched to a four-day week reported lower burnout, better sleep, less fatigue, and improved physical and mental health. Job satisfaction climbed."
+  },
+  {
+   "seq": 15,
+   "elapsed_ms": 5034,
+   "type": "budget_update",
+   "spent_usd": 0.01678,
+   "budget_usd": 0.3,
+   "total_tokens": 539,
+   "input_tokens": 258,
+   "output_tokens": 281,
+   "last_node": "researcher_worker",
+   "last_model": "tavily:basic",
+   "last_cost_usd": 0.008,
+   "fallback": false
+  },
+  {
+   "seq": 16,
+   "elapsed_ms": 5034,
+   "type": "source_found",
+   "worker_id": "L0-Q3",
+   "query": "percentage companies permanently adopting four day work week after trial",
+   "url": "https://sloanreview.mit.edu/article/how-far-reaching-could-the-four-day-workweek-become",
+   "title": "How Far-Reaching Could the Four-Day Workweek Become?",
+   "preview": "Of the 61 companies that took part in the experiment, an impressive 92% are continuing with the four-day week, and 18 of those organizations have declared that it will be a permanent change."
+  },
+  {
+   "seq": 17,
+   "elapsed_ms": 5034,
+   "type": "source_found",
+   "worker_id": "L0-Q3",
+   "query": "percentage companies permanently adopting four day work week after trial",
+   "url": "https://www.weforum.org/stories/forum-institutional/four-day-work-week-uk-trial",
+   "title": "UK four day work week trial: What are the pros and cons? | World Economic Forum",
+   "preview": "This article has been updated. It was originally published on 21 June 2022.\nWorkers at more than 60 UK companies trialed a four day work week between June and December 2022.\nMore than 90% of participating businesses…"
+  },
+  {
+   "seq": 18,
+   "elapsed_ms": 5034,
+   "type": "source_found",
+   "worker_id": "L0-Q3",
+   "query": "percentage companies permanently adopting four day work week after trial",
+   "url": "https://finance.yahoo.com/news/most-u-k-companies-took-115810765.html",
+   "title": "Most U.K. companies that took part in the world’s largest 4-day workweek trial have decided to keep it permanently",
+   "preview": "More than 60 companies and nearly 3,000 workers agreed to take on a four-day week as part of a mammoth trial carried out by academics and research group Autonomy to investigate the productivity benefits of compressed…"
+  },
+  {
+   "seq": 19,
+   "elapsed_ms": 5034,
+   "type": "source_found",
+   "worker_id": "L0-Q3",
+   "query": "percentage companies permanently adopting four day work week after trial",
+   "url": "https://fortune.com/europe/2024/02/22/most-u-k-companies-that-took-part-in-the-worlds-largest-4-day-workweek-trial-have-decided-to-keep-it-permanently",
+   "title": "Most companies sticking to 4-day week one year after world's largest trial ends | Fortune",
+   "preview": "But one year on, it looks like the results have been enough to make it stick among employers.\nMore than 60 companies and nearly 3,000 workers agreed to take on a four-day week as part of a mammoth trial carried out by…"
+  },
+  {
+   "seq": 20,
+   "elapsed_ms": 5544,
+   "type": "budget_update",
+   "spent_usd": 0.019452,
+   "budget_usd": 0.3,
+   "total_tokens": 7912,
+   "input_tokens": 7422,
+   "output_tokens": 490,
+   "last_node": "researcher_worker",
+   "last_model": "gemini-3.5-flash-lite",
+   "last_cost_usd": 0.002672,
+   "fallback": false
+  },
+  {
+   "seq": 21,
+   "elapsed_ms": 5545,
+   "type": "worker_completed",
+   "worker_id": "L0-Q2",
+   "status": "ok",
+   "findings": 2,
+   "hits_seen": 4,
+   "notes": "Large trials of the four-day work week consistently demonstrated positive impacts on employee wellbeing, showing reductions in burnout and stress levels [R2, R4]. Participants also reported improvements in mental and physical health, better sleep, and decreased fatigue [R2, R4].",
+   "error": null
+  },
+  {
+   "seq": 22,
+   "elapsed_ms": 5548,
+   "type": "budget_update",
+   "spent_usd": 0.027452,
+   "budget_usd": 0.3,
+   "total_tokens": 7912,
+   "input_tokens": 7422,
+   "output_tokens": 490,
+   "last_node": "researcher_worker",
+   "last_model": "tavily:basic",
+   "last_cost_usd": 0.008,
+   "fallback": false
+  },
+  {
+   "seq": 23,
+   "elapsed_ms": 5548,
+   "type": "source_found",
+   "worker_id": "L0-Q1",
+   "query": "four day work week trial productivity results UK Global 2022 2023",
+   "url": "https://www.4dayweek.com/uk-pilot-results",
+   "title": "The 4 Day Week UK Pilot Programme Results — 4 Day Week Global",
+   "preview": "The 4 Day Week UK Results\nLearn how the 4 day week impacted businesses across the United Kingdom\n35%\naverage increase in revenue\n57%\ndecrease in attrition rate\n55%\nreported an increase in work ability\n92%\nof businesses…"
+  },
+  {
+   "seq": 24,
+   "elapsed_ms": 5548,
+   "type": "source_found",
+   "worker_id": "L0-Q1",
+   "query": "four day work week trial productivity results UK Global 2022 2023",
+   "url": "https://www.wellable.co/blog/worlds-largest-four-day-week-trial-results",
+   "title": "World’s Largest Four-Day Week Trial: Results & What’s Next | Wellable",
+   "preview": "The findings of the largest-ever trial of a four-day work week are consistent with the global evidence that a performance-based work week with fewer hours can be beneficial for both workers and employers."
+  },
+  {
+   "seq": 25,
+   "elapsed_ms": 5548,
+   "type": "source_found",
+   "worker_id": "L0-Q1",
+   "query": "four day work week trial productivity results UK Global 2022 2023",
+   "url": "https://leglobal.law/2023/03/23/uk-four-day-working-week-trial-results-92-of-companies-participating-to-continue-with-four-day-week",
+   "title": "UK: Four-day working week trial results – 92% of companies participating to continue with four-day week - L&E Global",
+   "preview": "UK: Four-day working week trial results – 92% of companies participating to continue with four-day week\nAround 2,900 employees from 61 companies took part in the six-month trial conducted by campaign group 4 Day Week…"
+  },
+  {
+   "seq": 26,
+   "elapsed_ms": 5548,
+   "type": "source_found",
+   "worker_id": "L0-Q1",
+   "query": "four day work week trial productivity results UK Global 2022 2023",
+   "url": "https://autonomy.work/portfolio/uk4dwpilotresults",
+   "title": "The results are in: the UK's four-day week pilot - The Autonomy Institute",
+   "preview": "This report details the full findings of the world’s largest four-day working week trial to date, comprising 61 companies and around 2,900 workers, that took place in the UK from June to December 2022\nKey findings\nThe…"
+  },
+  {
+   "seq": 27,
+   "elapsed_ms": 6973,
+   "type": "budget_update",
+   "spent_usd": 0.029554,
+   "budget_usd": 0.3,
+   "total_tokens": 13176,
+   "input_tokens": 12448,
+   "output_tokens": 728,
+   "last_node": "researcher_worker",
+   "last_model": "gemini-3.5-flash-lite",
+   "last_cost_usd": 0.002103,
+   "fallback": false
+  },
+  {
+   "seq": 28,
+   "elapsed_ms": 6973,
+   "type": "worker_completed",
+   "worker_id": "L0-Q3",
+   "status": "ok",
+   "findings": 2,
+   "hits_seen": 4,
+   "notes": "Sources differ slightly on the exact percentages of companies continuing the four-day week and those adopting it permanently over different timeframes [R1, R3]. R1 states 92% continued and 18 organizations made it permanent [R1], whereas R3 (and R4) notes 89% were still operating over four days and 51% made the switch permanent one year later [R3].",
+   "error": null
+  },
+  {
+   "seq": 29,
+   "elapsed_ms": 78232,
+   "type": "budget_update",
+   "spent_usd": 0.031566,
+   "budget_usd": 0.3,
+   "total_tokens": 17828,
+   "input_tokens": 16820,
+   "output_tokens": 1008,
+   "last_node": "researcher_worker",
+   "last_model": "gemini-3.5-flash-lite",
+   "last_cost_usd": 0.002012,
+   "fallback": false
+  },
+  {
+   "seq": 30,
+   "elapsed_ms": 78232,
+   "type": "worker_completed",
+   "worker_id": "L0-Q1",
+   "status": "ok",
+   "findings": 3,
+   "hits_seen": 4,
+   "notes": "The UK four-day work week trial found that company revenues stayed broadly the same during the trial, averaging a 1.4% increase [R3]. When compared with similar periods in past years, participating organizations reported an average revenue increase of 35% [R3]. Additionally, metrics showed improvements in staff retention, with 57% fewer staff leaving and sick days falling by about two-thirds [R3].",
+   "error": null
+  },
+  {
+   "seq": 31,
+   "elapsed_ms": 78234,
+   "type": "evidence_registered",
+   "total": 7,
+   "added": [
+    {
+     "source_id": "S1",
+     "url": "https://leglobal.law/2023/03/23/uk-four-day-working-week-trial-results-92-of-companies-participating-to-continue-with-four-day-week",
+     "title": "UK: Four-day working week trial results – 92% of companies participating to continue with four-day week - L&E Global",
+     "worker_id": "L0-Q1",
+     "sub_question_id": "Q1",
+     "snippet": "companies’ revenue stayed broadly the same over the trial period, rising by 1.4% on average, weighted by company size, across organisations that responded to the survey.",
+     "published_date": null,
+     "quote_verified": true
+    },
+    {
+     "source_id": "S2",
+     "url": "https://leglobal.law/2023/03/23/uk-four-day-working-week-trial-results-92-of-companies-participating-to-continue-with-four-day-week",
+     "title": "UK: Four-day working week trial results – 92% of companies participating to continue with four-day week - L&E Global",
+     "worker_id": "L0-Q1",
+     "sub_question_id": "Q1",
+     "snippet": "When compared to a similar period from previous years, organisations reported revenue increases of 35% on average – which potentially indicates healthy growth during this period of working time reduction.",
+     "published_date": null,
+     "quote_verified": true
+    },
+    {
+     "source_id": "S3",
+     "url": "https://leglobal.law/2023/03/23/uk-four-day-working-week-trial-results-92-of-companies-participating-to-continue-with-four-day-week",
+     "title": "UK: Four-day working week trial results – 92% of companies participating to continue with four-day week - L&E Global",
+     "worker_id": "L0-Q1",
+     "sub_question_id": "Q1",
+     "snippet": "sick days fell by about two-thirds and 57% fewer staff left the companies taking part compared with the same period a year earlier",
+     "published_date": null,
+     "quote_verified": true
+    },
+    {
+     "source_id": "S4",
+     "url": "https://www.computerworld.com/article/1619156/as-four-day-workweek-trial-ends-most-companies-stick-with-the-change.html",
+     "title": "As four-day workweek trial ends, most companies stick with the change – Computerworld",
+     "worker_id": "L0-Q2",
+     "sub_question_id": "Q2",
+     "snippet": "Before and after data shows that 39% of employees were less stressed, and 71% had reduced levels of burnout at the end of the trial. Likewise, levels of anxiety, fatigue, and sleep issues decreased, while mental and physical health both improved.",
+     "published_date": null,
+     "quote_verified": true
+    },
+    {
+     "source_id": "S5",
+     "url": "https://www.zmescience.com/science/psychology-science/nearly-3000-people-tried-a-four-day-workweek-with-no-pay-cut-and-the-results-were-great",
+     "title": "Nearly 3,000 People Tried a Four-Day Workweek With No Pay Cut and the Results Were Great",
+     "worker_id": "L0-Q2",
+     "sub_question_id": "Q2",
+     "snippet": "Employees who switched to a four-day week reported lower burnout, better sleep, less fatigue, and improved physical and mental health. Job satisfaction climbed.",
+     "published_date": null,
+     "quote_verified": true
+    },
+    {
+     "source_id": "S6",
+     "url": "https://sloanreview.mit.edu/article/how-far-reaching-could-the-four-day-workweek-become",
+     "title": "How Far-Reaching Could the Four-Day Workweek Become?",
+     "worker_id": "L0-Q3",
+     "sub_question_id": "Q3",
+     "snippet": "Of the 61 companies that took part in the experiment, an impressive 92% are continuing with the four-day week, and 18 of those organizations have declared that it will be a permanent change.",
+     "published_date": null,
+     "quote_verified": true
+    },
+    {
+     "source_id": "S7",
+     "url": "https://finance.yahoo.com/news/most-u-k-companies-took-115810765.html",
+     "title": "Most U.K. companies that took part in the world’s largest 4-day workweek trial have decided to keep it permanently",
+     "worker_id": "L0-Q3",
+     "sub_question_id": "Q3",
+     "snippet": "Autonomy found that 89% of companies on the trial were still operating over four days instead of five, while 51% had decided to make the switch a permanent one.",
+     "published_date": null,
+     "quote_verified": true
+    }
+   ]
+  },
+  {
+   "seq": 32,
+   "elapsed_ms": 78237,
+   "type": "phase_change",
+   "phase": "synthesis",
+   "loop": 0,
+   "message": "Writing the cited report from 7 registered sources"
+  },
+  {
+   "seq": 33,
+   "elapsed_ms": 91664,
+   "type": "budget_update",
+   "spent_usd": 0.033365,
+   "budget_usd": 0.3,
+   "total_tokens": 20099,
+   "input_tokens": 18583,
+   "output_tokens": 1516,
+   "last_node": "synthesizer",
+   "last_model": "gemini-3.5-flash-lite",
+   "last_cost_usd": 0.001799,
+   "fallback": true
+  },
+  {
+   "seq": 34,
+   "elapsed_ms": 91664,
+   "type": "notice",
+   "level": "info",
+   "code": "model_fallback",
+   "message": "Synthesizer answered by gemini-3.5-flash-lite (gemini-3.1-pro-preview unavailable on this key)."
+  },
+  {
+   "seq": 35,
+   "elapsed_ms": 91664,
+   "type": "draft_ready",
+   "revision": 1,
+   "markdown": "# Findings on Productivity and Employee Wellbeing from Large Four-Day Work Week Trials\n\nLarge-scale trials of the four-day work week found that company revenues stayed broadly the same or increased when compared to past periods, while employee wellbeing showed widespread improvements in stress, burnout, and overall health [S1][S2][S4][S5]. A high percentage of participating companies chose to continue operating on a four-day schedule after the trials concluded [S6][S7].\n\n## Productivity and Business Metrics\n\nDuring the UK trial, companies reported that their revenue stayed broadly the same, rising by an average of 1.4% weighted by company size across responding organizations [S1]. When compared to similar periods from previous years, participating organizations reported average revenue increases of 35% [S2]. Additionally, companies saw improvements in staff retention and attendance, with 57% fewer staff leaving and sick days falling by about two-thirds compared to the same period a year earlier [S3].\n\n## Employee Wellbeing and Mental Health\n\nEmployees participating in the trials experienced notable enhancements in their mental and physical health [S4][S5]. Data collected before and after the trials showed that 39% of employees were less stressed, and 71% experienced reduced levels of burnout [S4]. Furthermore, levels of anxiety, fatigue, and sleep issues decreased, while job satisfaction climbed [S4][S5].\n\n## Adoption Rates\n\nSources highlight high retention rates of the four-day work week following the conclusion of the major trials, though exact figures vary by timeframe and reporting source [S6][S7]. Out of 61 companies that took part in the UK experiment, 92% continued with the four-day week, with 18 organizations declaring it a permanent change [S6]. A separate follow-up found that 89% of companies were still operating over four days, and 51% had decided to make the switch a permanent one [S7].\n\n## Limitations and open questions\n\nEvidence comes primarily from specific national trials such as the UK program involving a limited number of initial firms, and long-term global economic impacts across diverse industries remain to be fully determined.\n",
+   "word_count": 317,
+   "edits_applied": 0,
+   "revisions": []
+  },
+  {
+   "seq": 36,
+   "elapsed_ms": 91671,
+   "type": "phase_change",
+   "phase": "audit",
+   "loop": 0,
+   "message": "Extracting atomic claims and checking each citation against its verbatim snippet"
+  },
+  {
+   "seq": 37,
+   "elapsed_ms": 104154,
+   "type": "budget_update",
+   "spent_usd": 0.036446,
+   "budget_usd": 0.3,
+   "total_tokens": 21869,
+   "input_tokens": 19194,
+   "output_tokens": 2675,
+   "last_node": "auditor",
+   "last_model": "gemini-3.5-flash-lite",
+   "last_cost_usd": 0.003081,
+   "fallback": true
+  },
+  {
+   "seq": 38,
+   "elapsed_ms": 104154,
+   "type": "notice",
+   "level": "info",
+   "code": "model_fallback",
+   "message": "Claim extractor answered by gemini-3.5-flash-lite (gemini-3.6-flash unavailable on this key)."
+  },
+  {
+   "seq": 39,
+   "elapsed_ms": 104154,
+   "type": "claims_extracted",
+   "loop": 0,
+   "total": 17,
+   "reused": 0
+  },
+  {
+   "seq": 40,
+   "elapsed_ms": 193065,
+   "type": "budget_update",
+   "spent_usd": 0.040343,
+   "budget_usd": 0.3,
+   "total_tokens": 24990,
+   "input_tokens": 20969,
+   "output_tokens": 4021,
+   "last_node": "auditor",
+   "last_model": "gemini-3.5-flash-lite",
+   "last_cost_usd": 0.003897,
+   "fallback": true
+  },
+  {
+   "seq": 41,
+   "elapsed_ms": 193065,
+   "type": "notice",
+   "level": "info",
+   "code": "model_fallback",
+   "message": "Auditor answered by gemini-3.5-flash-lite (gemini-3.1-pro-preview unavailable on this key)."
+  },
+  {
+   "seq": 42,
+   "elapsed_ms": 193065,
+   "type": "budget_update",
+   "spent_usd": 0.041924,
+   "budget_usd": 0.3,
+   "total_tokens": 26833,
+   "input_tokens": 22345,
+   "output_tokens": 4488,
+   "last_node": "auditor",
+   "last_model": "gemini-3.5-flash-lite",
+   "last_cost_usd": 0.00158,
+   "fallback": true
+  },
+  {
+   "seq": 43,
+   "elapsed_ms": 193065,
+   "type": "audit_verdict",
+   "loop": 0,
+   "claim_id": "C1",
+   "claim_text": "Large-scale trials of the four-day work week found that company revenues stayed broadly the same or increased when compared to past periods.",
+   "anchor": "Large-scale trials of the four-day work week found that company revenues stayed broadly the same or increased when compared to past periods, while employee wellbeing showed widespread improvements in stress, burnout, and overall health [S1][S2][S4][S5].",
+   "cited_source_ids": [
+    "S1",
+    "S2",
+    "S4",
+    "S5"
+   ],
+   "verdict": "supported",
+   "status": "verified",
+   "reasoning": "S1 supports revenue staying broadly the same and rising by 1.4%, and S2 supports increases when compared to previous periods.",
+   "supporting_quote": "companies’ revenue stayed broadly the same over the trial period, rising by 1.4% on average, weighted by company size, across organisations that responded to the survey.",
+   "supporting_source_id": "S1",
+   "suggested_source_id": null,
+   "reused": false
+  },
+  {
+   "seq": 44,
+   "elapsed_ms": 193065,
+   "type": "audit_verdict",
+   "loop": 0,
+   "claim_id": "C2",
+   "claim_text": "Large-scale trials of the four-day work week found that employee wellbeing showed widespread improvements in stress, burnout, and overall health.",
+   "anchor": "Large-scale trials of the four-day work week found that company revenues stayed broadly the same or increased when compared to past periods, while employee wellbeing showed widespread improvements in stress, burnout, and overall health [S1][S2][S4][S5].",
+   "cited_source_ids": [
+    "S1",
+    "S2",
+    "S4",
+    "S5"
+   ],
+   "verdict": "supported",
+   "status": "verified",
+   "reasoning": "S4 and S5 both explicitly support improvements in stress, burnout, and overall health.",
+   "supporting_quote": "Before and after data shows that 39% of employees were less stressed, and 71% had reduced levels of burnout at the end of the trial. Likewise, levels of anxiety, fatigue, and sleep issues decreased, while mental and physical health both improved.",
+   "supporting_source_id": "S4",
+   "suggested_source_id": null,
+   "reused": false
+  },
+  {
+   "seq": 45,
+   "elapsed_ms": 193065,
+   "type": "audit_verdict",
+   "loop": 0,
+   "claim_id": "C3",
+   "claim_text": "A high percentage of participating companies chose to continue operating on a four-day schedule after the trials concluded.",
+   "anchor": "A high percentage of participating companies chose to continue operating on a four-day schedule after the trials concluded [S6][S7].",
+   "cited_source_ids": [
+    "S6",
+    "S7"
+   ],
+   "verdict": "supported",
+   "status": "verified",
+   "reasoning": "S6 and S7 both show that a high percentage of companies continued the schedule.",
+   "supporting_quote": "Of the 61 companies that took part in the experiment, an impressive 92% are continuing with the four-day week",
+   "supporting_source_id": "S6",
+   "suggested_source_id": null,
+   "reused": false
+  },
+  {
+   "seq": 46,
+   "elapsed_ms": 193065,
+   "type": "audit_verdict",
+   "loop": 0,
+   "claim_id": "C4",
+   "claim_text": "During the UK trial, companies reported that their revenue stayed broadly the same, rising by an average of 1.4% weighted by company size across responding organizations.",
+   "anchor": "During the UK trial, companies reported that their revenue stayed broadly the same, rising by an average of 1.4% weighted by company size across responding organizations [S1].",
+   "cited_source_ids": [
+    "S1"
+   ],
+   "verdict": "supported",
+   "status": "verified",
+   "reasoning": "The quote from S1 matches the claim word-for-word.",
+   "supporting_quote": "companies’ revenue stayed broadly the same over the trial period, rising by 1.4% on average, weighted by company size, across organisations that responded to the survey.",
+   "supporting_source_id": "S1",
+   "suggested_source_id": null,
+   "reused": false
+  },
+  {
+   "seq": 47,
+   "elapsed_ms": 193065,
+   "type": "audit_verdict",
+   "loop": 0,
+   "claim_id": "C5",
+   "claim_text": "When compared to similar periods from previous years, participating organizations reported average revenue increases of 35%.",
+   "anchor": "When compared to similar periods from previous years, participating organizations reported average revenue increases of 35% [S2].",
+   "cited_source_ids": [
+    "S2"
+   ],
+   "verdict": "supported",
+   "status": "verified",
+   "reasoning": "The quote from S2 precisely matches the claim.",
+   "supporting_quote": "When compared to a similar period from previous years, organisations reported revenue increases of 35% on average",
+   "supporting_source_id": "S2",
+   "suggested_source_id": null,
+   "reused": false
+  },
+  {
+   "seq": 48,
+   "elapsed_ms": 193065,
+   "type": "audit_verdict",
+   "loop": 0,
+   "claim_id": "C6",
+   "claim_text": "Companies saw improvements in staff retention and attendance, with 57% fewer staff leaving compared to the same period a year earlier.",
+   "anchor": "Additionally, companies saw improvements in staff retention and attendance, with 57% fewer staff leaving and sick days falling by about two-thirds compared to the same period a year earlier [S3].",
+   "cited_source_ids": [
+    "S3"
+   ],
+   "verdict": "supported",
+   "status": "verified",
+   "reasoning": "The quote from S3 matches the 57% staff leaving detail.",
+   "supporting_quote": "57% fewer staff left the companies taking part compared with the same period a year earlier",
+   "supporting_source_id": "S3",
+   "suggested_source_id": null,
+   "reused": false
+  },
+  {
+   "seq": 49,
+   "elapsed_ms": 193065,
+   "type": "audit_verdict",
+   "loop": 0,
+   "claim_id": "C7",
+   "claim_text": "Companies saw improvements in staff retention and attendance, with sick days falling by about two-thirds compared to the same period a year earlier.",
+   "anchor": "Additionally, companies saw improvements in staff retention and attendance, with 57% fewer staff leaving and sick days falling by about two-thirds compared to the same period a year earlier [S3].",
+   "cited_source_ids": [
+    "S3"
+   ],
+   "verdict": "supported",
+   "status": "verified",
+   "reasoning": "S3 explicitly states sick days fell by about two-thirds.",
+   "supporting_quote": "sick days fell by about two-thirds and 57% fewer staff left the companies taking part compared with the same period a year earlier",
+   "supporting_source_id": "S3",
+   "suggested_source_id": null,
+   "reused": false
+  },
+  {
+   "seq": 50,
+   "elapsed_ms": 193065,
+   "type": "audit_verdict",
+   "loop": 0,
+   "claim_id": "C8",
+   "claim_text": "Employees participating in the trials experienced notable enhancements in their mental and physical health.",
+   "anchor": "Employees participating in the trials experienced notable enhancements in their mental and physical health [S4][S5].",
+   "cited_source_ids": [
+    "S4",
+    "S5"
+   ],
+   "verdict": "supported",
+   "status": "verified",
+   "reasoning": "Both S4 and S5 state that mental and physical health improved.",
+   "supporting_quote": "mental and physical health both improved.",
+   "supporting_source_id": "S4",
+   "suggested_source_id": null,
+   "reused": false
+  },
+  {
+   "seq": 51,
+   "elapsed_ms": 193065,
+   "type": "audit_verdict",
+   "loop": 0,
+   "claim_id": "C9",
+   "claim_text": "Data collected before and after the trials showed that 39% of employees were less stressed.",
+   "anchor": "Data collected before and after the trials showed that 39% of employees were less stressed, and 71% experienced reduced levels of burnout [S4].",
+   "cited_source_ids": [
+    "S4"
+   ],
+   "verdict": "supported",
+   "status": "verified",
+   "reasoning": "The quote from S4 matches the claim about 39% of employees being less stressed.",
+   "supporting_quote": "Before and after data shows that 39% of employees were less stressed",
+   "supporting_source_id": "S4",
+   "suggested_source_id": null,
+   "reused": false
+  },
+  {
+   "seq": 52,
+   "elapsed_ms": 193065,
+   "type": "audit_verdict",
+   "loop": 0,
+   "claim_id": "C10",
+   "claim_text": "Data collected before and after the trials showed that 71% of employees experienced reduced levels of burnout.",
+   "anchor": "Data collected before and after the trials showed that 39% of employees were less stressed, and 71% experienced reduced levels of burnout [S4].",
+   "cited_source_ids": [
+    "S4"
+   ],
+   "verdict": "supported",
+   "status": "verified",
+   "reasoning": "The quote from S4 matches the claim about 71% having reduced burnout.",
+   "supporting_quote": "71% had reduced levels of burnout at the end of the trial.",
+   "supporting_source_id": "S4",
+   "suggested_source_id": null,
+   "reused": false
+  },
+  {
+   "seq": 53,
+   "elapsed_ms": 193065,
+   "type": "audit_verdict",
+   "loop": 0,
+   "claim_id": "C11",
+   "claim_text": "Levels of anxiety, fatigue, and sleep issues decreased, while job satisfaction climbed.",
+   "anchor": "Furthermore, levels of anxiety, fatigue, and sleep issues decreased, while job satisfaction climbed [S4][S5].",
+   "cited_source_ids": [
+    "S4",
+    "S5"
+   ],
+   "verdict": "supported",
+   "status": "verified",
+   "reasoning": "S4 and S5 together cover the decrease in anxiety, fatigue, sleep issues and the climb in job satisfaction.",
+   "supporting_quote": "Likewise, levels of anxiety, fatigue, and sleep issues decreased, while mental and physical health both improved.",
+   "supporting_source_id": "S4",
+   "suggested_source_id": null,
+   "reused": false
+  },
+  {
+   "seq": 54,
+   "elapsed_ms": 193065,
+   "type": "audit_verdict",
+   "loop": 0,
+   "claim_id": "C12",
+   "claim_text": "Sources highlight high retention rates of the four-day work week following the conclusion of the major trials, though exact figures vary by timeframe and reporting source.",
+   "anchor": "Sources highlight high retention rates of the four-day work week following the conclusion of the major trials, though exact figures vary by timeframe and reporting source [S6][S7].",
+   "cited_source_ids": [
+    "S6",
+    "S7"
+   ],
+   "verdict": "supported",
+   "status": "verified",
+   "reasoning": "S6 and S7 show high continuation/adoption rates with varying figures (92% continuing vs 89% operating over four days and 51% making it permanent).",
+   "supporting_quote": "Of the 61 companies that took part in the experiment, an impressive 92% are continuing with the four-day week, and 18 of those organizations have declared that it will be a permanent change.",
+   "supporting_source_id": "S6",
+   "suggested_source_id": null,
+   "reused": false
+  },
+  {
+   "seq": 55,
+   "elapsed_ms": 193065,
+   "type": "audit_verdict",
+   "loop": 0,
+   "claim_id": "C13",
+   "claim_text": "Out of 61 companies that took part in the UK experiment, 92% continued with the four-day week.",
+   "anchor": "Out of 61 companies that took part in the UK experiment, 92% continued with the four-day week, with 18 organizations declaring it a permanent change [S6].",
+   "cited_source_ids": [
+    "S6"
+   ],
+   "verdict": "supported",
+   "status": "verified",
+   "reasoning": "The cited snippet explicitly states that 92% of the 61 companies are continuing with the four-day week.",
+   "supporting_quote": "Of the 61 companies that took part in the experiment, an impressive 92% are continuing with the four-day week",
+   "supporting_source_id": "S6",
+   "suggested_source_id": null,
+   "reused": false
+  },
+  {
+   "seq": 56,
+   "elapsed_ms": 193065,
+   "type": "audit_verdict",
+   "loop": 0,
+   "claim_id": "C14",
+   "claim_text": "Out of 61 companies that took part in the UK experiment, 18 organizations declared it a permanent change.",
+   "anchor": "Out of 61 companies that took part in the UK experiment, 92% continued with the four-day week, with 18 organizations declaring it a permanent change [S6].",
+   "cited_source_ids": [
+    "S6"
+   ],
+   "verdict": "supported",
+   "status": "verified",
+   "reasoning": "The cited snippet clearly states that 18 organizations declared it will be a permanent change.",
+   "supporting_quote": "18 of those organizations have declared that it will be a permanent change.",
+   "supporting_source_id": "S6",
+   "suggested_source_id": null,
+   "reused": false
+  },
+  {
+   "seq": 57,
+   "elapsed_ms": 193065,
+   "type": "audit_verdict",
+   "loop": 0,
+   "claim_id": "C15",
+   "claim_text": "A separate follow-up found that 89% of companies were still operating over four days.",
+   "anchor": "A separate follow-up found that 89% of companies were still operating over four days, and 51% had decided to make the switch a permanent one [S7].",
+   "cited_source_ids": [
+    "S7"
+   ],
+   "verdict": "partially_supported",
+   "status": "needs_check",
+   "reasoning": "The snippet states 89% of companies on the trial were still operating over four days, but does not describe it as a 'separate follow-up'.",
+   "supporting_quote": "Autonomy found that 89% of companies on the trial were still operating over four days instead of five",
+   "supporting_source_id": "S7",
+   "suggested_source_id": null,
+   "reused": false
+  },
+  {
+   "seq": 58,
+   "elapsed_ms": 193065,
+   "type": "audit_verdict",
+   "loop": 0,
+   "claim_id": "C16",
+   "claim_text": "A separate follow-up found that 51% had decided to make the switch a permanent one.",
+   "anchor": "A separate follow-up found that 89% of companies were still operating over four days, and 51% had decided to make the switch a permanent one [S7].",
+   "cited_source_ids": [
+    "S7"
+   ],
+   "verdict": "partially_supported",
+   "status": "needs_check",
+   "reasoning": "The snippet states 51% had decided to make the switch permanent, but does not characterize it as a 'separate follow-up'.",
+   "supporting_quote": "while 51% had decided to make the switch a permanent one.",
+   "supporting_source_id": "S7",
+   "suggested_source_id": null,
+   "reused": false
+  },
+  {
+   "seq": 59,
+   "elapsed_ms": 193065,
+   "type": "audit_verdict",
+   "loop": 0,
+   "claim_id": "C17",
+   "claim_text": "Evidence comes primarily from specific national trials such as the UK program involving a limited number of initial firms.",
+   "anchor": "Evidence comes primarily from specific national trials such as the UK program involving a limited number of initial firms, and long-term global economic impacts across diverse industries remain to be fully determined.",
+   "cited_source_ids": [],
+   "verdict": "uncited",
+   "status": "needs_check",
+   "reasoning": "This factual statement carries no citation, so it cannot be checked against any source.",
+   "supporting_quote": "",
+   "supporting_source_id": null,
+   "suggested_source_id": null,
+   "reused": false
+  },
+  {
+   "seq": 60,
+   "elapsed_ms": 193065,
+   "type": "audit_summary",
+   "loop": 0,
+   "total": 17,
+   "verified": 14,
+   "needs_check": 3,
+   "conflicting": 0,
+   "decision": "remediate",
+   "reason": "3 of 17 claims flagged; re-researching them."
+  },
+  {
+   "seq": 61,
+   "elapsed_ms": 193069,
+   "type": "phase_change",
+   "phase": "remediation",
+   "loop": 1,
+   "message": "Re-researching the 2 highest-priority of 3 flagged claims; the rest are revised from the existing register"
+  },
+  {
+   "seq": 62,
+   "elapsed_ms": 194105,
+   "type": "budget_update",
+   "spent_usd": 0.042165,
+   "budget_usd": 0.3,
+   "total_tokens": 27175,
+   "input_tokens": 22624,
+   "output_tokens": 4551,
+   "last_node": "supervisor",
+   "last_model": "gemini-3.5-flash-lite",
+   "last_cost_usd": 0.000241,
+   "fallback": true
+  },
+  {
+   "seq": 63,
+   "elapsed_ms": 194105,
+   "type": "notice",
+   "level": "info",
+   "code": "model_fallback",
+   "message": "Supervisor answered by gemini-3.5-flash-lite (gemini-3.1-pro-preview unavailable on this key)."
+  },
+  {
+   "seq": 64,
+   "elapsed_ms": 194105,
+   "type": "remediation_planned",
+   "loop": 1,
+   "targets": [
+    {
+     "claim_id": "C15",
+     "claim_text": "A separate follow-up found that 89% of companies were still operating over four days.",
+     "verdict": "partially_supported",
+     "search_query": "4 day week trial one year follow up 89 percent still operating"
+    },
+    {
+     "claim_id": "C16",
+     "claim_text": "A separate follow-up found that 51% had decided to make the switch a permanent one.",
+     "verdict": "partially_supported",
+     "search_query": "four day week global results 51 percent permanent switch"
+    }
+   ]
+  },
+  {
+   "seq": 65,
+   "elapsed_ms": 194109,
+   "type": "worker_started",
+   "worker_id": "L1-R1",
+   "kind": "remediation",
+   "loop": 1,
+   "sub_question_id": "Q3",
+   "question": "A separate follow-up found that 89% of companies were still operating over four days.",
+   "queries": [
+    "4 day week trial one year follow up 89 percent still operating"
+   ],
+   "target_claim_ids": [
+    "C15"
+   ]
+  },
+  {
+   "seq": 66,
+   "elapsed_ms": 194109,
+   "type": "worker_started",
+   "worker_id": "L1-R2",
+   "kind": "remediation",
+   "loop": 1,
+   "sub_question_id": "Q3",
+   "question": "A separate follow-up found that 51% had decided to make the switch a permanent one.",
+   "queries": [
+    "four day week global results 51 percent permanent switch"
+   ],
+   "target_claim_ids": [
+    "C16"
+   ]
+  },
+  {
+   "seq": 67,
+   "elapsed_ms": 195150,
+   "type": "budget_update",
+   "spent_usd": 0.050165,
+   "budget_usd": 0.3,
+   "total_tokens": 27175,
+   "input_tokens": 22624,
+   "output_tokens": 4551,
+   "last_node": "researcher_worker",
+   "last_model": "tavily:basic",
+   "last_cost_usd": 0.008,
+   "fallback": false
+  },
+  {
+   "seq": 68,
+   "elapsed_ms": 195150,
+   "type": "source_found",
+   "worker_id": "L1-R2",
+   "query": "four day week global results 51 percent permanent switch",
+   "url": "https://www.cnbc.com/2024/02/22/four-day-working-week-most-firms-in-worlds-biggest-trial-stick-to-it.html",
+   "title": "Four-day working week: Most firms in world's biggest trial stick to it",
+   "preview": "Most companies involved in the world's largest trial of a four-day working week have made the policy permanent, according to a new report.\nOf the 61 British companies that took part in a six-month pilot in 2022, at…"
+  },
+  {
+   "seq": 69,
+   "elapsed_ms": 195150,
+   "type": "source_found",
+   "worker_id": "L1-R2",
+   "query": "four day week global results 51 percent permanent switch",
+   "url": "https://note.com/epolicy_actvst/n/nab585f4d8bbb?hl=en",
+   "title": "Four-Day Workweek: A Global Trend or a Limited Experiment?｜Education Policy Actavista",
+   "preview": "As of 2024, the number of companies that have permanently adopted a four-day workweek remains less than 2% globally."
+  },
+  {
+   "seq": 70,
+   "elapsed_ms": 195150,
+   "type": "source_found",
+   "worker_id": "L1-R2",
+   "query": "four day week global results 51 percent permanent switch",
+   "url": "https://abcnews.com/amp/Business/4-day-workweek-work-companies-share-results-after/story?id=107635577",
+   "title": "Does a 4-day workweek work? Companies share results after 1 year - ABC News",
+   "preview": "Forgoing the standard five-day, 40-hour workweek model, the participating organizations agreed to complete 100% of the usual workload in 80% of the time worked, shortening the workweek to 32 hours -- with no reduction…"
+  },
+  {
+   "seq": 71,
+   "elapsed_ms": 195150,
+   "type": "source_found",
+   "worker_id": "L1-R2",
+   "query": "four day week global results 51 percent permanent switch",
+   "url": "https://remote.com/blog/remote-work/four-day-workweek-vs-true-flexibility",
+   "title": "Four-day workweek: Truly flexible? Then your employees already set their own hours | Remote",
+   "preview": "UK, Iceland, Belgium and Spain net positive results\nThe experiment to move to a four-day workweek was an overwhelming success, where 92% of companies continued the policy after the six-month trial."
+  },
+  {
+   "seq": 72,
+   "elapsed_ms": 195949,
+   "type": "budget_update",
+   "spent_usd": 0.058165,
+   "budget_usd": 0.3,
+   "total_tokens": 27175,
+   "input_tokens": 22624,
+   "output_tokens": 4551,
+   "last_node": "researcher_worker",
+   "last_model": "tavily:basic",
+   "last_cost_usd": 0.008,
+   "fallback": false
+  },
+  {
+   "seq": 73,
+   "elapsed_ms": 195949,
+   "type": "source_found",
+   "worker_id": "L1-R1",
+   "query": "4 day week trial one year follow up 89 percent still operating",
+   "url": "https://www.indiatoday.in/amp/education-today/latest-studies/story/one-year-after-uks-4-day-work-week-trial-89-say-they-are-continuing-2507276-2024-02-26",
+   "title": "Year after UK's 4-day work week trial, 89% say they are continuing - India Today",
+   "preview": "A follow-up study conducted one year later sheds light on the sustained impact of the four-day week. Nearly half of the original cohort agreed to participate, offering valuable insights into the policy's effects on…"
+  },
+  {
+   "seq": 74,
+   "elapsed_ms": 195949,
+   "type": "source_found",
+   "worker_id": "L1-R1",
+   "query": "4 day week trial one year follow up 89 percent still operating",
+   "url": "https://www.birminghammail.co.uk/news/midlands-news/government-breaks-silence-over-uk-28681779",
+   "title": "Government breaks silence over UK-wide four-day working week after 'trial' - Birmingham Live",
+   "preview": "Birmingham Live\nBirminghammail Live Icon\nGovernment breaks silence over UK-wide four-day working week after 'trial'\nResearch shows 51 per cent that took part permanently adopted the change, while 89 per cent still…"
+  },
+  {
+   "seq": 75,
+   "elapsed_ms": 195949,
+   "type": "source_found",
+   "worker_id": "L1-R1",
+   "query": "4 day week trial one year follow up 89 percent still operating",
+   "url": "https://4dayweek.io/research",
+   "title": "4-Day Work Week Research - Studies, Trials & Data | 4dayweek.io",
+   "preview": "| 2024 | UK Pilot One-Year Follow-Up  Autonomy / 4 Day Week Global | 🇬🇧 UK | 61 original pilot companies | 89% of companies (54 of 61) still operating 4-day week after one year |\n| 2024 | Germany 4 Day Week Pilot  4 Day…"
+  },
+  {
+   "seq": 76,
+   "elapsed_ms": 195949,
+   "type": "source_found",
+   "worker_id": "L1-R1",
+   "query": "4 day week trial one year follow up 89 percent still operating",
+   "url": "https://theaisymposium.net/public/reviewing-peer-reviewed-studies-and-registered-trial-reports-transcript",
+   "title": "Reviewing peer-reviewed studies and registered trial reports published through the most recent available date (state the cutoff used, e.g.... (deliberation transcript) | Symposium",
+   "preview": "A 2026 follow-up on the German national trial found that 70 percent of participating companies were still operating on reduced hours two years later [cite: 19]."
+  },
+  {
+   "seq": 77,
+   "elapsed_ms": 197824,
+   "type": "budget_update",
+   "spent_usd": 0.060702,
+   "budget_usd": 0.3,
+   "total_tokens": 34307,
+   "input_tokens": 29575,
+   "output_tokens": 4732,
+   "last_node": "researcher_worker",
+   "last_model": "gemini-3.5-flash-lite",
+   "last_cost_usd": 0.002538,
+   "fallback": false
+  },
+  {
+   "seq": 78,
+   "elapsed_ms": 197824,
+   "type": "worker_completed",
+   "worker_id": "L1-R1",
+   "status": "ok",
+   "findings": 2,
+   "hits_seen": 4,
+   "notes": "The selected passages establish that an evaluation of the UK four-day work week trial found that 89% of participating companies continued operating on the policy after one year [R1, R4].",
+   "error": null
+  },
+  {
+   "seq": 79,
+   "elapsed_ms": 203434,
+   "type": "budget_update",
+   "spent_usd": 0.063266,
+   "budget_usd": 0.3,
+   "total_tokens": 40438,
+   "input_tokens": 35377,
+   "output_tokens": 5061,
+   "last_node": "researcher_worker",
+   "last_model": "gemini-3.5-flash-lite",
+   "last_cost_usd": 0.002563,
+   "fallback": false
+  },
+  {
+   "seq": 80,
+   "elapsed_ms": 203434,
+   "type": "worker_completed",
+   "worker_id": "L1-R2",
+   "status": "ok",
+   "findings": 3,
+   "hits_seen": 4,
+   "notes": "Follow-up data from the UK trials confirms that 51% of participating companies permanently switched to a four-day workweek [R1]. Sources consistently report that 51% adopted the permanent policy alongside 89% continuing the structure at the one-year mark [R3]. Results similarly highlight that 51% made the shift permanent after earlier trial success [R4].",
+   "error": null
+  },
+  {
+   "seq": 81,
+   "elapsed_ms": 203436,
+   "type": "evidence_registered",
+   "total": 12,
+   "added": [
+    {
+     "source_id": "S8",
+     "url": "https://www.indiatoday.in/amp/education-today/latest-studies/story/one-year-after-uks-4-day-work-week-trial-89-say-they-are-continuing-2507276-2024-02-26",
+     "title": "Year after UK's 4-day work week trial, 89% say they are continuing - India Today",
+     "worker_id": "L1-R1",
+     "sub_question_id": "Q3",
+     "snippet": "Out of 61 participating organisations, 54 (89%) are still following the four-day week policy after one year, with 31 (51%) making it permanent.",
+     "published_date": null,
+     "quote_verified": true
+    },
+    {
+     "source_id": "S9",
+     "url": "https://theaisymposium.net/public/reviewing-peer-reviewed-studies-and-registered-trial-reports-transcript",
+     "title": "Reviewing peer-reviewed studies and registered trial reports published through the most recent available date (state the cutoff used, e.g.... (deliberation transcript) | Symposium",
+     "worker_id": "L1-R1",
+     "sub_question_id": "Q3",
+     "snippet": "In the United Kingdom, a one-year follow-up confirmed that 89 percent of the original pilot companies were still utilizing the four-day schedule",
+     "published_date": null,
+     "quote_verified": true
+    },
+    {
+     "source_id": "S10",
+     "url": "https://www.cnbc.com/2024/02/22/four-day-working-week-most-firms-in-worlds-biggest-trial-stick-to-it.html",
+     "title": "Four-day working week: Most firms in world's biggest trial stick to it",
+     "worker_id": "L1-R2",
+     "sub_question_id": "Q3",
+     "snippet": "Of the 61 British companies that took part in a six-month pilot in 2022, at least 54 (89%) said the policy was still in place, while 31 firms (51%) said they had permanently switched to a four-day working week.",
+     "published_date": null,
+     "quote_verified": true
+    },
+    {
+     "source_id": "S11",
+     "url": "https://abcnews.com/amp/Business/4-day-workweek-work-companies-share-results-after/story?id=107635577",
+     "title": "Does a 4-day workweek work? Companies share results after 1 year - ABC News",
+     "worker_id": "L1-R2",
+     "sub_question_id": "Q3",
+     "snippet": "After one year, 51% of the companies have decided to implement the four-day workweek permanently and 89% have decided to continue the structure through the year.",
+     "published_date": null,
+     "quote_verified": true
+    },
+    {
+     "source_id": "S12",
+     "url": "https://remote.com/blog/remote-work/four-day-workweek-vs-true-flexibility",
+     "title": "Four-day workweek: Truly flexible? Then your employees already set their own hours | Remote",
+     "worker_id": "L1-R2",
+     "sub_question_id": "Q3",
+     "snippet": "The experiment to move to a four-day workweek was an overwhelming success, where 92% of companies continued the policy after the six-month trial. Plus, 89% continued at the one year mark, and 51% made the shift permanent",
+     "published_date": null,
+     "quote_verified": true
+    }
+   ]
+  },
+  {
+   "seq": 82,
+   "elapsed_ms": 203440,
+   "type": "phase_change",
+   "phase": "synthesis",
+   "loop": 1,
+   "message": "Revising 2 flagged sentence(s); the rest stays untouched"
+  },
+  {
+   "seq": 83,
+   "elapsed_ms": 211175,
+   "type": "budget_update",
+   "spent_usd": 0.064315,
+   "budget_usd": 0.3,
+   "total_tokens": 42990,
+   "input_tokens": 37800,
+   "output_tokens": 5190,
+   "last_node": "synthesizer",
+   "last_model": "gemini-3.5-flash-lite",
+   "last_cost_usd": 0.001049,
+   "fallback": true
+  },
+  {
+   "seq": 84,
+   "elapsed_ms": 211175,
+   "type": "draft_ready",
+   "revision": 2,
+   "markdown": "# Findings on Productivity and Employee Wellbeing from Large Four-Day Work Week Trials\n\nLarge-scale trials of the four-day work week found that company revenues stayed broadly the same or increased when compared to past periods, while employee wellbeing showed widespread improvements in stress, burnout, and overall health [S1][S2][S4][S5]. A high percentage of participating companies chose to continue operating on a four-day schedule after the trials concluded [S6][S7].\n\n## Productivity and Business Metrics\n\nDuring the UK trial, companies reported that their revenue stayed broadly the same, rising by an average of 1.4% weighted by company size across responding organizations [S1]. When compared to similar periods from previous years, participating organizations reported average revenue increases of 35% [S2]. Additionally, companies saw improvements in staff retention and attendance, with 57% fewer staff leaving and sick days falling by about two-thirds compared to the same period a year earlier [S3].\n\n## Employee Wellbeing and Mental Health\n\nEmployees participating in the trials experienced notable enhancements in their mental and physical health [S4][S5]. Data collected before and after the trials showed that 39% of employees were less stressed, and 71% experienced reduced levels of burnout [S4]. Furthermore, levels of anxiety, fatigue, and sleep issues decreased, while job satisfaction climbed [S4][S5].\n\n## Adoption Rates\n\nSources highlight high retention rates of the four-day work week following the conclusion of the major trials, though exact figures vary by timeframe and reporting source [S6][S7]. Out of 61 companies that took part in the UK experiment, 92% continued with the four-day week, with 18 organizations declaring it a permanent change [S6]. A one-year follow-up found that 89% of companies were still operating over four days, and 51% had decided to make the switch a permanent one [S8][S9].\n\n## Limitations and open questions\n\nEvidence comes primarily from specific national trials such as the UK program involving a limited number of initial firms [S6][S10].\n",
+   "word_count": 304,
+   "edits_applied": 2,
+   "revisions": [
+    {
+     "loop": 1,
+     "edit_id": "E1",
+     "before": "A separate follow-up found that 89% of companies were still operating over four days, and 51% had decided to make the switch a permanent one [S7].",
+     "after": "A one-year follow-up found that 89% of companies were still operating over four days, and 51% had decided to make the switch a permanent one [S8][S9].",
+     "claim_ids": [
+      "C15",
+      "C16"
+     ]
+    },
+    {
+     "loop": 1,
+     "edit_id": "E2",
+     "before": "Evidence comes primarily from specific national trials such as the UK program involving a limited number of initial firms, and long-term global economic impacts across diverse industries remain to be fully determined.",
+     "after": "Evidence comes primarily from specific national trials such as the UK program involving a limited number of initial firms [S6][S10].",
+     "claim_ids": [
+      "C17"
+     ]
+    }
+   ]
+  },
+  {
+   "seq": 85,
+   "elapsed_ms": 211181,
+   "type": "phase_change",
+   "phase": "audit",
+   "loop": 1,
+   "message": "Extracting atomic claims and checking each citation against its verbatim snippet"
+  },
+  {
+   "seq": 86,
+   "elapsed_ms": 219407,
+   "type": "budget_update",
+   "spent_usd": 0.064887,
+   "budget_usd": 0.3,
+   "total_tokens": 43431,
+   "input_tokens": 38041,
+   "output_tokens": 5390,
+   "last_node": "auditor",
+   "last_model": "gemini-3.5-flash-lite",
+   "last_cost_usd": 0.000572,
+   "fallback": true
+  },
+  {
+   "seq": 87,
+   "elapsed_ms": 219407,
+   "type": "claims_extracted",
+   "loop": 1,
+   "total": 17,
+   "reused": 14
+  },
+  {
+   "seq": 88,
+   "elapsed_ms": 231231,
+   "type": "budget_update",
+   "spent_usd": 0.066666,
+   "budget_usd": 0.3,
+   "total_tokens": 45877,
+   "input_tokens": 40012,
+   "output_tokens": 5865,
+   "last_node": "auditor",
+   "last_model": "gemini-3.5-flash-lite",
+   "last_cost_usd": 0.001779,
+   "fallback": true
+  },
+  {
+   "seq": 89,
+   "elapsed_ms": 231231,
+   "type": "audit_verdict",
+   "loop": 1,
+   "claim_id": "C1",
+   "claim_text": "Large-scale trials of the four-day work week found that company revenues stayed broadly the same or increased when compared to past periods.",
+   "anchor": "Large-scale trials of the four-day work week found that company revenues stayed broadly the same or increased when compared to past periods, while employee wellbeing showed widespread improvements in stress, burnout, and overall health [S1][S2][S4][S5].",
+   "cited_source_ids": [
+    "S1",
+    "S2",
+    "S4",
+    "S5"
+   ],
+   "verdict": "supported",
+   "status": "verified",
+   "reasoning": "S1 supports revenue staying broadly the same and rising by 1.4%, and S2 supports increases when compared to previous periods.",
+   "supporting_quote": "companies’ revenue stayed broadly the same over the trial period, rising by 1.4% on average, weighted by company size, across organisations that responded to the survey.",
+   "supporting_source_id": "S1",
+   "suggested_source_id": null,
+   "reused": true
+  },
+  {
+   "seq": 90,
+   "elapsed_ms": 231231,
+   "type": "audit_verdict",
+   "loop": 1,
+   "claim_id": "C2",
+   "claim_text": "Large-scale trials of the four-day work week found that employee wellbeing showed widespread improvements in stress, burnout, and overall health.",
+   "anchor": "Large-scale trials of the four-day work week found that company revenues stayed broadly the same or increased when compared to past periods, while employee wellbeing showed widespread improvements in stress, burnout, and overall health [S1][S2][S4][S5].",
+   "cited_source_ids": [
+    "S1",
+    "S2",
+    "S4",
+    "S5"
+   ],
+   "verdict": "supported",
+   "status": "verified",
+   "reasoning": "S4 and S5 both explicitly support improvements in stress, burnout, and overall health.",
+   "supporting_quote": "Before and after data shows that 39% of employees were less stressed, and 71% had reduced levels of burnout at the end of the trial. Likewise, levels of anxiety, fatigue, and sleep issues decreased, while mental and physical health both improved.",
+   "supporting_source_id": "S4",
+   "suggested_source_id": null,
+   "reused": true
+  },
+  {
+   "seq": 91,
+   "elapsed_ms": 231231,
+   "type": "audit_verdict",
+   "loop": 1,
+   "claim_id": "C3",
+   "claim_text": "A high percentage of participating companies chose to continue operating on a four-day schedule after the trials concluded.",
+   "anchor": "A high percentage of participating companies chose to continue operating on a four-day schedule after the trials concluded [S6][S7].",
+   "cited_source_ids": [
+    "S6",
+    "S7"
+   ],
+   "verdict": "supported",
+   "status": "verified",
+   "reasoning": "S6 and S7 both show that a high percentage of companies continued the schedule.",
+   "supporting_quote": "Of the 61 companies that took part in the experiment, an impressive 92% are continuing with the four-day week",
+   "supporting_source_id": "S6",
+   "suggested_source_id": null,
+   "reused": true
+  },
+  {
+   "seq": 92,
+   "elapsed_ms": 231231,
+   "type": "audit_verdict",
+   "loop": 1,
+   "claim_id": "C4",
+   "claim_text": "During the UK trial, companies reported that their revenue stayed broadly the same, rising by an average of 1.4% weighted by company size across responding organizations.",
+   "anchor": "During the UK trial, companies reported that their revenue stayed broadly the same, rising by an average of 1.4% weighted by company size across responding organizations [S1].",
+   "cited_source_ids": [
+    "S1"
+   ],
+   "verdict": "supported",
+   "status": "verified",
+   "reasoning": "The quote from S1 matches the claim word-for-word.",
+   "supporting_quote": "companies’ revenue stayed broadly the same over the trial period, rising by 1.4% on average, weighted by company size, across organisations that responded to the survey.",
+   "supporting_source_id": "S1",
+   "suggested_source_id": null,
+   "reused": true
+  },
+  {
+   "seq": 93,
+   "elapsed_ms": 231231,
+   "type": "audit_verdict",
+   "loop": 1,
+   "claim_id": "C5",
+   "claim_text": "When compared to similar periods from previous years, participating organizations reported average revenue increases of 35%.",
+   "anchor": "When compared to similar periods from previous years, participating organizations reported average revenue increases of 35% [S2].",
+   "cited_source_ids": [
+    "S2"
+   ],
+   "verdict": "supported",
+   "status": "verified",
+   "reasoning": "The quote from S2 precisely matches the claim.",
+   "supporting_quote": "When compared to a similar period from previous years, organisations reported revenue increases of 35% on average",
+   "supporting_source_id": "S2",
+   "suggested_source_id": null,
+   "reused": true
+  },
+  {
+   "seq": 94,
+   "elapsed_ms": 231231,
+   "type": "audit_verdict",
+   "loop": 1,
+   "claim_id": "C6",
+   "claim_text": "Companies saw improvements in staff retention and attendance, with 57% fewer staff leaving compared to the same period a year earlier.",
+   "anchor": "Additionally, companies saw improvements in staff retention and attendance, with 57% fewer staff leaving and sick days falling by about two-thirds compared to the same period a year earlier [S3].",
+   "cited_source_ids": [
+    "S3"
+   ],
+   "verdict": "supported",
+   "status": "verified",
+   "reasoning": "The quote from S3 matches the 57% staff leaving detail.",
+   "supporting_quote": "57% fewer staff left the companies taking part compared with the same period a year earlier",
+   "supporting_source_id": "S3",
+   "suggested_source_id": null,
+   "reused": true
+  },
+  {
+   "seq": 95,
+   "elapsed_ms": 231231,
+   "type": "audit_verdict",
+   "loop": 1,
+   "claim_id": "C7",
+   "claim_text": "Companies saw improvements in staff retention and attendance, with sick days falling by about two-thirds compared to the same period a year earlier.",
+   "anchor": "Additionally, companies saw improvements in staff retention and attendance, with 57% fewer staff leaving and sick days falling by about two-thirds compared to the same period a year earlier [S3].",
+   "cited_source_ids": [
+    "S3"
+   ],
+   "verdict": "supported",
+   "status": "verified",
+   "reasoning": "S3 explicitly states sick days fell by about two-thirds.",
+   "supporting_quote": "sick days fell by about two-thirds and 57% fewer staff left the companies taking part compared with the same period a year earlier",
+   "supporting_source_id": "S3",
+   "suggested_source_id": null,
+   "reused": true
+  },
+  {
+   "seq": 96,
+   "elapsed_ms": 231231,
+   "type": "audit_verdict",
+   "loop": 1,
+   "claim_id": "C8",
+   "claim_text": "Employees participating in the trials experienced notable enhancements in their mental and physical health.",
+   "anchor": "Employees participating in the trials experienced notable enhancements in their mental and physical health [S4][S5].",
+   "cited_source_ids": [
+    "S4",
+    "S5"
+   ],
+   "verdict": "supported",
+   "status": "verified",
+   "reasoning": "Both S4 and S5 state that mental and physical health improved.",
+   "supporting_quote": "mental and physical health both improved.",
+   "supporting_source_id": "S4",
+   "suggested_source_id": null,
+   "reused": true
+  },
+  {
+   "seq": 97,
+   "elapsed_ms": 231231,
+   "type": "audit_verdict",
+   "loop": 1,
+   "claim_id": "C9",
+   "claim_text": "Data collected before and after the trials showed that 39% of employees were less stressed.",
+   "anchor": "Data collected before and after the trials showed that 39% of employees were less stressed, and 71% experienced reduced levels of burnout [S4].",
+   "cited_source_ids": [
+    "S4"
+   ],
+   "verdict": "supported",
+   "status": "verified",
+   "reasoning": "The quote from S4 matches the claim about 39% of employees being less stressed.",
+   "supporting_quote": "Before and after data shows that 39% of employees were less stressed",
+   "supporting_source_id": "S4",
+   "suggested_source_id": null,
+   "reused": true
+  },
+  {
+   "seq": 98,
+   "elapsed_ms": 231231,
+   "type": "audit_verdict",
+   "loop": 1,
+   "claim_id": "C10",
+   "claim_text": "Data collected before and after the trials showed that 71% of employees experienced reduced levels of burnout.",
+   "anchor": "Data collected before and after the trials showed that 39% of employees were less stressed, and 71% experienced reduced levels of burnout [S4].",
+   "cited_source_ids": [
+    "S4"
+   ],
+   "verdict": "supported",
+   "status": "verified",
+   "reasoning": "The quote from S4 matches the claim about 71% having reduced burnout.",
+   "supporting_quote": "71% had reduced levels of burnout at the end of the trial.",
+   "supporting_source_id": "S4",
+   "suggested_source_id": null,
+   "reused": true
+  },
+  {
+   "seq": 99,
+   "elapsed_ms": 231232,
+   "type": "audit_verdict",
+   "loop": 1,
+   "claim_id": "C11",
+   "claim_text": "Levels of anxiety, fatigue, and sleep issues decreased, while job satisfaction climbed.",
+   "anchor": "Furthermore, levels of anxiety, fatigue, and sleep issues decreased, while job satisfaction climbed [S4][S5].",
+   "cited_source_ids": [
+    "S4",
+    "S5"
+   ],
+   "verdict": "supported",
+   "status": "verified",
+   "reasoning": "S4 and S5 together cover the decrease in anxiety, fatigue, sleep issues and the climb in job satisfaction.",
+   "supporting_quote": "Likewise, levels of anxiety, fatigue, and sleep issues decreased, while mental and physical health both improved.",
+   "supporting_source_id": "S4",
+   "suggested_source_id": null,
+   "reused": true
+  },
+  {
+   "seq": 100,
+   "elapsed_ms": 231232,
+   "type": "audit_verdict",
+   "loop": 1,
+   "claim_id": "C12",
+   "claim_text": "Sources highlight high retention rates of the four-day work week following the conclusion of the major trials, though exact figures vary by timeframe and reporting source.",
+   "anchor": "Sources highlight high retention rates of the four-day work week following the conclusion of the major trials, though exact figures vary by timeframe and reporting source [S6][S7].",
+   "cited_source_ids": [
+    "S6",
+    "S7"
+   ],
+   "verdict": "supported",
+   "status": "verified",
+   "reasoning": "S6 and S7 show high continuation/adoption rates with varying figures (92% continuing vs 89% operating over four days and 51% making it permanent).",
+   "supporting_quote": "Of the 61 companies that took part in the experiment, an impressive 92% are continuing with the four-day week, and 18 of those organizations have declared that it will be a permanent change.",
+   "supporting_source_id": "S6",
+   "suggested_source_id": null,
+   "reused": true
+  },
+  {
+   "seq": 101,
+   "elapsed_ms": 231232,
+   "type": "audit_verdict",
+   "loop": 1,
+   "claim_id": "C13",
+   "claim_text": "Out of 61 companies that took part in the UK experiment, 92% continued with the four-day week.",
+   "anchor": "Out of 61 companies that took part in the UK experiment, 92% continued with the four-day week, with 18 organizations declaring it a permanent change [S6].",
+   "cited_source_ids": [
+    "S6"
+   ],
+   "verdict": "supported",
+   "status": "verified",
+   "reasoning": "The cited snippet explicitly states that 92% of the 61 companies are continuing with the four-day week.",
+   "supporting_quote": "Of the 61 companies that took part in the experiment, an impressive 92% are continuing with the four-day week",
+   "supporting_source_id": "S6",
+   "suggested_source_id": null,
+   "reused": true
+  },
+  {
+   "seq": 102,
+   "elapsed_ms": 231232,
+   "type": "audit_verdict",
+   "loop": 1,
+   "claim_id": "C14",
+   "claim_text": "Out of 61 companies that took part in the UK experiment, 18 organizations declared it a permanent change.",
+   "anchor": "Out of 61 companies that took part in the UK experiment, 92% continued with the four-day week, with 18 organizations declaring it a permanent change [S6].",
+   "cited_source_ids": [
+    "S6"
+   ],
+   "verdict": "supported",
+   "status": "verified",
+   "reasoning": "The cited snippet clearly states that 18 organizations declared it will be a permanent change.",
+   "supporting_quote": "18 of those organizations have declared that it will be a permanent change.",
+   "supporting_source_id": "S6",
+   "suggested_source_id": null,
+   "reused": true
+  },
+  {
+   "seq": 103,
+   "elapsed_ms": 231232,
+   "type": "audit_verdict",
+   "loop": 1,
+   "claim_id": "C18",
+   "claim_text": "A one-year follow-up found that 89% of companies were still operating over four days.",
+   "anchor": "A one-year follow-up found that 89% of companies were still operating over four days, and 51% had decided to make the switch a permanent one [S8][S9].",
+   "cited_source_ids": [
+    "S8",
+    "S9"
+   ],
+   "verdict": "supported",
+   "status": "verified",
+   "reasoning": "Snippet S8 directly states that 89% are still following the policy after one year.",
+   "supporting_quote": "Out of 61 participating organisations, 54 (89%) are still following the four-day week policy after one year",
+   "supporting_source_id": "S8",
+   "suggested_source_id": null,
+   "reused": false
+  },
+  {
+   "seq": 104,
+   "elapsed_ms": 231232,
+   "type": "audit_verdict",
+   "loop": 1,
+   "claim_id": "C19",
+   "claim_text": "A one-year follow-up found that 51% of companies had decided to make the switch a permanent one.",
+   "anchor": "A one-year follow-up found that 89% of companies were still operating over four days, and 51% had decided to make the switch a permanent one [S8][S9].",
+   "cited_source_ids": [
+    "S8",
+    "S9"
+   ],
+   "verdict": "partially_supported",
+   "status": "needs_check",
+   "reasoning": "Source S8 states 51% made it permanent, but does not explicitly frame it as a 'one-year follow-up' finding for the 51% stat in the same direct manner as S9 or S11, though S8 is a one-year article. However, S9 does not mention the 51% figure. S8 mentions 51% making it permanent in the context of the one-year follow-up article, but the wording 'decided to make the switch a permanent one' is slightly different or missing the explicit one-year timeline for that specific 51% in S9.",
+   "supporting_quote": "with 31 (51%) making it permanent.",
+   "supporting_source_id": "S8",
+   "suggested_source_id": null,
+   "reused": false
+  },
+  {
+   "seq": 105,
+   "elapsed_ms": 231232,
+   "type": "audit_verdict",
+   "loop": 1,
+   "claim_id": "C20",
+   "claim_text": "Evidence comes primarily from specific national trials such as the UK program involving a limited number of initial firms.",
+   "anchor": "Evidence comes primarily from specific national trials such as the UK program involving a limited number of initial firms [S6][S10].",
+   "cited_source_ids": [
+    "S6",
+    "S10"
+   ],
+   "verdict": "partially_supported",
+   "status": "needs_check",
+   "reasoning": "The snippets mention 61 companies and a UK pilot/experiment, supporting part of the claim, but do not explicitly discuss 'evidence comes primarily from specific national trials' as a broad statement.",
+   "supporting_quote": "Of the 61 companies that took part in the experiment, an impressive 92% are continuing with the four-day week",
+   "supporting_source_id": "S6",
+   "suggested_source_id": null,
+   "reused": false
+  },
+  {
+   "seq": 106,
+   "elapsed_ms": 231232,
+   "type": "audit_summary",
+   "loop": 1,
+   "total": 17,
+   "verified": 15,
+   "needs_check": 2,
+   "conflicting": 0,
+   "decision": "remediate",
+   "reason": "2 of 17 claims flagged; re-researching them."
+  },
+  {
+   "seq": 107,
+   "elapsed_ms": 231236,
+   "type": "phase_change",
+   "phase": "remediation",
+   "loop": 2,
+   "message": "Re-researching 2 flagged claim(s) only"
+  },
+  {
+   "seq": 108,
+   "elapsed_ms": 232345,
+   "type": "budget_update",
+   "spent_usd": 0.066947,
+   "budget_usd": 0.3,
+   "total_tokens": 46336,
+   "input_tokens": 40406,
+   "output_tokens": 5930,
+   "last_node": "supervisor",
+   "last_model": "gemini-3.5-flash-lite",
+   "last_cost_usd": 0.000281,
+   "fallback": true
+  },
+  {
+   "seq": 109,
+   "elapsed_ms": 232345,
+   "type": "remediation_planned",
+   "loop": 2,
+   "targets": [
+    {
+     "claim_id": "C19",
+     "claim_text": "A one-year follow-up found that 51% of companies had decided to make the switch a permanent one.",
+     "verdict": "partially_supported",
+     "search_query": "4 day week global UK trial one year follow up 51 percent permanent"
+    },
+    {
+     "claim_id": "C20",
+     "claim_text": "Evidence comes primarily from specific national trials such as the UK program involving a limited number of initial firms.",
+     "verdict": "partially_supported",
+     "search_query": "UK four day week pilot results 61 companies trial findings"
+    }
+   ]
+  },
+  {
+   "seq": 110,
+   "elapsed_ms": 232349,
+   "type": "worker_started",
+   "worker_id": "L2-R1",
+   "kind": "remediation",
+   "loop": 2,
+   "sub_question_id": "Q3",
+   "question": "A one-year follow-up found that 51% of companies had decided to make the switch a permanent one.",
+   "queries": [
+    "4 day week global UK trial one year follow up 51 percent permanent"
+   ],
+   "target_claim_ids": [
+    "C19"
+   ]
+  },
+  {
+   "seq": 111,
+   "elapsed_ms": 232349,
+   "type": "worker_started",
+   "worker_id": "L2-R2",
+   "kind": "remediation",
+   "loop": 2,
+   "sub_question_id": "Q3",
+   "question": "Evidence comes primarily from specific national trials such as the UK program involving a limited number of initial firms.",
+   "queries": [
+    "UK four day week pilot results 61 companies trial findings"
+   ],
+   "target_claim_ids": [
+    "C20"
+   ]
+  },
+  {
+   "seq": 112,
+   "elapsed_ms": 233398,
+   "type": "budget_update",
+   "spent_usd": 0.074947,
+   "budget_usd": 0.3,
+   "total_tokens": 46336,
+   "input_tokens": 40406,
+   "output_tokens": 5930,
+   "last_node": "researcher_worker",
+   "last_model": "tavily:basic",
+   "last_cost_usd": 0.008,
+   "fallback": false
+  },
+  {
+   "seq": 113,
+   "elapsed_ms": 233398,
+   "type": "source_found",
+   "worker_id": "L2-R2",
+   "query": "UK four day week pilot results 61 companies trial findings",
+   "url": "https://4dayweek.com/s/UK-4-Day-Week-Pilot-2023.pdf",
+   "title": "UK+4+Day+Week+Pilot+2023.pdf",
+   "preview": "# INTRODUCTION Autonomy The UK’s four-day week pilot 9"
+  },
+  {
+   "seq": 114,
+   "elapsed_ms": 233398,
+   "type": "source_found",
+   "worker_id": "L2-R2",
+   "query": "UK four day week pilot results 61 companies trial findings",
+   "url": "https://www.labourproviders.org.uk/the-results-are-in-the-uks-four-day-week-pilot",
+   "title": "Association of Labour Providers » The results are in: The UK’s four-day week pilot",
+   "preview": "The trial was a resounding success. Of the 61 companies that participated, 56 are continuing with the four day week (92%), with 18 confirming the policy is a permanent change.\nBenefits of shorter working hours were…"
+  },
+  {
+   "seq": 115,
+   "elapsed_ms": 233398,
+   "type": "source_found",
+   "worker_id": "L2-R2",
+   "query": "UK four day week pilot results 61 companies trial findings",
+   "url": "https://weeklysignalnotes.substack.com/p/the-four-day-week-pilot-what-61-uk",
+   "title": "The Four-Day Week Pilot: What 61 UK Companies Found",
+   "preview": "Of the 61 British companies that tried a four-day week in 2022, 56 kept it when the trial ended, and 18 made it permanent on the spot. A year later, at least 54 were still running it."
+  },
+  {
+   "seq": 116,
+   "elapsed_ms": 233398,
+   "type": "source_found",
+   "worker_id": "L2-R2",
+   "query": "UK four day week pilot results 61 companies trial findings",
+   "url": "https://www.studocu.com/ro/document/universitatea-vasile-alecsandri-din-bacau/analiza-datelor-pentru-afaceri/the-results-are-in-findings-from-the-uks-4-day-week-pilot-study/163541581",
+   "title": "The Results Are In: Findings from the UK's 4-Day Week Pilot Study - Studocu",
+   "preview": "»»The trial was a resounding success. Of the 61 companies\nthat participated, 56 are continuing with the four-\nday week (92%), with 18 confirming the policy is a\npermanent change.\n»»Some of the most extensive benefits of…"
+  },
+  {
+   "seq": 117,
+   "elapsed_ms": 234886,
+   "type": "budget_update",
+   "spent_usd": 0.077206,
+   "budget_usd": 0.3,
+   "total_tokens": 52187,
+   "input_tokens": 46028,
+   "output_tokens": 6159,
+   "last_node": "researcher_worker",
+   "last_model": "gemini-3.5-flash-lite",
+   "last_cost_usd": 0.002259,
+   "fallback": false
+  },
+  {
+   "seq": 118,
+   "elapsed_ms": 234886,
+   "type": "worker_completed",
+   "worker_id": "L2-R2",
+   "status": "ok",
+   "findings": 2,
+   "hits_seen": 4,
+   "notes": "The selected passages establish that the UK trial involved 61 companies and approximately 2,900 workers [R1, R3]. The program took place from June to December 2022 [R1, R3]. Participating organizations maintained 100% pay while reducing work hours [R1, R3].",
+   "error": null
+  },
+  {
+   "seq": 119,
+   "elapsed_ms": 235014,
+   "type": "budget_update",
+   "spent_usd": 0.085206,
+   "budget_usd": 0.3,
+   "total_tokens": 52187,
+   "input_tokens": 46028,
+   "output_tokens": 6159,
+   "last_node": "researcher_worker",
+   "last_model": "tavily:basic",
+   "last_cost_usd": 0.008,
+   "fallback": false
+  },
+  {
+   "seq": 120,
+   "elapsed_ms": 235015,
+   "type": "source_found",
+   "worker_id": "L2-R1",
+   "query": "4 day week global UK trial one year follow up 51 percent permanent",
+   "url": "https://www.takeroon.com/blog/4-day-work-week-evidence",
+   "title": "4 Day Work Week Trials: UK and Six-Country Results | Roon",
+   "preview": "# What Is a 4 Day Work Week? Two Models, Not One\nOne year later, the follow-up was strong. Autonomy's \"Making It Stick\" report found at least 54 of 61 firms (89%) were still operating a four-day week, and at least 31…"
+  },
+  {
+   "seq": 121,
+   "elapsed_ms": 235015,
+   "type": "source_found",
+   "worker_id": "L2-R1",
+   "query": "4 day week global UK trial one year follow up 51 percent permanent",
+   "url": "https://www.cnbc.com/amp/2024/02/22/four-day-working-week-most-firms-in-worlds-biggest-trial-stick-to-it.html",
+   "title": "Four-day working week: Most firms in world's biggest trial stick to it",
+   "preview": "Most UK firms stick with a four-day working week after taking part in world's biggest trial\nOf the 61 companies that took part in a six-month four-day working week pilot in 2022, at least 54 (89%) said the policy was…"
+  },
+  {
+   "seq": 122,
+   "elapsed_ms": 237034,
+   "type": "budget_update",
+   "spent_usd": 0.087043,
+   "budget_usd": 0.3,
+   "total_tokens": 56170,
+   "input_tokens": 49719,
+   "output_tokens": 6451,
+   "last_node": "researcher_worker",
+   "last_model": "gemini-3.5-flash-lite",
+   "last_cost_usd": 0.001837,
+   "fallback": false
+  },
+  {
+   "seq": 123,
+   "elapsed_ms": 237034,
+   "type": "worker_completed",
+   "worker_id": "L2-R1",
+   "status": "ok",
+   "findings": 2,
+   "hits_seen": 2,
+   "notes": "A one-year follow-up of the UK four-day work week pilot found that 89% of firms were still operating a four-day week [R1]. Additionally, 51% of the companies (at least 31 firms) had decided to make the switch a permanent one [R1]. These findings were detailed in Autonomy's 'Making It Stick' report [R1]. Both sources are consistent regarding these statistics [R1, R2].",
+   "error": null
+  },
+  {
+   "seq": 124,
+   "elapsed_ms": 237036,
+   "type": "evidence_registered",
+   "total": 16,
+   "added": [
+    {
+     "source_id": "S13",
+     "url": "https://www.takeroon.com/blog/4-day-work-week-evidence",
+     "title": "4 Day Work Week Trials: UK and Six-Country Results | Roon",
+     "worker_id": "L2-R1",
+     "sub_question_id": "Q3",
+     "snippet": "One year later, the follow-up was strong. Autonomy's \"Making It Stick\" report found at least 54 of 61 firms (89%) were still operating a four-day week, and at least 31 (51%) had made it permanent.",
+     "published_date": null,
+     "quote_verified": true
+    },
+    {
+     "source_id": "S14",
+     "url": "https://www.cnbc.com/amp/2024/02/22/four-day-working-week-most-firms-in-worlds-biggest-trial-stick-to-it.html",
+     "title": "Four-day working week: Most firms in world's biggest trial stick to it",
+     "worker_id": "L2-R1",
+     "sub_question_id": "Q3",
+     "snippet": "Of the 61 companies that took part in a six-month four-day working week pilot in 2022, at least 54 (89%) said the policy was still in place, while 31 firms (51%) said they had permanently switched to a shorter working week.",
+     "published_date": null,
+     "quote_verified": true
+    },
+    {
+     "source_id": "S15",
+     "url": "https://4dayweek.com/s/UK-4-Day-Week-Pilot-2023.pdf",
+     "title": "UK+4+Day+Week+Pilot+2023.pdf",
+     "worker_id": "L2-R2",
+     "sub_question_id": "Q3",
+     "snippet": "This report details the full findings of the world’s largest four-day working week trial to date, comprising 61 companies and around 2,900 workers, that took place in the UK from June to December 2022.",
+     "published_date": null,
+     "quote_verified": true
+    },
+    {
+     "source_id": "S16",
+     "url": "https://weeklysignalnotes.substack.com/p/the-four-day-week-pilot-what-61-uk",
+     "title": "The Four-Day Week Pilot: What 61 UK Companies Found",
+     "worker_id": "L2-R2",
+     "sub_question_id": "Q3",
+     "snippet": "Between June and December 2022, 61 companies and about 2,900 workers in the UK moved to a four-day week with no cut in pay.",
+     "published_date": null,
+     "quote_verified": true
+    }
+   ]
+  },
+  {
+   "seq": 125,
+   "elapsed_ms": 237039,
+   "type": "phase_change",
+   "phase": "synthesis",
+   "loop": 2,
+   "message": "Revising 2 flagged sentence(s); the rest stays untouched"
+  },
+  {
+   "seq": 126,
+   "elapsed_ms": 237998,
+   "type": "budget_update",
+   "spent_usd": 0.088254,
+   "budget_usd": 0.3,
+   "total_tokens": 59267,
+   "input_tokens": 52688,
+   "output_tokens": 6579,
+   "last_node": "synthesizer",
+   "last_model": "gemini-3.5-flash-lite",
+   "last_cost_usd": 0.001211,
+   "fallback": true
+  },
+  {
+   "seq": 127,
+   "elapsed_ms": 237998,
+   "type": "draft_ready",
+   "revision": 3,
+   "markdown": "# Findings on Productivity and Employee Wellbeing from Large Four-Day Work Week Trials\n\nLarge-scale trials of the four-day work week found that company revenues stayed broadly the same or increased when compared to past periods, while employee wellbeing showed widespread improvements in stress, burnout, and overall health [S1][S2][S4][S5]. A high percentage of participating companies chose to continue operating on a four-day schedule after the trials concluded [S6][S7].\n\n## Productivity and Business Metrics\n\nDuring the UK trial, companies reported that their revenue stayed broadly the same, rising by an average of 1.4% weighted by company size across responding organizations [S1]. When compared to similar periods from previous years, participating organizations reported average revenue increases of 35% [S2]. Additionally, companies saw improvements in staff retention and attendance, with 57% fewer staff leaving and sick days falling by about two-thirds compared to the same period a year earlier [S3].\n\n## Employee Wellbeing and Mental Health\n\nEmployees participating in the trials experienced notable enhancements in their mental and physical health [S4][S5]. Data collected before and after the trials showed that 39% of employees were less stressed, and 71% experienced reduced levels of burnout [S4]. Furthermore, levels of anxiety, fatigue, and sleep issues decreased, while job satisfaction climbed [S4][S5].\n\n## Adoption Rates\n\nSources highlight high retention rates of the four-day work week following the conclusion of the major trials, though exact figures vary by timeframe and reporting source [S6][S7]. Out of 61 companies that took part in the UK experiment, 92% continued with the four-day week, with 18 organizations declaring it a permanent change [S6]. A one-year follow-up found that 89% of companies were still operating over four days, and 51% had decided to make the switch a permanent one [S8][S12].\n\n## Limitations and open questions\n\nEvidence comes primarily from national trials such as the UK program involving 61 participating companies [S6][S10].\n",
+   "word_count": 300,
+   "edits_applied": 2,
+   "revisions": [
+    {
+     "loop": 2,
+     "edit_id": "E1",
+     "before": "A one-year follow-up found that 89% of companies were still operating over four days, and 51% had decided to make the switch a permanent one [S8][S9].",
+     "after": "A one-year follow-up found that 89% of companies were still operating over four days, and 51% had decided to make the switch a permanent one [S8][S12].",
+     "claim_ids": [
+      "C19"
+     ]
+    },
+    {
+     "loop": 2,
+     "edit_id": "E2",
+     "before": "Evidence comes primarily from specific national trials such as the UK program involving a limited number of initial firms [S6][S10].",
+     "after": "Evidence comes primarily from national trials such as the UK program involving 61 participating companies [S6][S10].",
+     "claim_ids": [
+      "C20"
+     ]
+    }
+   ]
+  },
+  {
+   "seq": 128,
+   "elapsed_ms": 238004,
+   "type": "phase_change",
+   "phase": "audit",
+   "loop": 2,
+   "message": "Extracting atomic claims and checking each citation against its verbatim snippet"
+  },
+  {
+   "seq": 129,
+   "elapsed_ms": 244084,
+   "type": "budget_update",
+   "spent_usd": 0.088826,
+   "budget_usd": 0.3,
+   "total_tokens": 59707,
+   "input_tokens": 52928,
+   "output_tokens": 6779,
+   "last_node": "auditor",
+   "last_model": "gemini-3.5-flash-lite",
+   "last_cost_usd": 0.000572,
+   "fallback": true
+  },
+  {
+   "seq": 130,
+   "elapsed_ms": 244084,
+   "type": "claims_extracted",
+   "loop": 2,
+   "total": 17,
+   "reused": 14
+  },
+  {
+   "seq": 131,
+   "elapsed_ms": 245771,
+   "type": "budget_update",
+   "spent_usd": 0.090361,
+   "budget_usd": 0.3,
+   "total_tokens": 62463,
+   "input_tokens": 55362,
+   "output_tokens": 7101,
+   "last_node": "auditor",
+   "last_model": "gemini-3.5-flash-lite",
+   "last_cost_usd": 0.001535,
+   "fallback": true
+  },
+  {
+   "seq": 132,
+   "elapsed_ms": 245771,
+   "type": "audit_verdict",
+   "loop": 2,
+   "claim_id": "C1",
+   "claim_text": "Large-scale trials of the four-day work week found that company revenues stayed broadly the same or increased when compared to past periods.",
+   "anchor": "Large-scale trials of the four-day work week found that company revenues stayed broadly the same or increased when compared to past periods, while employee wellbeing showed widespread improvements in stress, burnout, and overall health [S1][S2][S4][S5].",
+   "cited_source_ids": [
+    "S1",
+    "S2",
+    "S4",
+    "S5"
+   ],
+   "verdict": "supported",
+   "status": "verified",
+   "reasoning": "S1 supports revenue staying broadly the same and rising by 1.4%, and S2 supports increases when compared to previous periods.",
+   "supporting_quote": "companies’ revenue stayed broadly the same over the trial period, rising by 1.4% on average, weighted by company size, across organisations that responded to the survey.",
+   "supporting_source_id": "S1",
+   "suggested_source_id": null,
+   "reused": true
+  },
+  {
+   "seq": 133,
+   "elapsed_ms": 245771,
+   "type": "audit_verdict",
+   "loop": 2,
+   "claim_id": "C2",
+   "claim_text": "Large-scale trials of the four-day work week found that employee wellbeing showed widespread improvements in stress, burnout, and overall health.",
+   "anchor": "Large-scale trials of the four-day work week found that company revenues stayed broadly the same or increased when compared to past periods, while employee wellbeing showed widespread improvements in stress, burnout, and overall health [S1][S2][S4][S5].",
+   "cited_source_ids": [
+    "S1",
+    "S2",
+    "S4",
+    "S5"
+   ],
+   "verdict": "supported",
+   "status": "verified",
+   "reasoning": "S4 and S5 both explicitly support improvements in stress, burnout, and overall health.",
+   "supporting_quote": "Before and after data shows that 39% of employees were less stressed, and 71% had reduced levels of burnout at the end of the trial. Likewise, levels of anxiety, fatigue, and sleep issues decreased, while mental and physical health both improved.",
+   "supporting_source_id": "S4",
+   "suggested_source_id": null,
+   "reused": true
+  },
+  {
+   "seq": 134,
+   "elapsed_ms": 245771,
+   "type": "audit_verdict",
+   "loop": 2,
+   "claim_id": "C3",
+   "claim_text": "A high percentage of participating companies chose to continue operating on a four-day schedule after the trials concluded.",
+   "anchor": "A high percentage of participating companies chose to continue operating on a four-day schedule after the trials concluded [S6][S7].",
+   "cited_source_ids": [
+    "S6",
+    "S7"
+   ],
+   "verdict": "supported",
+   "status": "verified",
+   "reasoning": "S6 and S7 both show that a high percentage of companies continued the schedule.",
+   "supporting_quote": "Of the 61 companies that took part in the experiment, an impressive 92% are continuing with the four-day week",
+   "supporting_source_id": "S6",
+   "suggested_source_id": null,
+   "reused": true
+  },
+  {
+   "seq": 135,
+   "elapsed_ms": 245771,
+   "type": "audit_verdict",
+   "loop": 2,
+   "claim_id": "C4",
+   "claim_text": "During the UK trial, companies reported that their revenue stayed broadly the same, rising by an average of 1.4% weighted by company size across responding organizations.",
+   "anchor": "During the UK trial, companies reported that their revenue stayed broadly the same, rising by an average of 1.4% weighted by company size across responding organizations [S1].",
+   "cited_source_ids": [
+    "S1"
+   ],
+   "verdict": "supported",
+   "status": "verified",
+   "reasoning": "The quote from S1 matches the claim word-for-word.",
+   "supporting_quote": "companies’ revenue stayed broadly the same over the trial period, rising by 1.4% on average, weighted by company size, across organisations that responded to the survey.",
+   "supporting_source_id": "S1",
+   "suggested_source_id": null,
+   "reused": true
+  },
+  {
+   "seq": 136,
+   "elapsed_ms": 245771,
+   "type": "audit_verdict",
+   "loop": 2,
+   "claim_id": "C5",
+   "claim_text": "When compared to similar periods from previous years, participating organizations reported average revenue increases of 35%.",
+   "anchor": "When compared to similar periods from previous years, participating organizations reported average revenue increases of 35% [S2].",
+   "cited_source_ids": [
+    "S2"
+   ],
+   "verdict": "supported",
+   "status": "verified",
+   "reasoning": "The quote from S2 precisely matches the claim.",
+   "supporting_quote": "When compared to a similar period from previous years, organisations reported revenue increases of 35% on average",
+   "supporting_source_id": "S2",
+   "suggested_source_id": null,
+   "reused": true
+  },
+  {
+   "seq": 137,
+   "elapsed_ms": 245771,
+   "type": "audit_verdict",
+   "loop": 2,
+   "claim_id": "C6",
+   "claim_text": "Companies saw improvements in staff retention and attendance, with 57% fewer staff leaving compared to the same period a year earlier.",
+   "anchor": "Additionally, companies saw improvements in staff retention and attendance, with 57% fewer staff leaving and sick days falling by about two-thirds compared to the same period a year earlier [S3].",
+   "cited_source_ids": [
+    "S3"
+   ],
+   "verdict": "supported",
+   "status": "verified",
+   "reasoning": "The quote from S3 matches the 57% staff leaving detail.",
+   "supporting_quote": "57% fewer staff left the companies taking part compared with the same period a year earlier",
+   "supporting_source_id": "S3",
+   "suggested_source_id": null,
+   "reused": true
+  },
+  {
+   "seq": 138,
+   "elapsed_ms": 245771,
+   "type": "audit_verdict",
+   "loop": 2,
+   "claim_id": "C7",
+   "claim_text": "Companies saw improvements in staff retention and attendance, with sick days falling by about two-thirds compared to the same period a year earlier.",
+   "anchor": "Additionally, companies saw improvements in staff retention and attendance, with 57% fewer staff leaving and sick days falling by about two-thirds compared to the same period a year earlier [S3].",
+   "cited_source_ids": [
+    "S3"
+   ],
+   "verdict": "supported",
+   "status": "verified",
+   "reasoning": "S3 explicitly states sick days fell by about two-thirds.",
+   "supporting_quote": "sick days fell by about two-thirds and 57% fewer staff left the companies taking part compared with the same period a year earlier",
+   "supporting_source_id": "S3",
+   "suggested_source_id": null,
+   "reused": true
+  },
+  {
+   "seq": 139,
+   "elapsed_ms": 245771,
+   "type": "audit_verdict",
+   "loop": 2,
+   "claim_id": "C8",
+   "claim_text": "Employees participating in the trials experienced notable enhancements in their mental and physical health.",
+   "anchor": "Employees participating in the trials experienced notable enhancements in their mental and physical health [S4][S5].",
+   "cited_source_ids": [
+    "S4",
+    "S5"
+   ],
+   "verdict": "supported",
+   "status": "verified",
+   "reasoning": "Both S4 and S5 state that mental and physical health improved.",
+   "supporting_quote": "mental and physical health both improved.",
+   "supporting_source_id": "S4",
+   "suggested_source_id": null,
+   "reused": true
+  },
+  {
+   "seq": 140,
+   "elapsed_ms": 245771,
+   "type": "audit_verdict",
+   "loop": 2,
+   "claim_id": "C9",
+   "claim_text": "Data collected before and after the trials showed that 39% of employees were less stressed.",
+   "anchor": "Data collected before and after the trials showed that 39% of employees were less stressed, and 71% experienced reduced levels of burnout [S4].",
+   "cited_source_ids": [
+    "S4"
+   ],
+   "verdict": "supported",
+   "status": "verified",
+   "reasoning": "The quote from S4 matches the claim about 39% of employees being less stressed.",
+   "supporting_quote": "Before and after data shows that 39% of employees were less stressed",
+   "supporting_source_id": "S4",
+   "suggested_source_id": null,
+   "reused": true
+  },
+  {
+   "seq": 141,
+   "elapsed_ms": 245772,
+   "type": "audit_verdict",
+   "loop": 2,
+   "claim_id": "C10",
+   "claim_text": "Data collected before and after the trials showed that 71% of employees experienced reduced levels of burnout.",
+   "anchor": "Data collected before and after the trials showed that 39% of employees were less stressed, and 71% experienced reduced levels of burnout [S4].",
+   "cited_source_ids": [
+    "S4"
+   ],
+   "verdict": "supported",
+   "status": "verified",
+   "reasoning": "The quote from S4 matches the claim about 71% having reduced burnout.",
+   "supporting_quote": "71% had reduced levels of burnout at the end of the trial.",
+   "supporting_source_id": "S4",
+   "suggested_source_id": null,
+   "reused": true
+  },
+  {
+   "seq": 142,
+   "elapsed_ms": 245772,
+   "type": "audit_verdict",
+   "loop": 2,
+   "claim_id": "C11",
+   "claim_text": "Levels of anxiety, fatigue, and sleep issues decreased, while job satisfaction climbed.",
+   "anchor": "Furthermore, levels of anxiety, fatigue, and sleep issues decreased, while job satisfaction climbed [S4][S5].",
+   "cited_source_ids": [
+    "S4",
+    "S5"
+   ],
+   "verdict": "supported",
+   "status": "verified",
+   "reasoning": "S4 and S5 together cover the decrease in anxiety, fatigue, sleep issues and the climb in job satisfaction.",
+   "supporting_quote": "Likewise, levels of anxiety, fatigue, and sleep issues decreased, while mental and physical health both improved.",
+   "supporting_source_id": "S4",
+   "suggested_source_id": null,
+   "reused": true
+  },
+  {
+   "seq": 143,
+   "elapsed_ms": 245772,
+   "type": "audit_verdict",
+   "loop": 2,
+   "claim_id": "C12",
+   "claim_text": "Sources highlight high retention rates of the four-day work week following the conclusion of the major trials, though exact figures vary by timeframe and reporting source.",
+   "anchor": "Sources highlight high retention rates of the four-day work week following the conclusion of the major trials, though exact figures vary by timeframe and reporting source [S6][S7].",
+   "cited_source_ids": [
+    "S6",
+    "S7"
+   ],
+   "verdict": "supported",
+   "status": "verified",
+   "reasoning": "S6 and S7 show high continuation/adoption rates with varying figures (92% continuing vs 89% operating over four days and 51% making it permanent).",
+   "supporting_quote": "Of the 61 companies that took part in the experiment, an impressive 92% are continuing with the four-day week, and 18 of those organizations have declared that it will be a permanent change.",
+   "supporting_source_id": "S6",
+   "suggested_source_id": null,
+   "reused": true
+  },
+  {
+   "seq": 144,
+   "elapsed_ms": 245772,
+   "type": "audit_verdict",
+   "loop": 2,
+   "claim_id": "C13",
+   "claim_text": "Out of 61 companies that took part in the UK experiment, 92% continued with the four-day week.",
+   "anchor": "Out of 61 companies that took part in the UK experiment, 92% continued with the four-day week, with 18 organizations declaring it a permanent change [S6].",
+   "cited_source_ids": [
+    "S6"
+   ],
+   "verdict": "supported",
+   "status": "verified",
+   "reasoning": "The cited snippet explicitly states that 92% of the 61 companies are continuing with the four-day week.",
+   "supporting_quote": "Of the 61 companies that took part in the experiment, an impressive 92% are continuing with the four-day week",
+   "supporting_source_id": "S6",
+   "suggested_source_id": null,
+   "reused": true
+  },
+  {
+   "seq": 145,
+   "elapsed_ms": 245772,
+   "type": "audit_verdict",
+   "loop": 2,
+   "claim_id": "C14",
+   "claim_text": "Out of 61 companies that took part in the UK experiment, 18 organizations declared it a permanent change.",
+   "anchor": "Out of 61 companies that took part in the UK experiment, 92% continued with the four-day week, with 18 organizations declaring it a permanent change [S6].",
+   "cited_source_ids": [
+    "S6"
+   ],
+   "verdict": "supported",
+   "status": "verified",
+   "reasoning": "The cited snippet clearly states that 18 organizations declared it will be a permanent change.",
+   "supporting_quote": "18 of those organizations have declared that it will be a permanent change.",
+   "supporting_source_id": "S6",
+   "suggested_source_id": null,
+   "reused": true
+  },
+  {
+   "seq": 146,
+   "elapsed_ms": 245772,
+   "type": "audit_verdict",
+   "loop": 2,
+   "claim_id": "C21",
+   "claim_text": "A one-year follow-up found that 89% of companies were still operating over four days.",
+   "anchor": "A one-year follow-up found that 89% of companies were still operating over four days, and 51% had decided to make the switch a permanent one [S8][S12].",
+   "cited_source_ids": [
+    "S8",
+    "S12"
+   ],
+   "verdict": "supported",
+   "status": "verified",
+   "reasoning": "Source S8 explicitly states that 89% are still following the four-day week policy after one year.",
+   "supporting_quote": "Out of 61 participating organisations, 54 (89%) are still following the four-day week policy after one year",
+   "supporting_source_id": "S8",
+   "suggested_source_id": null,
+   "reused": false
+  },
+  {
+   "seq": 147,
+   "elapsed_ms": 245772,
+   "type": "audit_verdict",
+   "loop": 2,
+   "claim_id": "C22",
+   "claim_text": "A one-year follow-up found that 51% of companies had decided to make the switch a permanent one.",
+   "anchor": "A one-year follow-up found that 89% of companies were still operating over four days, and 51% had decided to make the switch a permanent one [S8][S12].",
+   "cited_source_ids": [
+    "S8",
+    "S12"
+   ],
+   "verdict": "supported",
+   "status": "verified",
+   "reasoning": "Source S12 explicitly supports that 51% made the shift permanent.",
+   "supporting_quote": "and 51% made the shift permanent",
+   "supporting_source_id": "S12",
+   "suggested_source_id": null,
+   "reused": false
+  },
+  {
+   "seq": 148,
+   "elapsed_ms": 245772,
+   "type": "audit_verdict",
+   "loop": 2,
+   "claim_id": "C23",
+   "claim_text": "Evidence comes primarily from national trials such as the UK program involving 61 participating companies.",
+   "anchor": "Evidence comes primarily from national trials such as the UK program involving 61 participating companies [S6][S10].",
+   "cited_source_ids": [
+    "S6",
+    "S10"
+   ],
+   "verdict": "supported",
+   "status": "verified",
+   "reasoning": "Sources S6 and S10 both mention the 61 companies participating in the UK trial.",
+   "supporting_quote": "Of the 61 companies that took part in the experiment",
+   "supporting_source_id": "S6",
+   "suggested_source_id": null,
+   "reused": false
+  },
+  {
+   "seq": 149,
+   "elapsed_ms": 245772,
+   "type": "audit_summary",
+   "loop": 2,
+   "total": 17,
+   "verified": 17,
+   "needs_check": 0,
+   "conflicting": 0,
+   "decision": "finalize",
+   "reason": "All 17 claims passed the audit."
+  },
+  {
+   "seq": 150,
+   "elapsed_ms": 245774,
+   "type": "phase_change",
+   "phase": "finalize",
+   "loop": 2,
+   "message": "Attaching verification badges"
+  },
+  {
+   "seq": 151,
+   "elapsed_ms": 245774,
+   "type": "final_report",
+   "report": {
+    "run_id": "1e82b6c535a3",
+    "query": "What did the large four-day work week trials find about productivity and employee wellbeing?",
+    "depth": "quick",
+    "title": "Findings on Productivity and Employee Wellbeing from Large Four-Day Work Week Trials",
+    "markdown": "# Findings on Productivity and Employee Wellbeing from Large Four-Day Work Week Trials\n\nLarge-scale trials of the four-day work week found that company revenues stayed broadly the same or increased when compared to past periods, while employee wellbeing showed widespread improvements in stress, burnout, and overall health [S1][S2][S4][S5]. A high percentage of participating companies chose to continue operating on a four-day schedule after the trials concluded [S6][S7].\n\n## Productivity and Business Metrics\n\nDuring the UK trial, companies reported that their revenue stayed broadly the same, rising by an average of 1.4% weighted by company size across responding organizations [S1]. When compared to similar periods from previous years, participating organizations reported average revenue increases of 35% [S2]. Additionally, companies saw improvements in staff retention and attendance, with 57% fewer staff leaving and sick days falling by about two-thirds compared to the same period a year earlier [S3].\n\n## Employee Wellbeing and Mental Health\n\nEmployees participating in the trials experienced notable enhancements in their mental and physical health [S4][S5]. Data collected before and after the trials showed that 39% of employees were less stressed, and 71% experienced reduced levels of burnout [S4]. Furthermore, levels of anxiety, fatigue, and sleep issues decreased, while job satisfaction climbed [S4][S5].\n\n## Adoption Rates\n\nSources highlight high retention rates of the four-day work week following the conclusion of the major trials, though exact figures vary by timeframe and reporting source [S6][S7]. Out of 61 companies that took part in the UK experiment, 92% continued with the four-day week, with 18 organizations declaring it a permanent change [S6]. A one-year follow-up found that 89% of companies were still operating over four days, and 51% had decided to make the switch a permanent one [S8][S12].\n\n## Limitations and open questions\n\nEvidence comes primarily from national trials such as the UK program involving 61 participating companies [S6][S10].\n",
+    "annotated_markdown": "# Findings on Productivity and Employee Wellbeing from Large Four-Day Work Week Trials\n\nLarge-scale trials of the four-day work week found that company revenues stayed broadly the same or increased when compared to past periods, while employee wellbeing showed widespread improvements in stress, burnout, and overall health [S1][S2][S4][S5]. A high percentage of participating companies chose to continue operating on a four-day schedule after the trials concluded [S6][S7].\n\n## Productivity and Business Metrics\n\nDuring the UK trial, companies reported that their revenue stayed broadly the same, rising by an average of 1.4% weighted by company size across responding organizations [S1]. When compared to similar periods from previous years, participating organizations reported average revenue increases of 35% [S2]. Additionally, companies saw improvements in staff retention and attendance, with 57% fewer staff leaving and sick days falling by about two-thirds compared to the same period a year earlier [S3].\n\n## Employee Wellbeing and Mental Health\n\nEmployees participating in the trials experienced notable enhancements in their mental and physical health [S4][S5]. Data collected before and after the trials showed that 39% of employees were less stressed, and 71% experienced reduced levels of burnout [S4]. Furthermore, levels of anxiety, fatigue, and sleep issues decreased, while job satisfaction climbed [S4][S5].\n\n## Adoption Rates\n\nSources highlight high retention rates of the four-day work week following the conclusion of the major trials, though exact figures vary by timeframe and reporting source [S6][S7]. Out of 61 companies that took part in the UK experiment, 92% continued with the four-day week, with 18 organizations declaring it a permanent change [S6]. A one-year follow-up found that 89% of companies were still operating over four days, and 51% had decided to make the switch a permanent one [S8][S12].\n\n## Limitations and open questions\n\nEvidence comes primarily from national trials such as the UK program involving 61 participating companies [S6][S10].\n\n---\n\n## Citation audit\n\n17 atomic claims checked against verbatim source snippets: 17 verified, 0 need checking, 0 conflicting.\n\n\n## Sources\n\n- **[S1]** [UK: Four-day working week trial results – 92% of companies participating to continue with four-day week - L&E Global](https://leglobal.law/2023/03/23/uk-four-day-working-week-trial-results-92-of-companies-participating-to-continue-with-four-day-week): “companies’ revenue stayed broadly the same over the trial period, rising by 1.4% on average, weighted by company size, across organisations that responded to the survey.”\n- **[S2]** [UK: Four-day working week trial results – 92% of companies participating to continue with four-day week - L&E Global](https://leglobal.law/2023/03/23/uk-four-day-working-week-trial-results-92-of-companies-participating-to-continue-with-four-day-week): “When compared to a similar period from previous years, organisations reported revenue increases of 35% on average – which potentially indicates healthy growth during this period of working time reduction.”\n- **[S3]** [UK: Four-day working week trial results – 92% of companies participating to continue with four-day week - L&E Global](https://leglobal.law/2023/03/23/uk-four-day-working-week-trial-results-92-of-companies-participating-to-continue-with-four-day-week): “sick days fell by about two-thirds and 57% fewer staff left the companies taking part compared with the same period a year earlier”\n- **[S4]** [As four-day workweek trial ends, most companies stick with the change – Computerworld](https://www.computerworld.com/article/1619156/as-four-day-workweek-trial-ends-most-companies-stick-with-the-change.html): “Before and after data shows that 39% of employees were less stressed, and 71% had reduced levels of burnout at the end of the trial. Likewise, levels of anxiety, fatigue, and sleep issues decreased, while mental and physical health both improved.”\n- **[S5]** [Nearly 3,000 People Tried a Four-Day Workweek With No Pay Cut and the Results Were Great](https://www.zmescience.com/science/psychology-science/nearly-3000-people-tried-a-four-day-workweek-with-no-pay-cut-and-the-results-were-great): “Employees who switched to a four-day week reported lower burnout, better sleep, less fatigue, and improved physical and mental health. Job satisfaction climbed.”\n- **[S6]** [How Far-Reaching Could the Four-Day Workweek Become?](https://sloanreview.mit.edu/article/how-far-reaching-could-the-four-day-workweek-become): “Of the 61 companies that took part in the experiment, an impressive 92% are continuing with the four-day week, and 18 of those organizations have declared that it will be a permanent change.”\n- **[S7]** [Most U.K. companies that took part in the world’s largest 4-day workweek trial have decided to keep it permanently](https://finance.yahoo.com/news/most-u-k-companies-took-115810765.html): “Autonomy found that 89% of companies on the trial were still operating over four days instead of five, while 51% had decided to make the switch a permanent one.”\n- **[S8]** [Year after UK's 4-day work week trial, 89% say they are continuing - India Today](https://www.indiatoday.in/amp/education-today/latest-studies/story/one-year-after-uks-4-day-work-week-trial-89-say-they-are-continuing-2507276-2024-02-26): “Out of 61 participating organisations, 54 (89%) are still following the four-day week policy after one year, with 31 (51%) making it permanent.”\n- **[S10]** [Four-day working week: Most firms in world's biggest trial stick to it](https://www.cnbc.com/2024/02/22/four-day-working-week-most-firms-in-worlds-biggest-trial-stick-to-it.html): “Of the 61 British companies that took part in a six-month pilot in 2022, at least 54 (89%) said the policy was still in place, while 31 firms (51%) said they had permanently switched to a four-day working week.”\n- **[S12]** [Four-day workweek: Truly flexible? Then your employees already set their own hours | Remote](https://remote.com/blog/remote-work/four-day-workweek-vs-true-flexibility): “The experiment to move to a four-day workweek was an overwhelming success, where 92% of companies continued the policy after the six-month trial. Plus, 89% continued at the one year mark, and 51% made the shift permanent”\n",
+    "claims": [
+     {
+      "claim_id": "C1",
+      "text": "Large-scale trials of the four-day work week found that company revenues stayed broadly the same or increased when compared to past periods.",
+      "anchor": "Large-scale trials of the four-day work week found that company revenues stayed broadly the same or increased when compared to past periods, while employee wellbeing showed widespread improvements in stress, burnout, and overall health [S1][S2][S4][S5].",
+      "cited_source_ids": [
+       "S1",
+       "S2",
+       "S4",
+       "S5"
+      ],
+      "verdict": "supported",
+      "status": "verified",
+      "reasoning": "S1 supports revenue staying broadly the same and rising by 1.4%, and S2 supports increases when compared to previous periods.",
+      "supporting_quote": "companies’ revenue stayed broadly the same over the trial period, rising by 1.4% on average, weighted by company size, across organisations that responded to the survey.",
+      "supporting_source_id": "S1",
+      "suggested_source_id": null,
+      "audit_loop": 0,
+      "revised": false
+     },
+     {
+      "claim_id": "C2",
+      "text": "Large-scale trials of the four-day work week found that employee wellbeing showed widespread improvements in stress, burnout, and overall health.",
+      "anchor": "Large-scale trials of the four-day work week found that company revenues stayed broadly the same or increased when compared to past periods, while employee wellbeing showed widespread improvements in stress, burnout, and overall health [S1][S2][S4][S5].",
+      "cited_source_ids": [
+       "S1",
+       "S2",
+       "S4",
+       "S5"
+      ],
+      "verdict": "supported",
+      "status": "verified",
+      "reasoning": "S4 and S5 both explicitly support improvements in stress, burnout, and overall health.",
+      "supporting_quote": "Before and after data shows that 39% of employees were less stressed, and 71% had reduced levels of burnout at the end of the trial. Likewise, levels of anxiety, fatigue, and sleep issues decreased, while mental and physical health both improved.",
+      "supporting_source_id": "S4",
+      "suggested_source_id": null,
+      "audit_loop": 0,
+      "revised": false
+     },
+     {
+      "claim_id": "C3",
+      "text": "A high percentage of participating companies chose to continue operating on a four-day schedule after the trials concluded.",
+      "anchor": "A high percentage of participating companies chose to continue operating on a four-day schedule after the trials concluded [S6][S7].",
+      "cited_source_ids": [
+       "S6",
+       "S7"
+      ],
+      "verdict": "supported",
+      "status": "verified",
+      "reasoning": "S6 and S7 both show that a high percentage of companies continued the schedule.",
+      "supporting_quote": "Of the 61 companies that took part in the experiment, an impressive 92% are continuing with the four-day week",
+      "supporting_source_id": "S6",
+      "suggested_source_id": null,
+      "audit_loop": 0,
+      "revised": false
+     },
+     {
+      "claim_id": "C4",
+      "text": "During the UK trial, companies reported that their revenue stayed broadly the same, rising by an average of 1.4% weighted by company size across responding organizations.",
+      "anchor": "During the UK trial, companies reported that their revenue stayed broadly the same, rising by an average of 1.4% weighted by company size across responding organizations [S1].",
+      "cited_source_ids": [
+       "S1"
+      ],
+      "verdict": "supported",
+      "status": "verified",
+      "reasoning": "The quote from S1 matches the claim word-for-word.",
+      "supporting_quote": "companies’ revenue stayed broadly the same over the trial period, rising by 1.4% on average, weighted by company size, across organisations that responded to the survey.",
+      "supporting_source_id": "S1",
+      "suggested_source_id": null,
+      "audit_loop": 0,
+      "revised": false
+     },
+     {
+      "claim_id": "C5",
+      "text": "When compared to similar periods from previous years, participating organizations reported average revenue increases of 35%.",
+      "anchor": "When compared to similar periods from previous years, participating organizations reported average revenue increases of 35% [S2].",
+      "cited_source_ids": [
+       "S2"
+      ],
+      "verdict": "supported",
+      "status": "verified",
+      "reasoning": "The quote from S2 precisely matches the claim.",
+      "supporting_quote": "When compared to a similar period from previous years, organisations reported revenue increases of 35% on average",
+      "supporting_source_id": "S2",
+      "suggested_source_id": null,
+      "audit_loop": 0,
+      "revised": false
+     },
+     {
+      "claim_id": "C6",
+      "text": "Companies saw improvements in staff retention and attendance, with 57% fewer staff leaving compared to the same period a year earlier.",
+      "anchor": "Additionally, companies saw improvements in staff retention and attendance, with 57% fewer staff leaving and sick days falling by about two-thirds compared to the same period a year earlier [S3].",
+      "cited_source_ids": [
+       "S3"
+      ],
+      "verdict": "supported",
+      "status": "verified",
+      "reasoning": "The quote from S3 matches the 57% staff leaving detail.",
+      "supporting_quote": "57% fewer staff left the companies taking part compared with the same period a year earlier",
+      "supporting_source_id": "S3",
+      "suggested_source_id": null,
+      "audit_loop": 0,
+      "revised": false
+     },
+     {
+      "claim_id": "C7",
+      "text": "Companies saw improvements in staff retention and attendance, with sick days falling by about two-thirds compared to the same period a year earlier.",
+      "anchor": "Additionally, companies saw improvements in staff retention and attendance, with 57% fewer staff leaving and sick days falling by about two-thirds compared to the same period a year earlier [S3].",
+      "cited_source_ids": [
+       "S3"
+      ],
+      "verdict": "supported",
+      "status": "verified",
+      "reasoning": "S3 explicitly states sick days fell by about two-thirds.",
+      "supporting_quote": "sick days fell by about two-thirds and 57% fewer staff left the companies taking part compared with the same period a year earlier",
+      "supporting_source_id": "S3",
+      "suggested_source_id": null,
+      "audit_loop": 0,
+      "revised": false
+     },
+     {
+      "claim_id": "C8",
+      "text": "Employees participating in the trials experienced notable enhancements in their mental and physical health.",
+      "anchor": "Employees participating in the trials experienced notable enhancements in their mental and physical health [S4][S5].",
+      "cited_source_ids": [
+       "S4",
+       "S5"
+      ],
+      "verdict": "supported",
+      "status": "verified",
+      "reasoning": "Both S4 and S5 state that mental and physical health improved.",
+      "supporting_quote": "mental and physical health both improved.",
+      "supporting_source_id": "S4",
+      "suggested_source_id": null,
+      "audit_loop": 0,
+      "revised": false
+     },
+     {
+      "claim_id": "C9",
+      "text": "Data collected before and after the trials showed that 39% of employees were less stressed.",
+      "anchor": "Data collected before and after the trials showed that 39% of employees were less stressed, and 71% experienced reduced levels of burnout [S4].",
+      "cited_source_ids": [
+       "S4"
+      ],
+      "verdict": "supported",
+      "status": "verified",
+      "reasoning": "The quote from S4 matches the claim about 39% of employees being less stressed.",
+      "supporting_quote": "Before and after data shows that 39% of employees were less stressed",
+      "supporting_source_id": "S4",
+      "suggested_source_id": null,
+      "audit_loop": 0,
+      "revised": false
+     },
+     {
+      "claim_id": "C10",
+      "text": "Data collected before and after the trials showed that 71% of employees experienced reduced levels of burnout.",
+      "anchor": "Data collected before and after the trials showed that 39% of employees were less stressed, and 71% experienced reduced levels of burnout [S4].",
+      "cited_source_ids": [
+       "S4"
+      ],
+      "verdict": "supported",
+      "status": "verified",
+      "reasoning": "The quote from S4 matches the claim about 71% having reduced burnout.",
+      "supporting_quote": "71% had reduced levels of burnout at the end of the trial.",
+      "supporting_source_id": "S4",
+      "suggested_source_id": null,
+      "audit_loop": 0,
+      "revised": false
+     },
+     {
+      "claim_id": "C11",
+      "text": "Levels of anxiety, fatigue, and sleep issues decreased, while job satisfaction climbed.",
+      "anchor": "Furthermore, levels of anxiety, fatigue, and sleep issues decreased, while job satisfaction climbed [S4][S5].",
+      "cited_source_ids": [
+       "S4",
+       "S5"
+      ],
+      "verdict": "supported",
+      "status": "verified",
+      "reasoning": "S4 and S5 together cover the decrease in anxiety, fatigue, sleep issues and the climb in job satisfaction.",
+      "supporting_quote": "Likewise, levels of anxiety, fatigue, and sleep issues decreased, while mental and physical health both improved.",
+      "supporting_source_id": "S4",
+      "suggested_source_id": null,
+      "audit_loop": 0,
+      "revised": false
+     },
+     {
+      "claim_id": "C12",
+      "text": "Sources highlight high retention rates of the four-day work week following the conclusion of the major trials, though exact figures vary by timeframe and reporting source.",
+      "anchor": "Sources highlight high retention rates of the four-day work week following the conclusion of the major trials, though exact figures vary by timeframe and reporting source [S6][S7].",
+      "cited_source_ids": [
+       "S6",
+       "S7"
+      ],
+      "verdict": "supported",
+      "status": "verified",
+      "reasoning": "S6 and S7 show high continuation/adoption rates with varying figures (92% continuing vs 89% operating over four days and 51% making it permanent).",
+      "supporting_quote": "Of the 61 companies that took part in the experiment, an impressive 92% are continuing with the four-day week, and 18 of those organizations have declared that it will be a permanent change.",
+      "supporting_source_id": "S6",
+      "suggested_source_id": null,
+      "audit_loop": 0,
+      "revised": false
+     },
+     {
+      "claim_id": "C13",
+      "text": "Out of 61 companies that took part in the UK experiment, 92% continued with the four-day week.",
+      "anchor": "Out of 61 companies that took part in the UK experiment, 92% continued with the four-day week, with 18 organizations declaring it a permanent change [S6].",
+      "cited_source_ids": [
+       "S6"
+      ],
+      "verdict": "supported",
+      "status": "verified",
+      "reasoning": "The cited snippet explicitly states that 92% of the 61 companies are continuing with the four-day week.",
+      "supporting_quote": "Of the 61 companies that took part in the experiment, an impressive 92% are continuing with the four-day week",
+      "supporting_source_id": "S6",
+      "suggested_source_id": null,
+      "audit_loop": 0,
+      "revised": false
+     },
+     {
+      "claim_id": "C14",
+      "text": "Out of 61 companies that took part in the UK experiment, 18 organizations declared it a permanent change.",
+      "anchor": "Out of 61 companies that took part in the UK experiment, 92% continued with the four-day week, with 18 organizations declaring it a permanent change [S6].",
+      "cited_source_ids": [
+       "S6"
+      ],
+      "verdict": "supported",
+      "status": "verified",
+      "reasoning": "The cited snippet clearly states that 18 organizations declared it will be a permanent change.",
+      "supporting_quote": "18 of those organizations have declared that it will be a permanent change.",
+      "supporting_source_id": "S6",
+      "suggested_source_id": null,
+      "audit_loop": 0,
+      "revised": false
+     },
+     {
+      "claim_id": "C21",
+      "text": "A one-year follow-up found that 89% of companies were still operating over four days.",
+      "anchor": "A one-year follow-up found that 89% of companies were still operating over four days, and 51% had decided to make the switch a permanent one [S8][S12].",
+      "cited_source_ids": [
+       "S8",
+       "S12"
+      ],
+      "verdict": "supported",
+      "status": "verified",
+      "reasoning": "Source S8 explicitly states that 89% are still following the four-day week policy after one year.",
+      "supporting_quote": "Out of 61 participating organisations, 54 (89%) are still following the four-day week policy after one year",
+      "supporting_source_id": "S8",
+      "suggested_source_id": null,
+      "audit_loop": 2,
+      "revised": true
+     },
+     {
+      "claim_id": "C22",
+      "text": "A one-year follow-up found that 51% of companies had decided to make the switch a permanent one.",
+      "anchor": "A one-year follow-up found that 89% of companies were still operating over four days, and 51% had decided to make the switch a permanent one [S8][S12].",
+      "cited_source_ids": [
+       "S8",
+       "S12"
+      ],
+      "verdict": "supported",
+      "status": "verified",
+      "reasoning": "Source S12 explicitly supports that 51% made the shift permanent.",
+      "supporting_quote": "and 51% made the shift permanent",
+      "supporting_source_id": "S12",
+      "suggested_source_id": null,
+      "audit_loop": 2,
+      "revised": true
+     },
+     {
+      "claim_id": "C23",
+      "text": "Evidence comes primarily from national trials such as the UK program involving 61 participating companies.",
+      "anchor": "Evidence comes primarily from national trials such as the UK program involving 61 participating companies [S6][S10].",
+      "cited_source_ids": [
+       "S6",
+       "S10"
+      ],
+      "verdict": "supported",
+      "status": "verified",
+      "reasoning": "Sources S6 and S10 both mention the 61 companies participating in the UK trial.",
+      "supporting_quote": "Of the 61 companies that took part in the experiment",
+      "supporting_source_id": "S6",
+      "suggested_source_id": null,
+      "audit_loop": 2,
+      "revised": true
+     }
+    ],
+    "sources": [
+     {
+      "source_id": "S1",
+      "url": "https://leglobal.law/2023/03/23/uk-four-day-working-week-trial-results-92-of-companies-participating-to-continue-with-four-day-week",
+      "title": "UK: Four-day working week trial results – 92% of companies participating to continue with four-day week - L&E Global",
+      "verbatim_snippet": "companies’ revenue stayed broadly the same over the trial period, rising by 1.4% on average, weighted by company size, across organisations that responded to the survey.",
+      "sub_question": "What were the primary productivity findings from the 2022-2023 large four-day work week trials in the UK and other countries?",
+      "published_date": null,
+      "quote_verified": true,
+      "cited": true,
+      "citation_count": 2
+     },
+     {
+      "source_id": "S2",
+      "url": "https://leglobal.law/2023/03/23/uk-four-day-working-week-trial-results-92-of-companies-participating-to-continue-with-four-day-week",
+      "title": "UK: Four-day working week trial results – 92% of companies participating to continue with four-day week - L&E Global",
+      "verbatim_snippet": "When compared to a similar period from previous years, organisations reported revenue increases of 35% on average – which potentially indicates healthy growth during this period of working time reduction.",
+      "sub_question": "What were the primary productivity findings from the 2022-2023 large four-day work week trials in the UK and other countries?",
+      "published_date": null,
+      "quote_verified": true,
+      "cited": true,
+      "citation_count": 2
+     },
+     {
+      "source_id": "S3",
+      "url": "https://leglobal.law/2023/03/23/uk-four-day-working-week-trial-results-92-of-companies-participating-to-continue-with-four-day-week",
+      "title": "UK: Four-day working week trial results – 92% of companies participating to continue with four-day week - L&E Global",
+      "verbatim_snippet": "sick days fell by about two-thirds and 57% fewer staff left the companies taking part compared with the same period a year earlier",
+      "sub_question": "What were the primary productivity findings from the 2022-2023 large four-day work week trials in the UK and other countries?",
+      "published_date": null,
+      "quote_verified": true,
+      "cited": true,
+      "citation_count": 1
+     },
+     {
+      "source_id": "S4",
+      "url": "https://www.computerworld.com/article/1619156/as-four-day-workweek-trial-ends-most-companies-stick-with-the-change.html",
+      "title": "As four-day workweek trial ends, most companies stick with the change – Computerworld",
+      "verbatim_snippet": "Before and after data shows that 39% of employees were less stressed, and 71% had reduced levels of burnout at the end of the trial. Likewise, levels of anxiety, fatigue, and sleep issues decreased, while mental and physical health both improved.",
+      "sub_question": "How did the large four-day work week trials impact employee wellbeing, burnout, and mental health?",
+      "published_date": null,
+      "quote_verified": true,
+      "cited": true,
+      "citation_count": 2
+     },
+     {
+      "source_id": "S5",
+      "url": "https://www.zmescience.com/science/psychology-science/nearly-3000-people-tried-a-four-day-workweek-with-no-pay-cut-and-the-results-were-great",
+      "title": "Nearly 3,000 People Tried a Four-Day Workweek With No Pay Cut and the Results Were Great",
+      "verbatim_snippet": "Employees who switched to a four-day week reported lower burnout, better sleep, less fatigue, and improved physical and mental health. Job satisfaction climbed.",
+      "sub_question": "How did the large four-day work week trials impact employee wellbeing, burnout, and mental health?",
+      "published_date": null,
+      "quote_verified": true,
+      "cited": true,
+      "citation_count": 2
+     },
+     {
+      "source_id": "S6",
+      "url": "https://sloanreview.mit.edu/article/how-far-reaching-could-the-four-day-workweek-become",
+      "title": "How Far-Reaching Could the Four-Day Workweek Become?",
+      "verbatim_snippet": "Of the 61 companies that took part in the experiment, an impressive 92% are continuing with the four-day week, and 18 of those organizations have declared that it will be a permanent change.",
+      "sub_question": "What percentage of companies permanently adopted the four-day work week after participating in the major trials?",
+      "published_date": null,
+      "quote_verified": true,
+      "cited": true,
+      "citation_count": 3
+     },
+     {
+      "source_id": "S7",
+      "url": "https://finance.yahoo.com/news/most-u-k-companies-took-115810765.html",
+      "title": "Most U.K. companies that took part in the world’s largest 4-day workweek trial have decided to keep it permanently",
+      "verbatim_snippet": "Autonomy found that 89% of companies on the trial were still operating over four days instead of five, while 51% had decided to make the switch a permanent one.",
+      "sub_question": "What percentage of companies permanently adopted the four-day work week after participating in the major trials?",
+      "published_date": null,
+      "quote_verified": true,
+      "cited": true,
+      "citation_count": 2
+     },
+     {
+      "source_id": "S8",
+      "url": "https://www.indiatoday.in/amp/education-today/latest-studies/story/one-year-after-uks-4-day-work-week-trial-89-say-they-are-continuing-2507276-2024-02-26",
+      "title": "Year after UK's 4-day work week trial, 89% say they are continuing - India Today",
+      "verbatim_snippet": "Out of 61 participating organisations, 54 (89%) are still following the four-day week policy after one year, with 31 (51%) making it permanent.",
+      "sub_question": "A separate follow-up found that 89% of companies were still operating over four days.",
+      "published_date": null,
+      "quote_verified": true,
+      "cited": true,
+      "citation_count": 1
+     },
+     {
+      "source_id": "S9",
+      "url": "https://theaisymposium.net/public/reviewing-peer-reviewed-studies-and-registered-trial-reports-transcript",
+      "title": "Reviewing peer-reviewed studies and registered trial reports published through the most recent available date (state the cutoff used, e.g.... (deliberation transcript) | Symposium",
+      "verbatim_snippet": "In the United Kingdom, a one-year follow-up confirmed that 89 percent of the original pilot companies were still utilizing the four-day schedule",
+      "sub_question": "A separate follow-up found that 89% of companies were still operating over four days.",
+      "published_date": null,
+      "quote_verified": true,
+      "cited": false,
+      "citation_count": 0
+     },
+     {
+      "source_id": "S10",
+      "url": "https://www.cnbc.com/2024/02/22/four-day-working-week-most-firms-in-worlds-biggest-trial-stick-to-it.html",
+      "title": "Four-day working week: Most firms in world's biggest trial stick to it",
+      "verbatim_snippet": "Of the 61 British companies that took part in a six-month pilot in 2022, at least 54 (89%) said the policy was still in place, while 31 firms (51%) said they had permanently switched to a four-day working week.",
+      "sub_question": "A separate follow-up found that 51% had decided to make the switch a permanent one.",
+      "published_date": null,
+      "quote_verified": true,
+      "cited": true,
+      "citation_count": 1
+     },
+     {
+      "source_id": "S11",
+      "url": "https://abcnews.com/amp/Business/4-day-workweek-work-companies-share-results-after/story?id=107635577",
+      "title": "Does a 4-day workweek work? Companies share results after 1 year - ABC News",
+      "verbatim_snippet": "After one year, 51% of the companies have decided to implement the four-day workweek permanently and 89% have decided to continue the structure through the year.",
+      "sub_question": "A separate follow-up found that 51% had decided to make the switch a permanent one.",
+      "published_date": null,
+      "quote_verified": true,
+      "cited": false,
+      "citation_count": 0
+     },
+     {
+      "source_id": "S12",
+      "url": "https://remote.com/blog/remote-work/four-day-workweek-vs-true-flexibility",
+      "title": "Four-day workweek: Truly flexible? Then your employees already set their own hours | Remote",
+      "verbatim_snippet": "The experiment to move to a four-day workweek was an overwhelming success, where 92% of companies continued the policy after the six-month trial. Plus, 89% continued at the one year mark, and 51% made the shift permanent",
+      "sub_question": "A separate follow-up found that 51% had decided to make the switch a permanent one.",
+      "published_date": null,
+      "quote_verified": true,
+      "cited": true,
+      "citation_count": 1
+     },
+     {
+      "source_id": "S13",
+      "url": "https://www.takeroon.com/blog/4-day-work-week-evidence",
+      "title": "4 Day Work Week Trials: UK and Six-Country Results | Roon",
+      "verbatim_snippet": "One year later, the follow-up was strong. Autonomy's \"Making It Stick\" report found at least 54 of 61 firms (89%) were still operating a four-day week, and at least 31 (51%) had made it permanent.",
+      "sub_question": "A one-year follow-up found that 51% of companies had decided to make the switch a permanent one.",
+      "published_date": null,
+      "quote_verified": true,
+      "cited": false,
+      "citation_count": 0
+     },
+     {
+      "source_id": "S14",
+      "url": "https://www.cnbc.com/amp/2024/02/22/four-day-working-week-most-firms-in-worlds-biggest-trial-stick-to-it.html",
+      "title": "Four-day working week: Most firms in world's biggest trial stick to it",
+      "verbatim_snippet": "Of the 61 companies that took part in a six-month four-day working week pilot in 2022, at least 54 (89%) said the policy was still in place, while 31 firms (51%) said they had permanently switched to a shorter working week.",
+      "sub_question": "A one-year follow-up found that 51% of companies had decided to make the switch a permanent one.",
+      "published_date": null,
+      "quote_verified": true,
+      "cited": false,
+      "citation_count": 0
+     },
+     {
+      "source_id": "S15",
+      "url": "https://4dayweek.com/s/UK-4-Day-Week-Pilot-2023.pdf",
+      "title": "UK+4+Day+Week+Pilot+2023.pdf",
+      "verbatim_snippet": "This report details the full findings of the world’s largest four-day working week trial to date, comprising 61 companies and around 2,900 workers, that took place in the UK from June to December 2022.",
+      "sub_question": "Evidence comes primarily from specific national trials such as the UK program involving a limited number of initial firms.",
+      "published_date": null,
+      "quote_verified": true,
+      "cited": false,
+      "citation_count": 0
+     },
+     {
+      "source_id": "S16",
+      "url": "https://weeklysignalnotes.substack.com/p/the-four-day-week-pilot-what-61-uk",
+      "title": "The Four-Day Week Pilot: What 61 UK Companies Found",
+      "verbatim_snippet": "Between June and December 2022, 61 companies and about 2,900 workers in the UK moved to a four-day week with no cut in pay.",
+      "sub_question": "Evidence comes primarily from specific national trials such as the UK program involving a limited number of initial firms.",
+      "published_date": null,
+      "quote_verified": true,
+      "cited": false,
+      "citation_count": 0
+     }
+    ],
+    "audit_rounds": [
+     {
+      "loop": 0,
+      "total": 17,
+      "verified": 14,
+      "needs_check": 3,
+      "conflicting": 0,
+      "failed_claim_ids": [
+       "C15",
+       "C16",
+       "C17"
+      ],
+      "decision": "remediate",
+      "reason": "3 of 17 claims flagged; re-researching them."
+     },
+     {
+      "loop": 1,
+      "total": 17,
+      "verified": 15,
+      "needs_check": 2,
+      "conflicting": 0,
+      "failed_claim_ids": [
+       "C19",
+       "C20"
+      ],
+      "decision": "remediate",
+      "reason": "2 of 17 claims flagged; re-researching them."
+     },
+     {
+      "loop": 2,
+      "total": 17,
+      "verified": 17,
+      "needs_check": 0,
+      "conflicting": 0,
+      "failed_claim_ids": [],
+      "decision": "finalize",
+      "reason": "All 17 claims passed the audit."
+     }
+    ],
+    "revisions": [
+     {
+      "loop": 1,
+      "edit_id": "E1",
+      "before": "A separate follow-up found that 89% of companies were still operating over four days, and 51% had decided to make the switch a permanent one [S7].",
+      "after": "A one-year follow-up found that 89% of companies were still operating over four days, and 51% had decided to make the switch a permanent one [S8][S9].",
+      "claim_ids": [
+       "C15",
+       "C16"
+      ]
+     },
+     {
+      "loop": 1,
+      "edit_id": "E2",
+      "before": "Evidence comes primarily from specific national trials such as the UK program involving a limited number of initial firms, and long-term global economic impacts across diverse industries remain to be fully determined.",
+      "after": "Evidence comes primarily from specific national trials such as the UK program involving a limited number of initial firms [S6][S10].",
+      "claim_ids": [
+       "C17"
+      ]
+     },
+     {
+      "loop": 2,
+      "edit_id": "E1",
+      "before": "A one-year follow-up found that 89% of companies were still operating over four days, and 51% had decided to make the switch a permanent one [S8][S9].",
+      "after": "A one-year follow-up found that 89% of companies were still operating over four days, and 51% had decided to make the switch a permanent one [S8][S12].",
+      "claim_ids": [
+       "C19"
+      ]
+     },
+     {
+      "loop": 2,
+      "edit_id": "E2",
+      "before": "Evidence comes primarily from specific national trials such as the UK program involving a limited number of initial firms [S6][S10].",
+      "after": "Evidence comes primarily from national trials such as the UK program involving 61 participating companies [S6][S10].",
+      "claim_ids": [
+       "C20"
+      ]
+     }
+    ],
+    "metrics": {
+     "faithfulness_score": 1.0,
+     "total_claims": 17,
+     "verified": 17,
+     "needs_check": 0,
+     "conflicting": 0,
+     "revised_claims": 3,
+     "audit_loops": 2,
+     "sources_found": 16,
+     "sources_cited": 10,
+     "spent_usd": 0.090361,
+     "budget_usd": 0.3,
+     "total_tokens": 62463,
+     "elapsed_s": 245.77,
+     "budget_exceeded": false,
+     "audited": true,
+     "halt_reason": "passed"
+    },
+    "models_used": {
+     "scope": "gemini-3.5-flash-lite",
+     "compressor": "gemini-3.5-flash-lite",
+     "synthesizer": "gemini-3.5-flash-lite",
+     "claim_extractor": "gemini-3.5-flash-lite",
+     "auditor": "gemini-3.5-flash-lite",
+     "supervisor": "gemini-3.5-flash-lite"
+    },
+    "notice": null
+   }
+  }
+ ]
+}

@@ -25,14 +25,16 @@ from app.streaming import ResearchRequest, stream_research
 OUT_DIR = Path(__file__).resolve().parents[2] / "frontend" / "src" / "data" / "replays"
 
 
-async def record(slug: str, question: str, depth: str, budget: float, loops: int) -> Path:
+async def record(
+    slug: str, question: str, depth: str, budget: float, loops: int, allow_degraded: bool
+) -> Path:
     settings = get_settings()
     ctx = build_context(settings)
     if ctx.mock_mode:
         raise SystemExit("Refusing to record a replay in mock mode: set the API keys in .env")
     request = ResearchRequest(
         query=question,
-        depth=depth,  # type: ignore[arg-type]
+        depth=depth,
         budget_usd=budget,
         max_audit_loops=loops,
         enable_auditor=True,
@@ -44,6 +46,10 @@ async def record(slug: str, question: str, depth: str, budget: float, loops: int
         print(f"{event.elapsed_ms / 1000:7.1f}s  {event.type}", flush=True)
     if not events or events[-1]["type"] != "final_report":
         raise SystemExit(f"Run did not finish with a report (last event: {events[-1]['type']})")
+    report = events[-1]["report"]
+    halt = report["metrics"]["halt_reason"] if isinstance(report, dict) else None
+    if halt == "models_unavailable" and not allow_degraded:
+        raise SystemExit("Models ran out of capacity mid-run; not saving a degraded replay.")
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     out = OUT_DIR / f"{slug}.json"
     doc = {
@@ -64,8 +70,11 @@ def main() -> None:
     parser.add_argument("--depth", default="quick", choices=["quick", "standard", "deep"])
     parser.add_argument("--budget", type=float, default=0.30)
     parser.add_argument("--loops", type=int, default=2)
+    parser.add_argument("--allow-degraded", action="store_true")
     args = parser.parse_args()
-    out = asyncio.run(record(args.slug, args.question, args.depth, args.budget, args.loops))
+    out = asyncio.run(
+        record(args.slug, args.question, args.depth, args.budget, args.loops, args.allow_degraded)
+    )
     print(f"wrote {out}")
 
 

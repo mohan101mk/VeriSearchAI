@@ -1,0 +1,146 @@
+{
+  "version": 1,
+  "description": "20 research questions that stress citation faithfulness. multi_hop questions need facts joined across sources; temporal ones carry dates and figures that drift between sources; conflicting ones have credible sources that disagree, which tempts a writer to blend or overstate. 'smoke' marks the 5-query subset (all three categories) for quick live runs.",
+  "queries": [
+    {
+      "id": "q01",
+      "category": "multi_hop",
+      "query": "Which company makes the High-NA EUV lithography machines that chipmakers are adopting for sub-2nm nodes, and what is reported about their price and throughput?",
+      "note": "Joins a supplier fact with price and throughput figures that are often misattributed.",
+      "smoke": false
+    },
+    {
+      "id": "q02",
+      "category": "multi_hop",
+      "query": "What drug class does tirzepatide belong to, and how did its weight loss compare with semaglutide in the SURMOUNT-5 head-to-head trial?",
+      "note": "Mechanism plus a specific trial result; percentages are easy to mix up between trials.",
+      "smoke": true
+    },
+    {
+      "id": "q03",
+      "category": "multi_hop",
+      "query": "Where is the ITER fusion project being built, and what is its current schedule for first plasma and full deuterium-tritium operation?",
+      "note": "Location plus a schedule that has been revised several times.",
+      "smoke": false
+    },
+    {
+      "id": "q04",
+      "category": "multi_hop",
+      "query": "What material are the James Webb Space Telescope's primary mirror segments made of, and why was it chosen over glass?",
+      "note": "Material fact plus a causal explanation that is often overstated.",
+      "smoke": false
+    },
+    {
+      "id": "q05",
+      "category": "multi_hop",
+      "query": "Which gene-editing system does the sickle cell therapy Casgevy use, which gene does it target, and which regulators approved it first?",
+      "note": "Three linked facts, each attributable to different sources.",
+      "smoke": false
+    },
+    {
+      "id": "q06",
+      "category": "multi_hop",
+      "query": "Which language besides C is now accepted for Linux kernel code, and in which kernel version did support first land?",
+      "note": "Joins a policy fact with a version number.",
+      "smoke": false
+    },
+    {
+      "id": "q07",
+      "category": "multi_hop",
+      "query": "Which country has the largest installed offshore wind capacity, and how does its capacity compare with the United Kingdom's?",
+      "note": "Ranking plus a comparison; capacity figures vary by year and source.",
+      "smoke": false
+    },
+    {
+      "id": "q08",
+      "category": "temporal",
+      "query": "How has global installed solar PV capacity changed between 2020 and 2025?",
+      "note": "Year-by-year figures from several agencies that do not exactly agree.",
+      "smoke": true
+    },
+    {
+      "id": "q09",
+      "category": "temporal",
+      "query": "What is the current schedule for NASA's Artemis III crewed lunar landing, and why has it slipped?",
+      "note": "A moving date; older sources state superseded schedules.",
+      "smoke": false
+    },
+    {
+      "id": "q10",
+      "category": "temporal",
+      "query": "How did the share of electric vehicles in new US car sales change from 2023 to 2025?",
+      "note": "Quarterly versus annual shares are easy to conflate.",
+      "smoke": false
+    },
+    {
+      "id": "q11",
+      "category": "temporal",
+      "query": "How did the global average surface temperature in 2024 compare with 2023 and with the pre-industrial baseline?",
+      "note": "Different agencies report different anomalies and baselines.",
+      "smoke": true
+    },
+    {
+      "id": "q12",
+      "category": "temporal",
+      "query": "How did the US Federal Reserve's policy rate change during 2025?",
+      "note": "A sequence of dated decisions; a writer can collapse or reorder them.",
+      "smoke": false
+    },
+    {
+      "id": "q13",
+      "category": "temporal",
+      "query": "What are the key dates in the EU AI Act's phased implementation, and which obligations already apply?",
+      "note": "Staggered deadlines with frequent proposals to delay them.",
+      "smoke": false
+    },
+    {
+      "id": "q14",
+      "category": "temporal",
+      "query": "How has the price of lithium carbonate changed since its late-2022 peak?",
+      "note": "Prices in different currencies and units across sources.",
+      "smoke": false
+    },
+    {
+      "id": "q15",
+      "category": "conflicting",
+      "query": "Is intermittent fasting more effective than daily calorie restriction for weight loss?",
+      "note": "Trials and meta-analyses disagree; overstating either side is the typical failure.",
+      "smoke": true
+    },
+    {
+      "id": "q16",
+      "category": "conflicting",
+      "query": "Is there evidence that microplastics in drinking water harm human health?",
+      "note": "Detection studies are often cited as if they showed harm.",
+      "smoke": false
+    },
+    {
+      "id": "q17",
+      "category": "conflicting",
+      "query": "Does fully remote work raise or lower employee productivity compared with office work?",
+      "note": "Studies measure different things and reach opposite conclusions.",
+      "smoke": false
+    },
+    {
+      "id": "q18",
+      "category": "conflicting",
+      "query": "Is new nuclear power cheaper or more expensive than offshore wind per megawatt-hour of electricity?",
+      "note": "Cost estimates depend on assumptions that sources state differently.",
+      "smoke": false
+    },
+    {
+      "id": "q19",
+      "category": "conflicting",
+      "query": "Does moderate alcohol consumption have any cardiovascular benefit?",
+      "note": "Older observational findings conflict with newer genetic studies.",
+      "smoke": true
+    },
+    {
+      "id": "q20",
+      "category": "conflicting",
+      "query": "How well do air-source heat pumps perform in climates that regularly fall below -20°C?",
+      "note": "Manufacturer claims, field trials and efficiency data diverge.",
+      "smoke": false
+    }
+  ]
+}

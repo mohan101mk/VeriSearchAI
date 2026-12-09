@@ -102,48 +102,56 @@ section{margin:0 0 64px}
 {
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-const status={title:"Step 2 of 8: backend config, schemas and providers",note:"Updated 15 Dec 2026. Toolchain, keys and model access verified; writing the backend core now."};
+const status={title:"Step 6 of 8: frontend built and verified; recording demo replays, then evals",note:"Updated 15 Dec 2026, 02:35. Backend 34 tests, frontend 33 tests, strict type-checks and lint all pass. Live SSE run and recorded replay verified in the browser."};
 
 const steps=[
  ["Install uv, git init, scaffold repo","done"],
- ["Backend: config, schemas, search + mock providers","now"],
- ["Backend: graph nodes, builder, SSE API","todo"],
- ["Backend tests (planted citation, budget cap)","todo"],
- ["Frontend: types, stream client, demo replays","todo"],
- ["Frontend: editorial split-screen UI","todo"],
- ["Evals harness + 5-query live smoke run","todo"],
+ ["Backend: config, schemas, search + mock providers","done"],
+ ["Backend: graph nodes, builder, SSE API","done"],
+ ["Backend tests (planted citation, budget cap, outages)","done"],
+ ["Frontend: types, stream client, demo replays","now"],
+ ["Frontend: split-screen workspace UI","done"],
+ ["Evals harness + live smoke run","todo"],
  ["Docker, README, end-to-end browser check","todo"]
 ];
 
 const models=[
- ["Scope (query decomposition)","gemini-3.1-pro-preview → gemini-3.8-flash → gemini-3.6-flash","Planning quality matters most here; one call per run, so the strong tier is affordable."],
- ["Supervisor (remediation query planning)","gemini-3.1-pro-preview → gemini-3.8-flash → gemini-3.6-flash","Turns failed claims into targeted searches; strong-tier reasoning."],
- ["Researcher worker: compression","gemini-3.5-flash-lite","Runs once per search in parallel; cheapest tier ($0.30 in / $2.50 out per 1M). Only selects verbatim spans, which are then string-checked."],
- ["Synthesizer (report writer)","gemini-3.1-pro-preview → gemini-3.8-flash → gemini-3.6-flash","Long-form writing with strict citation rules."],
- ["Claim extractor","gemini-3.6-flash → gemini-3.5-flash-lite","Mechanical splitting of the draft into atomic claims; fast tier is enough."],
- ["Adversarial auditor (verdicts)","gemini-3.1-pro-preview → gemini-3.6-flash → gemini-3.8-flash","Strong tier. Its fallback order is deliberately different from the synthesizer's, so on the free tier the writer and the checker are different models."],
- ["Eval judge","gemini-3.6-flash","Independent of the pipeline's auditor prompt; cheap enough to score every claim."]
+ ["Scope (query decomposition)","gemini-3.1-pro-preview → gemini-3.6-flash → gemini-3.8-flash → gemini-3.5-flash-lite","Planning quality matters most here, and it's one call per run, so the strong tier is affordable."],
+ ["Supervisor (remediation query planning)","same strong chain","Turns failed claims into targeted searches. If every model is down, it falls back to searching each claim's key terms."],
+ ["Researcher worker: compression","gemini-3.5-flash-lite → gemini-3.6-flash","Runs once per worker in parallel, on the cheapest tier. It only picks verbatim spans, and each one is then string-checked against the page."],
+ ["Synthesizer (report writer and reviser)","same strong chain","Long-form writing under strict citation rules. If every model is down, the run files the evidence digest instead."],
+ ["Claim extractor","gemini-3.6-flash → gemini-3.5-flash-lite","Splits the draft into atomic claims. If it's down, each cited sentence is audited whole."],
+ ["Adversarial auditor (verdicts)","gemini-3.1-pro-preview → gemini-3.6-flash → gemini-3.8-flash → gemini-3.5-flash-lite","Strong tier. Claims it cannot check are marked 'not checked', never passed."],
+ ["Eval judge","gemini-3.6-flash → gemini-3.5-flash-lite","Kept independent of the pipeline's auditor prompt, and cheap enough to score every claim."]
 ];
 
 const decisions=[
- {tag:"Models",t:"Pro stays first in every strong-tier chain, with Flash fallbacks",w:"Your Google key is on the free tier, and Google's free tier gives gemini-3.1-pro a limit of 0 requests per day. Pro can't run until billing is on. With a fallback chain the system runs today on Flash. As soon as billing is enabled, Pro is used automatically, with no code change.",a:"Considered: making Flash the default and dropping Pro (ignores your 'Balanced' choice); failing loudly when Pro is unavailable (nothing would run)."},
- {tag:"Models",t:"gemini-3.6-flash replaces gemini-3.5-flash",w:"3.5 Flash isn't on Google's pricing page any more. 3.6 Flash is listed at $0.75 in / $3.75 out per 1M until 31 Dec 2026 ($1.50 / $7.50 after), cheaper than 3.5 Flash's reported $1.50 / $9.00.",a:"Considered: keeping 3.5 Flash. Its price couldn't be verified, so the cost meter would have been wrong."},
- {tag:"Cost",t:"The cost meter charges list prices even on the free tier",w:"The budget cap has to mean the same thing whether or not you pay. The meter prices tokens from the official table (thinking tokens at the output rate) plus Tavily at $0.008 per credit. Your real bill on the free tier is $0, so the meter overstates it.",a:"Considered: metering $0 on the free tier. The budget cap would then never trigger, and the spec's $0.01 test would be meaningless."},
- {tag:"SDK",t:"Gemini is called directly through google-genai on API v1beta",w:"The SDK's default API version returned 404 for the preview models; v1beta serves them. Calling the SDK directly gives exact token counts (including thinking tokens) for the meter and native Pydantic structured output.",a:"Considered: langchain-google-genai. It's an extra layer, and its usage reporting is less exact."},
- {tag:"Backend",t:"FastAPI's built-in EventSourceResponse for SSE",w:"FastAPI 0.168 ships native SSE (fastapi.sse) that works with POST, which matches the spec's 'native FastAPI SSE' literally and saves a dependency.",a:"Considered: sse-starlette."},
- {tag:"Setup",t:"Code lives at the repo root, managed with uv; .env is never committed",w:"Your kickoff answers. uv was installed through Homebrew (0.13.15). The project pins Python 3.12.",a:""}
+ {tag:"Resilience",t:"A model outage degrades a run; it never crashes it",w:"Two demo recordings crashed when the free-tier Gemini key hit its daily cap of 20 requests per model and flash-lite returned 503s. Now every node has a fallback, and each one emits a visible notice. Scope researches the question as a single sub-question. Remediation searches the claim's key terms. Synthesis files the verbatim evidence digest. Revision keeps the audited draft. The auditor marks the claims it couldn't check as 'not checked' and finalizes with the halt reason 'models_unavailable'.",a:"Considered: retrying until quota returns (the run would hang for hours); failing the run (loses the evidence the run already paid for)."},
+ {tag:"Resilience",t:"Wait out a short overload on the last model before giving up",w:"If every model in a chain is benched but one is only on a 60 s overload cooldown (not a daily quota), the client waits up to 75 s for it and tries once more. A 503 spike usually passes in seconds, so that beats degrading the report.",a:"Considered: no wait (a single 503 spike degraded a whole report); waiting on daily-quota models (pointless)."},
+ {tag:"Models",t:"Flash before 3.8-Flash, and flash-lite as the last resort everywhere",w:"In the first live run, gemini-3.8-flash took 109 s for scope because of overload. 3.6-flash answers in about 16 s. Two consecutive 503s or a timeout now bench a model, so the next one is tried right away.",a:"Considered: keeping 3.8 first because it's newer. Latency and 503s made the UI feel broken."},
+ {tag:"Design",t:"Visual world: an accession register",w:"The product's mechanism is filing evidence and checking claims against it. So the trace pane is a slate document box where sources are stamped into a register as S1, S2…, the report is a bond-white document, and every S# tag is buff label stock. Audit state is carried by the underline's form (solid = verified, dashed = needs check, doubled = conflicting) and a text badge, never by colour alone. I chose this through the impeccable concept roll, because you'd asked for no generic look and no purple gradients.",a:"Considered: a dark AI dashboard, or a chat transcript with source chips. Both are the category default."},
+ {tag:"Frontend",t:"One reducer for live and replayed runs; zod at the boundary",w:"Every event is validated against a zod mirror of the backend union, then folded by one exhaustive reducer (assertNever). Recorded replays are real event logs pushed through the same path, so a visitor without keys sees the genuine product.",a:"Considered: separate demo components (they would drift from the real ones)."},
+ {tag:"Frontend",t:"A small in-house Markdown reader",w:"Claim anchors are exact substrings of the raw markdown, so sentences have to be located before inline parsing. A test asserts that every audited claim in every recorded report lands on a visible, clickable sentence.",a:"Considered: react-markdown, which loses the raw-offset mapping."},
+ {tag:"Audit",t:"Nothing disappears: every rewrite keeps its original",w:"Remediation rewrites only the failing sentences. Each rewrite is recorded before and after, and the drawer shows the struck-through original next to the audit.",a:""},
+ {tag:"Prompts",t:"Synthesizer told not to add intensifiers or uncited summary sentences",w:"In the first GLP-1 recording, the auditor flagged 11 of 24 first-draft claims. The causes were words like 'rapid' and 'primary' that the sources didn't use, a timeframe that wasn't in the snippet, and uncited topic sentences. The prompt now names these patterns, and the reviser is told which sources came from targeted re-research.",a:""},
+ {tag:"Models",t:"Pro stays first in every strong-tier chain, with Flash fallbacks",w:"Your key is on the free tier, where gemini-3.1-pro has a limit of 0. As soon as billing is on, Pro is used automatically, with no code change.",a:"Considered: dropping Pro, which would ignore your 'Balanced' choice."},
+ {tag:"Cost",t:"The cost meter charges list prices even on the free tier",w:"The budget cap has to mean the same thing whether or not you pay. Tokens are priced from the official table, with thinking tokens at the output rate, plus Tavily at $0.008 per credit.",a:"Considered: metering $0, which would leave the budget cap untestable."},
+ {tag:"SDK",t:"google-genai directly, on API v1beta; FastAPI's native SSE",w:"The default API version returned 404 for the preview models. Calling the SDK directly gives exact token counts and Pydantic structured output.",a:"Considered: langchain-google-genai and sse-starlette."}
 ];
 
 const logs=[
- ["15 Dec · 01:55","Gemini access probe: 3.6-flash and 3.5-flash-lite answer, 3.8-flash works but intermittently returns 503 (busy), 3.1-pro returns 429 with a free-tier limit of 0. Tavily basic search with raw page text works (3 results in 0.6 s)."],
- ["15 Dec · 01:45","Backend project created with uv: langgraph 1.3.3, google-genai 3.9, fastapi 0.168, tavily-python 0.8, pytest, ruff, mypy. Checked the LangGraph 1.3 API: Send, RetryPolicy, input_schema, get_stream_writer."],
- ["15 Dec · 01:40","Checked official prices: Gemini 3.1 Pro $2 / $12 per 1M (≤200k prompt), 3.5 Flash-Lite $0.30 / $2.50, 3.6 and 3.8 Flash $0.75 / $3.75. Tavily basic search is 1 credit, advanced is 2, at $0.008 per credit."],
- ["15 Dec · 01:30","Kickoff questions answered: Balanced model assignment, uv via Homebrew, 5-query live eval smoke run, build at the repo root with git."]
+ ["15 Dec · 02:30","The sodium-ion and four-day-week recordings degraded (evidence digest, and 14 claims 'not checked') when the daily caps ran out and flash-lite was overloaded. The degraded path behaved as designed, but I dropped both and am re-recording with the new last-resort wait. The record script now refuses to save a degraded run."],
+ ["15 Dec · 02:22","Live end-to-end check in the browser against the SSE endpoint (mock providers): the trace streamed, the meter climbed, the planted misattribution was caught, re-researched, revised and re-verified, and badges and drawer rendered."],
+ ["15 Dec · 02:15","Frontend built: trace pane, report with claim marks, evidence drawer, recorded runs. 33 vitest tests, including an anchor contract test against real reports. tsc strict + oxlint clean."],
+ ["15 Dec · 02:09","First demo replay recorded live (GLP-1, quick): 24 claims, 11 flagged on the first pass, 2 targeted loops, 13 sentences rewritten, final 22/22 verified, $0.204 at list price, 7m 48s."],
+ ["15 Dec · 01:58","First full live run (GLP-1): 15 claims, 1 partially supported claim re-researched and fixed, faithfulness 1.0, $0.087, 9 minutes (mostly 3.8-flash overload, which led to the chain reorder)."],
+ ["15 Dec · 01:55","Gemini access probe: 3.6-flash and flash-lite answer; 3.8-flash returns intermittent 503s; 3.1-pro is free-tier limit 0. Tavily works."],
+ ["15 Dec · 01:30","Kickoff questions answered: Balanced models, uv via Homebrew, 5-query live eval smoke run, build at the repo root with git."]
 ];
 
 const issues=[
- "Gemini Pro needs billing on the Google AI Studio project. Until then every strong-tier role falls back to Flash. Once billing is on, no change is needed: Pro is first in the chain.",
- "Free-tier rate limits are low. If the live eval smoke run hits the daily quota, I'll record what finished and leave the remaining queries for one command."
+ "The Gemini key is free tier: 20 requests per day per model for 3.6-flash and 3.8-flash (both used up today, resetting in about 11 hours), and Pro is not available at all. A quick run uses roughly 10 to 25 requests. Enabling billing on the AI Studio project removes this limit; no code change is needed.",
+ "Because of that cap, the live eval run will be partial today. The harness runs every query with one command, and results are written per run, so a later run can finish the rest."
 ];
 
 document.getElementById('status').innerHTML=`<b>${esc(status.title)}</b><small>${esc(status.note)}</small>`;

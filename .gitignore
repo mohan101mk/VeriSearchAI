@@ -23,3 +23,6 @@ frontend/dist/
 
 # eval scratch (summaries in evals/results are committed)
 evals/results/runs/
+
+# offline benchmark dry runs
+evals/results/mock/

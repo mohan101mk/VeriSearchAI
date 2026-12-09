@@ -14,5 +14,37 @@
   "spent_usd": 0.203849,
   "elapsed_s": 468.18,
   "events": 174
+ },
+ {
+  "slug": "sodium-ion-grid",
+  "question": "How do sodium-ion batteries compare with lithium-iron-phosphate for grid-scale energy storage?",
+  "depth": "quick",
+  "recorded_at": "2026-12-14T20:53:41+00:00",
+  "title": "Sodium-Ion Versus Lithium-Iron-Phosphate for Grid-Scale Energy Storage",
+  "claims": 23,
+  "verified": 23,
+  "flagged": 0,
+  "revised": 3,
+  "audit_loops": 1,
+  "sources": 13,
+  "spent_usd": 0.074648,
+  "elapsed_s": 108.48,
+  "events": 119
+ },
+ {
+  "slug": "four-day-week",
+  "question": "What did the large four-day work week trials find about productivity and employee wellbeing?",
+  "depth": "quick",
+  "recorded_at": "2026-12-14T20:57:48+00:00",
+  "title": "Findings on Productivity and Employee Wellbeing from Large Four-Day Work Week Trials",
+  "claims": 17,
+  "verified": 17,
+  "flagged": 0,
+  "revised": 3,
+  "audit_loops": 2,
+  "sources": 16,
+  "spent_usd": 0.090361,
+  "elapsed_s": 245.77,
+  "events": 151
  }
 ]
