@@ -99,8 +99,12 @@ class Settings(BaseSettings):
     # the first model that is available and within quota answers.
     # gemini-3.8-flash sits behind 3.6-flash: in testing (Dec 2026) it returned
     # frequent 503 "high demand" errors and very slow responses.
-    model_strong_chain: str = "gemini-3.1-pro-preview,gemini-3.6-flash,gemini-3.8-flash"
-    model_auditor_chain: str = "gemini-3.1-pro-preview,gemini-3.6-flash,gemini-3.8-flash"
+    model_strong_chain: str = (
+        "gemini-3.1-pro-preview,gemini-3.6-flash,gemini-3.8-flash,gemini-3.5-flash-lite"
+    )
+    model_auditor_chain: str = (
+        "gemini-3.1-pro-preview,gemini-3.6-flash,gemini-3.8-flash,gemini-3.5-flash-lite"
+    )
     model_fast_chain: str = "gemini-3.6-flash,gemini-3.5-flash-lite"
     model_cheap_chain: str = "gemini-3.5-flash-lite,gemini-3.6-flash"
     model_judge_chain: str = "gemini-3.6-flash,gemini-3.5-flash-lite"

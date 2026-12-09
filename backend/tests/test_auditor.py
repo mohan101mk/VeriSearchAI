@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from app.agents.base import AuditOutput, VerdictItem
+from app.agents.base import AuditOutput, VerdictItem, Verification
 from app.agents.mock_agents import MockAgents
 from app.graph.nodes.auditor import auditor_node, decide, route_after_audit
 from app.schemas.domain import AtomicClaim, Charged, ClaimAudit, EvidenceChunk
@@ -98,20 +98,22 @@ class _OverconfidentAuditor(MockAgents):
 
     async def verify_claims(
         self, *, claims: list[AtomicClaim], registry: list[EvidenceChunk]
-    ) -> Charged[AuditOutput]:
+    ) -> Charged[Verification]:
         return Charged(
-            value=AuditOutput(
-                verdicts=[
-                    VerdictItem(
-                        claim_id=c.claim_id,
-                        verdict="supported",
-                        supporting_source_id=c.cited_source_ids[0],
-                        supporting_quote="Sales tripled across all of Europe last year.",
-                        suggested_source_id="",
-                        reasoning="Looks right.",
-                    )
-                    for c in claims
-                ]
+            value=Verification(
+                output=AuditOutput(
+                    verdicts=[
+                        VerdictItem(
+                            claim_id=c.claim_id,
+                            verdict="supported",
+                            supporting_source_id=c.cited_source_ids[0],
+                            supporting_quote="Sales tripled across all of Europe last year.",
+                            suggested_source_id="",
+                            reasoning="Looks right.",
+                        )
+                        for c in claims
+                    ]
+                )
             )
         )
 
@@ -131,20 +133,22 @@ async def test_supported_verdict_without_verbatim_quote_is_downgraded() -> None:
 class _AlwaysUnsupported(MockAgents):
     async def verify_claims(
         self, *, claims: list[AtomicClaim], registry: list[EvidenceChunk]
-    ) -> Charged[AuditOutput]:
+    ) -> Charged[Verification]:
         return Charged(
-            value=AuditOutput(
-                verdicts=[
-                    VerdictItem(
-                        claim_id=c.claim_id,
-                        verdict="unsupported",
-                        supporting_source_id="",
-                        supporting_quote="",
-                        suggested_source_id="",
-                        reasoning="Not stated.",
-                    )
-                    for c in claims
-                ]
+            value=Verification(
+                output=AuditOutput(
+                    verdicts=[
+                        VerdictItem(
+                            claim_id=c.claim_id,
+                            verdict="unsupported",
+                            supporting_source_id="",
+                            supporting_quote="",
+                            suggested_source_id="",
+                            reasoning="Not stated.",
+                        )
+                        for c in claims
+                    ]
+                )
             )
         )
 

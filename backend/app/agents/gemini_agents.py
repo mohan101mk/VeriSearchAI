@@ -16,9 +16,11 @@ from app.agents.base import (
     ReportDraft,
     RevisionOutput,
     ScopeOutput,
+    VerdictItem,
+    Verification,
 )
 from app.config import DepthProfile, ModelRole, Settings
-from app.llm.gemini import GeminiClient
+from app.llm.gemini import GeminiClient, LLMUnavailableError
 from app.schemas.domain import (
     AtomicClaim,
     Charged,
@@ -27,6 +29,7 @@ from app.schemas.domain import (
     SearchHit,
     Sentence,
     SubQuestion,
+    UsageEntry,
     WorkerResult,
     WorkerTask,
 )
@@ -90,7 +93,7 @@ class GeminiAgents:
 
     async def verify_claims(
         self, *, claims: list[AtomicClaim], registry: list[EvidenceChunk]
-    ) -> Charged[AuditOutput]:
+    ) -> Charged[Verification]:
         size = self._settings.audit_batch_size
         batches = [claims[i : i + size] for i in range(0, len(claims), size)]
         results = await asyncio.gather(
@@ -99,11 +102,30 @@ class GeminiAgents:
                     ModelRole.AUDITOR, "auditor", prompts.audit_prompt(batch, registry), AuditOutput
                 )
                 for batch in batches
-            )
+            ),
+            return_exceptions=True,
         )
-        verdicts = [v for r in results for v in r.value.verdicts]
-        usage = tuple(u for r in results for u in r.usage)
-        return Charged(value=AuditOutput(verdicts=verdicts), usage=usage)
+        verdicts: list[VerdictItem] = []
+        usage: list[UsageEntry] = []
+        unchecked: list[str] = []
+        failures: list[LLMUnavailableError] = []
+        for batch, result in zip(batches, results, strict=True):
+            if isinstance(result, LLMUnavailableError):
+                failures.append(result)
+                unchecked.extend(c.claim_id for c in batch)
+            elif isinstance(result, BaseException):
+                raise result
+            else:
+                verdicts.extend(result.value.verdicts)
+                usage.extend(result.usage)
+        if failures and len(failures) == len(batches):
+            raise failures[0]
+        return Charged(
+            value=Verification(
+                output=AuditOutput(verdicts=verdicts), unchecked_claim_ids=tuple(unchecked)
+            ),
+            usage=tuple(usage),
+        )
 
     async def plan_remediation(
         self, *, query: str, failures: list[ClaimAudit], registry: list[EvidenceChunk]

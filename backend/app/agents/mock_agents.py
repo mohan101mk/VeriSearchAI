@@ -35,6 +35,7 @@ from app.agents.base import (
     SelectedPassage,
     SentenceRewrite,
     VerdictItem,
+    Verification,
 )
 from app.config import DepthProfile, ModelRole, Settings
 from app.graph.utils.budget import llm_usage
@@ -282,7 +283,7 @@ class MockAgents:
 
     async def verify_claims(
         self, *, claims: list[AtomicClaim], registry: list[EvidenceChunk]
-    ) -> Charged[AuditOutput]:
+    ) -> Charged[Verification]:
         await self._pause(1.2)
         by_id = {c.source_id: c for c in registry}
         verdicts: list[VerdictItem] = []
@@ -338,7 +339,7 @@ class MockAgents:
                 )
         out = AuditOutput(verdicts=verdicts)
         return Charged(
-            value=out,
+            value=Verification(output=out),
             usage=self._usage(
                 ModelRole.AUDITOR,
                 "auditor",

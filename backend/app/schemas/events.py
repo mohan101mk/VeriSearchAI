@@ -178,7 +178,9 @@ class BudgetUpdate(_Event):
 class Notice(_Event):
     type: Literal["notice"] = "notice"
     level: Literal["info", "warning"]
-    code: Literal["budget_cap", "loop_cap", "model_fallback", "worker_failed", "mock_mode"]
+    code: Literal[
+        "budget_cap", "loop_cap", "model_fallback", "worker_failed", "mock_mode", "degraded"
+    ]
     message: str
 
 

@@ -111,6 +111,16 @@ def notice_for(halt: HaltReason, state: ResearchState, flagged: int) -> str | No
             )
         case "auditor_disabled":
             return "The citation auditor was disabled for this run; claims are unverified."
+        case "models_unavailable":
+            return (
+                "The language models ran out of capacity (rate limit, quota or overload) "
+                "during this run. "
+                + (
+                    f"{flagged} claim(s) could not be fully checked and are marked."
+                    if flagged
+                    else "What could be produced is shown, unaudited."
+                )
+            )
         case "no_claims" | "passed":
             return None
 

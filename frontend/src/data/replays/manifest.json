@@ -1,0 +1,18 @@
+[
+ {
+  "slug": "glp1-long-term",
+  "question": "How effective are GLP-1 drugs for long-term weight loss, and what happens when people stop taking them?",
+  "depth": "quick",
+  "recorded_at": "2026-12-14T20:39:31+00:00",
+  "title": "Long-Term Efficacy and Discontinuation Dynamics of GLP-1 Receptor Agonists",
+  "claims": 22,
+  "verified": 22,
+  "flagged": 0,
+  "revised": 13,
+  "audit_loops": 2,
+  "sources": 18,
+  "spent_usd": 0.203849,
+  "elapsed_s": 468.18,
+  "events": 174
+ }
+]

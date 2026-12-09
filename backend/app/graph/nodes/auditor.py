@@ -23,6 +23,7 @@ from app.agents.base import AuditOutput, ClaimExtractionOutput
 from app.graph.emit import emit, emit_usage
 from app.graph.utils.budget import AccountingUpdate, accounting
 from app.graph.utils.text import locate_verbatim, segment_markdown, strip_citations, token_coverage
+from app.llm.gemini import LLMUnavailableError
 from app.runtime import RunContext
 from app.schemas.domain import (
     AtomicClaim,
@@ -220,6 +221,27 @@ def apply_verdicts(
     return audits
 
 
+def unchecked_audits(claims: list[AtomicClaim], *, loop: int) -> list[ClaimAudit]:
+    """Claims no auditor model could check: marked, never silently passed."""
+    return [
+        ClaimAudit(
+            claim_id=claim.claim_id,
+            text=claim.text,
+            anchor=claim.anchor,
+            cited_source_ids=claim.cited_source_ids,
+            verdict="not_checked",
+            status="needs_check",
+            reasoning=(
+                "Not checked: every auditor model was unavailable (rate limit, quota or "
+                "overload), so this claim is unverified."
+            ),
+            audit_loop=loop,
+            revised=loop > 0,
+        )
+        for claim in claims
+    ]
+
+
 def decide(
     audits: list[ClaimAudit],
     *,
@@ -230,10 +252,19 @@ def decide(
     budget_usd: float,
 ) -> tuple[AuditDecision, HaltReason | None, str]:
     failed = sum(1 for a in audits if a.status != "verified")
+    unchecked = sum(1 for a in audits if a.verdict == "not_checked")
     if not audits:
         return "finalize", "no_claims", "The draft contains no checkable claims."
     if failed <= threshold:
         return "finalize", "passed", f"All {len(audits)} claims passed the audit."
+    if unchecked:
+        # Re-research cannot help when the models that would verify the fix are down.
+        return (
+            "finalize",
+            "models_unavailable",
+            f"{unchecked} claim(s) could not be checked because the auditor models were "
+            "unavailable; they are marked as needing a check.",
+        )
     if loop >= max_loops:
         return (
             "finalize",
@@ -273,19 +304,41 @@ async def auditor_node(state: ResearchState, runtime: Runtime[RunContext]) -> Au
     usage: list[UsageEntry] = []
     new_claims: list[AtomicClaim] = []
     if fresh:
-        extraction = await ctx.agents.extract_claims(sentences=fresh)
-        usage.extend(extraction.usage)
-        emit_usage(extraction.usage)
-        new_claims = claims_from_extraction(extraction.value, fresh, first_number=first_number)
+        try:
+            extraction = await ctx.agents.extract_claims(sentences=fresh)
+            usage.extend(extraction.usage)
+            emit_usage(extraction.usage)
+            extracted = extraction.value
+        except LLMUnavailableError:
+            # Every cited sentence is still audited, whole, by claims_from_extraction.
+            emit(
+                Notice(
+                    level="warning",
+                    code="degraded",
+                    message="Claim extractor unavailable; auditing each cited sentence whole.",
+                )
+            )
+            extracted = ClaimExtractionOutput(claims=[])
+        new_claims = claims_from_extraction(extracted, fresh, first_number=first_number)
     emit(ClaimsExtracted(loop=loop, total=len(carried) + len(new_claims), reused=len(carried)))
 
     decided, to_verify = precheck(new_claims, registry, loop=loop)
     verified: list[ClaimAudit] = []
     if to_verify:
-        verification = await ctx.agents.verify_claims(claims=to_verify, registry=state["evidence"])
-        usage.extend(verification.usage)
-        emit_usage(verification.usage)
-        verified = apply_verdicts(to_verify, verification.value, registry, loop=loop)
+        try:
+            verification = await ctx.agents.verify_claims(
+                claims=to_verify, registry=state["evidence"]
+            )
+        except LLMUnavailableError:
+            verified = unchecked_audits(to_verify, loop=loop)
+        else:
+            usage.extend(verification.usage)
+            emit_usage(verification.usage)
+            skipped = set(verification.value.unchecked_claim_ids)
+            checked = [c for c in to_verify if c.claim_id not in skipped]
+            verified = apply_verdicts(
+                checked, verification.value.output, registry, loop=loop
+            ) + unchecked_audits([c for c in to_verify if c.claim_id in skipped], loop=loop)
 
     position = {s.text: i for i, s in enumerate(sentences)}
     audits = sorted(
@@ -345,11 +398,17 @@ async def auditor_node(state: ResearchState, runtime: Runtime[RunContext]) -> Au
             reason=reason,
         )
     )
-    if halt in ("loop_cap", "budget"):
+    if halt in ("loop_cap", "budget", "models_unavailable"):
         emit(
             Notice(
                 level="warning",
-                code="loop_cap" if halt == "loop_cap" else "budget_cap",
+                code=(
+                    "loop_cap"
+                    if halt == "loop_cap"
+                    else "budget_cap"
+                    if halt == "budget"
+                    else "degraded"
+                ),
                 message=reason,
             )
         )

@@ -17,9 +17,17 @@ from app.config import DEPTH_PROFILES
 from app.graph.emit import emit, emit_usage
 from app.graph.utils.budget import AccountingUpdate, accounting, over_budget
 from app.graph.utils.text import CITATION_GROUP_RE, SOURCE_ID_RE, word_count
+from app.llm.gemini import LLMUnavailableError
 from app.runtime import RunContext
-from app.schemas.domain import ClaimAudit, Revision, UsageEntry
-from app.schemas.events import DraftReady, PhaseChange
+from app.schemas.domain import (
+    ClaimAudit,
+    EvidenceChunk,
+    HaltReason,
+    Revision,
+    SubQuestion,
+    UsageEntry,
+)
+from app.schemas.events import DraftReady, Notice, PhaseChange
 from app.schemas.state import ResearchState
 
 _REFERENCE_HEADING_RE = re.compile(
@@ -32,6 +40,7 @@ class SynthesizerUpdate(AccountingUpdate):
     draft_markdown: str
     draft_revision: int
     revisions: list[Revision]
+    halt_reason: HaltReason | None
 
 
 def normalise_citations(markdown: str) -> str:
@@ -59,6 +68,34 @@ def no_evidence_report(query: str) -> str:
         "No usable evidence was gathered for this question, so no claims can be made. "
         "Try rephrasing the question or raising the research depth.\n"
     )
+
+
+DIGEST_SNIPPET_CHARS = 420
+
+
+def evidence_digest(
+    query: str, sub_questions: list[SubQuestion], registry: list[EvidenceChunk]
+) -> str:
+    """The honest fallback when no model can write the report: the filed evidence itself."""
+    lines = [
+        f"# {query.strip().rstrip('?')}",
+        "",
+        "No language model was available to write this report (rate limit, quota or "
+        "overload), so below is the evidence the research workers filed, quoted verbatim "
+        "and grouped by sub-question. It has not been synthesised or audited.",
+    ]
+    by_question: dict[str, list[EvidenceChunk]] = {}
+    for chunk in registry:
+        by_question.setdefault(chunk.sub_question_id, []).append(chunk)
+    titles = {q.id: q.question for q in sub_questions}
+    for qid, chunks in by_question.items():
+        lines += ["", f"## {titles.get(qid, chunks[0].sub_question)}", ""]
+        for c in chunks:
+            text = " ".join(c.verbatim_snippet.split())
+            if len(text) > DIGEST_SNIPPET_CHARS:
+                text = text[:DIGEST_SNIPPET_CHARS].rsplit(" ", 1)[0] + " …"
+            lines.append(f"- {c.title}: “{text}” [{c.source_id}]")
+    return "\n".join(lines) + "\n"
 
 
 def build_edit_requests(audits: list[ClaimAudit], markdown: str) -> list[EditRequest]:
@@ -117,6 +154,7 @@ async def synthesizer_node(state: ResearchState, runtime: Runtime[RunContext]) -
     registry = state["evidence"]
     usage: list[UsageEntry] = []
     applied: list[Revision] = []
+    halt: HaltReason | None = None
 
     if state["draft_revision"] == 0:
         emit(
@@ -129,17 +167,29 @@ async def synthesizer_node(state: ResearchState, runtime: Runtime[RunContext]) -
         if not registry:
             markdown = no_evidence_report(state["query"])
         else:
-            result = await ctx.agents.synthesize(
-                query=state["query"],
-                sub_questions=state["sub_questions"],
-                results=state["worker_results"],
-                registry=registry,
-                profile=DEPTH_PROFILES[state["depth"]],
-                today=ctx.today,
-            )
-            usage.extend(result.usage)
-            emit_usage(result.usage)
-            markdown = clean_draft(result.value)
+            try:
+                result = await ctx.agents.synthesize(
+                    query=state["query"],
+                    sub_questions=state["sub_questions"],
+                    results=state["worker_results"],
+                    registry=registry,
+                    profile=DEPTH_PROFILES[state["depth"]],
+                    today=ctx.today,
+                )
+            except LLMUnavailableError:
+                emit(
+                    Notice(
+                        level="warning",
+                        code="degraded",
+                        message="No synthesis model available; filing the evidence digest instead.",
+                    )
+                )
+                markdown = evidence_digest(state["query"], state["sub_questions"], registry)
+                halt = "models_unavailable"
+            else:
+                usage.extend(result.usage)
+                emit_usage(result.usage)
+                markdown = clean_draft(result.value)
     else:
         markdown = state["draft_markdown"]
         edits = build_edit_requests(state["claim_audits"], markdown)
@@ -151,14 +201,25 @@ async def synthesizer_node(state: ResearchState, runtime: Runtime[RunContext]) -
             )
         )
         if edits:
-            revision_result = await ctx.agents.revise(
-                query=state["query"], draft=markdown, edits=edits, registry=registry
-            )
-            usage.extend(revision_result.usage)
-            emit_usage(revision_result.usage)
-            markdown, applied = apply_rewrites(
-                markdown, edits, revision_result.value, loop=state["audit_loop_count"]
-            )
+            try:
+                revision_result = await ctx.agents.revise(
+                    query=state["query"], draft=markdown, edits=edits, registry=registry
+                )
+            except LLMUnavailableError:
+                emit(
+                    Notice(
+                        level="warning",
+                        code="degraded",
+                        message="Revision model unavailable; keeping the audited draft as it is.",
+                    )
+                )
+                halt = "models_unavailable"
+            else:
+                usage.extend(revision_result.usage)
+                emit_usage(revision_result.usage)
+                markdown, applied = apply_rewrites(
+                    markdown, edits, revision_result.value, loop=state["audit_loop_count"]
+                )
 
     revision = state["draft_revision"] + 1
     emit(
@@ -174,11 +235,16 @@ async def synthesizer_node(state: ResearchState, runtime: Runtime[RunContext]) -
         draft_markdown=markdown,
         draft_revision=revision,
         revisions=applied,
+        halt_reason=halt,
         **accounting(usage),
     )
 
 
 def route_after_synthesis(state: ResearchState) -> Literal["auditor", "finalize"]:
-    if not state["enable_auditor"] or over_budget(state):
+    if (
+        not state["enable_auditor"]
+        or over_budget(state)
+        or state["halt_reason"] == "models_unavailable"
+    ):
         return "finalize"
     return "auditor"

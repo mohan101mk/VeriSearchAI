@@ -1,0 +1,642 @@
+{
+ "slug": "sodium-ion-grid",
+ "recorded_at": "2026-12-14T20:50:23+00:00",
+ "question": "How do sodium-ion batteries compare with lithium-iron-phosphate for grid-scale energy storage?",
+ "depth": "quick",
+ "events": [
+  {
+   "seq": 1,
+   "elapsed_ms": 0,
+   "type": "run_started",
+   "run_id": "912d7acd7e7f",
+   "query": "How do sodium-ion batteries compare with lithium-iron-phosphate for grid-scale energy storage?",
+   "depth": "quick",
+   "budget_usd": 0.3,
+   "max_audit_loops": 2,
+   "mock_mode": false,
+   "models": {
+    "scope": "gemini-3.1-pro-preview",
+    "supervisor": "gemini-3.1-pro-preview",
+    "compressor": "gemini-3.5-flash-lite",
+    "synthesizer": "gemini-3.1-pro-preview",
+    "claim_extractor": "gemini-3.6-flash",
+    "auditor": "gemini-3.1-pro-preview",
+    "judge": "gemini-3.6-flash"
+   }
+  },
+  {
+   "seq": 2,
+   "elapsed_ms": 23,
+   "type": "phase_change",
+   "phase": "scope",
+   "loop": 0,
+   "message": "Decomposing the question into sub-questions"
+  },
+  {
+   "seq": 3,
+   "elapsed_ms": 7904,
+   "type": "budget_update",
+   "spent_usd": 0.001467,
+   "budget_usd": 0.3,
+   "total_tokens": 600,
+   "input_tokens": 261,
+   "output_tokens": 339,
+   "last_node": "scope",
+   "last_model": "gemini-3.6-flash",
+   "last_cost_usd": 0.001467,
+   "fallback": true
+  },
+  {
+   "seq": 4,
+   "elapsed_ms": 7904,
+   "type": "notice",
+   "level": "info",
+   "code": "model_fallback",
+   "message": "Scope answered by gemini-3.6-flash (gemini-3.1-pro-preview unavailable on this key)."
+  },
+  {
+   "seq": 5,
+   "elapsed_ms": 7904,
+   "type": "scope_planned",
+   "sub_questions": [
+    {
+     "id": "Q1",
+     "question": "How do sodium-ion and lithium-iron-phosphate (LFP) batteries compare in terms of key technical performance metrics for grid-scale energy storage, such as energy density, round-trip efficiency, and cycle life?",
+     "rationale": "Understanding the baseline physical and operational performance differences is necessary to evaluate technical suitability for grid applications.",
+     "search_queries": [
+      "sodium ion vs LFP grid energy storage cycle life efficiency energy density comparison"
+     ]
+    },
+    {
+     "id": "Q2",
+     "question": "What are the current and projected capital costs, levelized cost of storage (LCOS), and raw material supply chain dynamics comparing sodium-ion to LFP batteries for utility-scale deployment?",
+     "rationale": "Economic competitiveness and supply chain resilience dictate commercial adoption speed and viability for grid-scale storage projects.",
+     "search_queries": [
+      "sodium ion vs lithium iron phosphate LCOS capital cost per kWh grid storage supply chain"
+     ]
+    },
+    {
+     "id": "Q3",
+     "question": "What are the commercial deployment statuses, major utility-scale pilot projects, and safety/thermal runaway profiles for sodium-ion versus LFP battery energy storage systems (BESS)?",
+     "rationale": "Evaluating real-world field deployment data, safety characteristics, and commercial readiness highlights practical operational risks and adoption timelines.",
+     "search_queries": [
+      "grid scale sodium ion battery BESS commercial deployment safety thermal runaway vs LFP"
+     ]
+    }
+   ]
+  },
+  {
+   "seq": 6,
+   "elapsed_ms": 7905,
+   "type": "phase_change",
+   "phase": "research",
+   "loop": 0,
+   "message": "Fanning out 3 parallel researcher workers"
+  },
+  {
+   "seq": 7,
+   "elapsed_ms": 7907,
+   "type": "worker_started",
+   "worker_id": "L0-Q1",
+   "kind": "initial",
+   "loop": 0,
+   "sub_question_id": "Q1",
+   "question": "How do sodium-ion and lithium-iron-phosphate (LFP) batteries compare in terms of key technical performance metrics for grid-scale energy storage, such as energy density, round-trip efficiency, and cycle life?",
+   "queries": [
+    "sodium ion vs LFP grid energy storage cycle life efficiency energy density comparison"
+   ],
+   "target_claim_ids": []
+  },
+  {
+   "seq": 8,
+   "elapsed_ms": 7907,
+   "type": "worker_started",
+   "worker_id": "L0-Q2",
+   "kind": "initial",
+   "loop": 0,
+   "sub_question_id": "Q2",
+   "question": "What are the current and projected capital costs, levelized cost of storage (LCOS), and raw material supply chain dynamics comparing sodium-ion to LFP batteries for utility-scale deployment?",
+   "queries": [
+    "sodium ion vs lithium iron phosphate LCOS capital cost per kWh grid storage supply chain"
+   ],
+   "target_claim_ids": []
+  },
+  {
+   "seq": 9,
+   "elapsed_ms": 7907,
+   "type": "worker_started",
+   "worker_id": "L0-Q3",
+   "kind": "initial",
+   "loop": 0,
+   "sub_question_id": "Q3",
+   "question": "What are the commercial deployment statuses, major utility-scale pilot projects, and safety/thermal runaway profiles for sodium-ion versus LFP battery energy storage systems (BESS)?",
+   "queries": [
+    "grid scale sodium ion battery BESS commercial deployment safety thermal runaway vs LFP"
+   ],
+   "target_claim_ids": []
+  },
+  {
+   "seq": 10,
+   "elapsed_ms": 8956,
+   "type": "budget_update",
+   "spent_usd": 0.009467,
+   "budget_usd": 0.3,
+   "total_tokens": 600,
+   "input_tokens": 261,
+   "output_tokens": 339,
+   "last_node": "researcher_worker",
+   "last_model": "tavily:basic",
+   "last_cost_usd": 0.008,
+   "fallback": false
+  },
+  {
+   "seq": 11,
+   "elapsed_ms": 8956,
+   "type": "source_found",
+   "worker_id": "L0-Q2",
+   "query": "sodium ion vs lithium iron phosphate LCOS capital cost per kWh grid storage supply chain",
+   "url": "https://chinadronebattery.com/sodium-ion-vs-lfp-for-grid-storage-duration-and-cost",
+   "title": "Sodium-Ion vs LFP for Grid Storage: Duration and Cost",
+   "preview": "I price storage with a simple throughput form of levelized cost of storage: LCOS equals the installed cost per kilowatt-hour divided by (cycles to end-of-life × depth of discharge × round-trip efficiency), plus an…"
+  },
+  {
+   "seq": 12,
+   "elapsed_ms": 8956,
+   "type": "source_found",
+   "worker_id": "L0-Q2",
+   "query": "sodium ion vs lithium iron phosphate LCOS capital cost per kWh grid storage supply chain",
+   "url": "https://fixthenews.com/s/sodium-ion-batteries-approach-cost-parity-with-lithium-iron-f2afd8",
+   "title": "Sodium-ion batteries approach cost parity with lithium iron phosphate, with 70 GWh in supply deals — Fix The News",
+   "preview": "Sodium-ion batteries are nearing cell-level cost parity with lithium iron phosphate, with supply agreements covering more than 70 GWh worldwide."
+  },
+  {
+   "seq": 13,
+   "elapsed_ms": 8956,
+   "type": "source_found",
+   "worker_id": "L0-Q2",
+   "query": "sodium ion vs lithium iron phosphate LCOS capital cost per kWh grid storage supply chain",
+   "url": "https://nacellpower.com/sodium-ion-lcoe-2026-2030",
+   "title": "Levelised Cost of Storage for Sodium-Ion, 2026–2030",
+   "preview": "Capex: the pack is 40–60% of a cabinet, so a 20% cell price difference is about a 10% LCOS difference. The tariff spread does not change LCOS — it decides whether the project exists.\nIndicative 2026 ranges\nSodium…"
+  },
+  {
+   "seq": 14,
+   "elapsed_ms": 8956,
+   "type": "source_found",
+   "worker_id": "L0-Q2",
+   "query": "sodium ion vs lithium iron phosphate LCOS capital cost per kWh grid storage supply chain",
+   "url": "https://discoveryalert.com/news/sodium-ion-grid-storage-lcos-september-2026",
+   "title": "Sodium-Ion Storage Targets 1.5¢/kWh — Undercutting LFP",
+   "preview": "Some industry commentary puts sodium-ion cells at 20-40% cheaper than LFP at the cell level, though that figure is not independently confirmed and battery-grade sodium carbonate versus lithium carbonate price spreads…"
+  },
+  {
+   "seq": 15,
+   "elapsed_ms": 9973,
+   "type": "budget_update",
+   "spent_usd": 0.017467,
+   "budget_usd": 0.3,
+   "total_tokens": 600,
+   "input_tokens": 261,
+   "output_tokens": 339,
+   "last_node": "researcher_worker",
+   "last_model": "tavily:basic",
+   "last_cost_usd": 0.008,
+   "fallback": false
+  },
+  {
+   "seq": 16,
+   "elapsed_ms": 9973,
+   "type": "source_found",
+   "worker_id": "L0-Q3",
+   "query": "grid scale sodium ion battery BESS commercial deployment safety thermal runaway vs LFP",
+   "url": "https://jisenergy.com/sodium-ion-vs-lithium-ion-bess-the-definitive-guide",
+   "title": "Sodium-Ion vs. Lithium-Ion BESS: The Definitive Guide for Project Developers",
+   "preview": "This allows for the potential of highly localized and resilient supply chains, a strategic advantage that provides long-term cost stability and energy security for nations investing in grid-scale storage.\nsodium-ion vs…"
+  },
+  {
+   "seq": 17,
+   "elapsed_ms": 9973,
+   "type": "source_found",
+   "worker_id": "L0-Q3",
+   "query": "grid scale sodium ion battery BESS commercial deployment safety thermal runaway vs LFP",
+   "url": "https://www.zvepow.com/news/commercial-battery-storage-safety",
+   "title": "Commercial Battery Storage Safety: Sodium vs Lithium Indoors",
+   "preview": "The 97% reduction in BESS failure rates between 2018 and 2023 was achieved primarily through improved BMS (Battery Management System) design, thermal management, and the widespread adoption of LFP chemistry over…"
+  },
+  {
+   "seq": 18,
+   "elapsed_ms": 9973,
+   "type": "source_found",
+   "worker_id": "L0-Q3",
+   "query": "grid scale sodium ion battery BESS commercial deployment safety thermal runaway vs LFP",
+   "url": "https://www.bonnenbatteries.com/sodium-ion-vs-lfp-battery-for-ci-and-industrial-energy-storage-projects-a-complete-selection-guide",
+   "title": "Sodium-Ion vs LFP: C&I Battery Selection Guide",
+   "preview": "For either chemistry, a large BESS still needs proper BMS protection, thermal management, electrical isolation, detection, and fire-response design.\nQ8: Can sodium-ion batteries experience thermal runaway?\nYes."
+  },
+  {
+   "seq": 19,
+   "elapsed_ms": 9973,
+   "type": "source_found",
+   "worker_id": "L0-Q3",
+   "query": "grid scale sodium ion battery BESS commercial deployment safety thermal runaway vs LFP",
+   "url": "https://jisenergy.com/sodium-ion-vs-lfp-bess-lcos-a-complete-technoeconomic-analysis-20260720",
+   "title": "Sodium-Ion vs LFP BESS LCOS: A Complete Technoeconomic Analysis",
+   "preview": "LFP BESS\nInherently stable olivine structure significantly reduces thermal runaway risk compared to NMC/NCA. Considered the safety benchmark for Li-ion.\nSodium-Ion BESS\nExcellent thermal stability due to lower chemical…"
+  },
+  {
+   "seq": 20,
+   "elapsed_ms": 10238,
+   "type": "budget_update",
+   "spent_usd": 0.025467,
+   "budget_usd": 0.3,
+   "total_tokens": 600,
+   "input_tokens": 261,
+   "output_tokens": 339,
+   "last_node": "researcher_worker",
+   "last_model": "tavily:basic",
+   "last_cost_usd": 0.008,
+   "fallback": false
+  },
+  {
+   "seq": 21,
+   "elapsed_ms": 10238,
+   "type": "source_found",
+   "worker_id": "L0-Q1",
+   "query": "sodium ion vs LFP grid energy storage cycle life efficiency energy density comparison",
+   "url": "https://www.sourcebyspec.com/news/sodium-ion-vs-lithium-ion-for-grid-storage-2026-spec-reality-check.html",
+   "title": "Sodium-Ion vs Lithium-Ion for Grid Storage: 2026 Spec Reality Check | SpecForge",
+   "preview": "Cell-level energy density for commercial sodium-ion packs sits in a 100–160 Wh/kg window, while mainstream lithium-ion runs 120–250 Wh/kg; round-trip efficiency for sodium-ion in stationary ESS is reported at 85–90%…"
+  },
+  {
+   "seq": 22,
+   "elapsed_ms": 10238,
+   "type": "source_found",
+   "worker_id": "L0-Q1",
+   "query": "sodium ion vs LFP grid energy storage cycle life efficiency energy density comparison",
+   "url": "https://eureka.patsnap.com/report-comparison-of-lfp-versus-sodium-ion-battery-storage-systems-in-renewable-energy-applications",
+   "title": "Renewable Energy Systems: LFP vs Sodium-Ion Storage",
+   "preview": "LFP batteries deliver energy densities between 150-180 Wh/kg with cycle lives exceeding 4000-6000 cycles at 80% depth of discharge, translating to levelized cost of storage around $0.10-0.15 per kWh over their…"
+  },
+  {
+   "seq": 23,
+   "elapsed_ms": 10238,
+   "type": "source_found",
+   "worker_id": "L0-Q1",
+   "query": "sodium ion vs LFP grid energy storage cycle life efficiency energy density comparison",
+   "url": "https://www.iforway.com/blogs/news/lifepo4-vs-sodium-ion-battery",
+   "title": "LiFePO4 vs Sodium-Ion Batteries: 2026 Comparison – iForway",
+   "preview": "Attribute,LiFePO4 (LFP),Sodium-ion (Na-ion)\nEnergy density,~120–160 Wh/kg,~100–160 Wh/kg\nCycle life,3,000–6,000+ cycles,2,000–4,000 cycles (improving fast)\nDischarge at -20°C,~50–60% of rated capacity,~85–90% of rated…"
+  },
+  {
+   "seq": 24,
+   "elapsed_ms": 10238,
+   "type": "source_found",
+   "worker_id": "L0-Q1",
+   "query": "sodium ion vs LFP grid energy storage cycle life efficiency energy density comparison",
+   "url": "https://www.energy-storage.news/hithiums-%E2%88%9Ecell-n785ah-vs-catl-hina-and-its-own-lfp-range-a-sodium-ion-comparison-for-bess",
+   "title": "Hithium’s new sodium-ion BESS analysis and comparison",
+   "preview": "The 587Ah LFP cell has a capacity of 587Ah, a cycle life of 11,000 cycles, a gravimetric energy density of 185Wh/kg, a volumetric energy density of 413–415Wh/L, and a 94.5% energy efficiency."
+  },
+  {
+   "seq": 25,
+   "elapsed_ms": 12778,
+   "type": "notice",
+   "level": "warning",
+   "code": "model_fallback",
+   "message": "Compression model unavailable; kept the search provider's extracts verbatim."
+  },
+  {
+   "seq": 26,
+   "elapsed_ms": 12778,
+   "type": "worker_completed",
+   "worker_id": "L0-Q2",
+   "status": "ok",
+   "findings": 3,
+   "hits_seen": 4,
+   "notes": "Compression model unavailable; kept the search provider's extracts verbatim.",
+   "error": "compression unavailable: all models failed for compressor: gemini-3.5-flash-lite: 503 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporar; gemini-3.6-flash: 429 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For"
+  },
+  {
+   "seq": 27,
+   "elapsed_ms": 16891,
+   "type": "budget_update",
+   "spent_usd": 0.028741,
+   "budget_usd": 0.3,
+   "total_tokens": 9262,
+   "input_tokens": 8616,
+   "output_tokens": 646,
+   "last_node": "researcher_worker",
+   "last_model": "gemini-3.5-flash-lite",
+   "last_cost_usd": 0.003274,
+   "fallback": false
+  },
+  {
+   "seq": 28,
+   "elapsed_ms": 16891,
+   "type": "worker_completed",
+   "worker_id": "L0-Q3",
+   "status": "ok",
+   "findings": 3,
+   "hits_seen": 4,
+   "notes": "LFP dominates global deployments (~90% in 2025), whereas sodium-ion is an emerging technology with much lower current manufacturing capacity [R3]. LFP batteries undergo thermal runaway at the module level (~250°C) and still require fire suppression [R2]. Sodium-ion offers superior intrinsic safety, with recent commercial testing showing zero propagation and no thermal runaway during severe abuse tests [R2].",
+   "error": null
+  },
+  {
+   "seq": 29,
+   "elapsed_ms": 23524,
+   "type": "budget_update",
+   "spent_usd": 0.032618,
+   "budget_usd": 0.3,
+   "total_tokens": 18738,
+   "input_tokens": 17622,
+   "output_tokens": 1116,
+   "last_node": "researcher_worker",
+   "last_model": "gemini-3.5-flash-lite",
+   "last_cost_usd": 0.003877,
+   "fallback": false
+  },
+  {
+   "seq": 30,
+   "elapsed_ms": 23524,
+   "type": "worker_completed",
+   "worker_id": "L0-Q1",
+   "status": "ok",
+   "findings": 3,
+   "hits_seen": 4,
+   "notes": "Sodium-ion cell-level energy density typically spans 100–160 Wh/kg, largely overlapping with or sitting slightly below LFP packs which range from 120 to 180+ Wh/kg [R1, R2, R3, R4]. Round-trip efficiency for stationary sodium-ion sits around 85–92%, whereas LFP achieves slightly higher efficiency figures roughly between 92% and 96% [R1, R3, R4]. LFP traditionally offers higher cycle life bands (3,000 to over 10,000 cycles) compared to commercial sodium-ion cells (typically 2,000 to 5,000 cycles), though advanced sodium-ion prototypes target higher ranges [R1, R3, R4].",
+   "error": null
+  },
+  {
+   "seq": 31,
+   "elapsed_ms": 23528,
+   "type": "evidence_registered",
+   "total": 9,
+   "added": [
+    {
+     "source_id": "S1",
+     "url": "https://www.sourcebyspec.com/news/sodium-ion-vs-lithium-ion-for-grid-storage-2026-spec-reality-check.html",
+     "title": "Sodium-Ion vs Lithium-Ion for Grid Storage: 2026 Spec Reality Check | SpecForge",
+     "worker_id": "L0-Q1",
+     "sub_question_id": "Q1",
+     "snippet": "Cell-level energy density for commercial sodium-ion packs sits in a 100–160 Wh/kg window, while mainstream lithium-ion runs 120–250 Wh/kg; round-trip efficiency for sodium-ion in stationary ESS is reported at 85–90%, comparable to lithium iron phosphate in fixed applications",
+     "published_date": null,
+     "quote_verified": true
+    },
+    {
+     "source_id": "S2",
+     "url": "https://www.sourcebyspec.com/news/sodium-ion-vs-lithium-ion-for-grid-storage-2026-spec-reality-check.html",
+     "title": "Sodium-Ion vs Lithium-Ion for Grid Storage: 2026 Spec Reality Check | SpecForge",
+     "worker_id": "L0-Q1",
+     "sub_question_id": "Q1",
+     "snippet": "Cycle life bands of 2,000–5,000 cycles for sodium-ion versus 3,000–10,000 cycles for LiFePO4 are the key spec trade-off grid operators must price in for capex modelling",
+     "published_date": null,
+     "quote_verified": true
+    },
+    {
+     "source_id": "S3",
+     "url": "https://www.iforway.com/blogs/news/lifepo4-vs-sodium-ion-battery",
+     "title": "LiFePO4 vs Sodium-Ion Batteries: 2026 Comparison – iForway",
+     "worker_id": "L0-Q1",
+     "sub_question_id": "Q1",
+     "snippet": "Energy density is LFP's quiet win. At roughly 120–160 Wh/kg versus sodium-ion's ~100–160 Wh/kg (both figures for commercial cells in 2026), LFP packs come out somewhat smaller and lighter for the same capacity.",
+     "published_date": null,
+     "quote_verified": true
+    },
+    {
+     "source_id": "S4",
+     "url": "https://chinadronebattery.com/sodium-ion-vs-lfp-for-grid-storage-duration-and-cost",
+     "title": "Sodium-Ion vs LFP for Grid Storage: Duration and Cost",
+     "worker_id": "L0-Q2",
+     "sub_question_id": "Q2",
+     "snippet": "I price storage with a simple throughput form of levelized cost of storage: LCOS equals the installed cost per kilowatt-hour divided by (cycles to end-of-life × depth of discharge × round-trip efficiency), plus an annual operations and maintenance term. Assume a turnkey LFP system at $250/kWh, 6,000 cycles, 90 % depth of discharge and 90 % AC round-trip efficiency:\nLFP: $250 / (6,000 × 0.90 × 0.90) = $0.051/kWh cycled, plus about $0.008/kWh O&M → roughly $0.059/kWh [...] Sodium-ion at the same $250/kWh, 3,500 cycles, 0.90 DoD, 0.88 efficiency: $250 / (3,500 × 0.90 × 0.88) = $0.090/kWh, plus O&M → roughly $0.098/kWh\nThe break-even is easy to solve.",
+     "published_date": null,
+     "quote_verified": true
+    },
+    {
+     "source_id": "S5",
+     "url": "https://fixthenews.com/s/sodium-ion-batteries-approach-cost-parity-with-lithium-iron-f2afd8",
+     "title": "Sodium-ion batteries approach cost parity with lithium iron phosphate, with 70 GWh in supply deals — Fix The News",
+     "worker_id": "L0-Q2",
+     "sub_question_id": "Q2",
+     "snippet": "Sodium-ion batteries are nearing cell-level cost parity with lithium iron phosphate, with supply agreements covering more than 70 GWh worldwide. Their upfront price averages $229/kWh against roughly $200/kWh for lithium iron phosphate, but Wood Mackenzie estimates a 21% lower total cost of ownership over 20 years. China leads production; BYD targets 30 GWh of capacity. Tax policy in China, the United States, and Europe is now actively shaping which chemistry wins commercial contracts.",
+     "published_date": null,
+     "quote_verified": true
+    },
+    {
+     "source_id": "S6",
+     "url": "https://nacellpower.com/sodium-ion-lcoe-2026-2030",
+     "title": "Levelised Cost of Storage for Sodium-Ion, 2026–2030",
+     "worker_id": "L0-Q2",
+     "sub_question_id": "Q2",
+     "snippet": "Capex: the pack is 40–60% of a cabinet, so a 20% cell price difference is about a 10% LCOS difference. The tariff spread does not change LCOS — it decides whether the project exists.\nIndicative 2026 ranges\nSodium (NFPP),LFP,Lead-acid,\nCapex per kWh,150–220 USD,140–200 USD,90–130 USD\nCycles at 80% DoD,4,000–8,000,3,000–6,000,400–800\nRound-trip efficiency,88–92%,92–95%,75–85%\n\nThese move quarterly. The interesting column is the last one: lead-acid is cheap to buy and expensive per cycle.",
+     "published_date": null,
+     "quote_verified": true
+    },
+    {
+     "source_id": "S7",
+     "url": "https://www.bonnenbatteries.com/sodium-ion-vs-lfp-battery-for-ci-and-industrial-energy-storage-projects-a-complete-selection-guide",
+     "title": "Sodium-Ion vs LFP: C&I Battery Selection Guide",
+     "worker_id": "L0-Q3",
+     "sub_question_id": "Q3",
+     "snippet": "In 2025, LFP accounted for around 90% of global battery storage deployments, while current sodium-ion cell manufacturing capacity was still only slightly above 1% of lithium-ion capacity, according to the International Energy Agency’s analysis of global battery trends",
+     "published_date": null,
+     "quote_verified": true
+    },
+    {
+     "source_id": "S8",
+     "url": "https://www.zvepow.com/news/commercial-battery-storage-safety",
+     "title": "Commercial Battery Storage Safety: Sodium vs Lithium Indoors",
+     "worker_id": "L0-Q3",
+     "sub_question_id": "Q3",
+     "snippet": "Sodium-ion at any level: No propagation observed — CATL's Naxtra achieved zero thermal runaway in GB 38031-2025 testing including nail penetration, crushing, and drilling",
+     "published_date": null,
+     "quote_verified": true
+    },
+    {
+     "source_id": "S9",
+     "url": "https://www.zvepow.com/news/commercial-battery-storage-safety",
+     "title": "Commercial Battery Storage Safety: Sodium vs Lithium Indoors",
+     "worker_id": "L0-Q3",
+     "sub_question_id": "Q3",
+     "snippet": "LFP at module level: ~250°C — significantly better than NMC, but still requiring suppression",
+     "published_date": null,
+     "quote_verified": true
+    }
+   ]
+  },
+  {
+   "seq": 32,
+   "elapsed_ms": 23532,
+   "type": "phase_change",
+   "phase": "synthesis",
+   "loop": 0,
+   "message": "Writing the cited report from 9 registered sources"
+  },
+  {
+   "seq": 33,
+   "elapsed_ms": 23661,
+   "type": "notice",
+   "level": "warning",
+   "code": "degraded",
+   "message": "No synthesis model available; filing the evidence digest instead."
+  },
+  {
+   "seq": 34,
+   "elapsed_ms": 23662,
+   "type": "draft_ready",
+   "revision": 1,
+   "markdown": "# How do sodium-ion batteries compare with lithium-iron-phosphate for grid-scale energy storage\n\nNo language model was available to write this report (rate limit, quota or overload), so below is the evidence the research workers filed, quoted verbatim and grouped by sub-question. It has not been synthesised or audited.\n\n## How do sodium-ion and lithium-iron-phosphate (LFP) batteries compare in terms of key technical performance metrics for grid-scale energy storage, such as energy density, round-trip efficiency, and cycle life?\n\n- Sodium-Ion vs Lithium-Ion for Grid Storage: 2026 Spec Reality Check | SpecForge: “Cell-level energy density for commercial sodium-ion packs sits in a 100–160 Wh/kg window, while mainstream lithium-ion runs 120–250 Wh/kg; round-trip efficiency for sodium-ion in stationary ESS is reported at 85–90%, comparable to lithium iron phosphate in fixed applications” [S1]\n- Sodium-Ion vs Lithium-Ion for Grid Storage: 2026 Spec Reality Check | SpecForge: “Cycle life bands of 2,000–5,000 cycles for sodium-ion versus 3,000–10,000 cycles for LiFePO4 are the key spec trade-off grid operators must price in for capex modelling” [S2]\n- LiFePO4 vs Sodium-Ion Batteries: 2026 Comparison – iForway: “Energy density is LFP's quiet win. At roughly 120–160 Wh/kg versus sodium-ion's ~100–160 Wh/kg (both figures for commercial cells in 2026), LFP packs come out somewhat smaller and lighter for the same capacity.” [S3]\n\n## What are the current and projected capital costs, levelized cost of storage (LCOS), and raw material supply chain dynamics comparing sodium-ion to LFP batteries for utility-scale deployment?\n\n- Sodium-Ion vs LFP for Grid Storage: Duration and Cost: “I price storage with a simple throughput form of levelized cost of storage: LCOS equals the installed cost per kilowatt-hour divided by (cycles to end-of-life × depth of discharge × round-trip efficiency), plus an annual operations and maintenance term. Assume a turnkey LFP system at $250/kWh, 6,000 cycles, 90 % depth of discharge and 90 % AC round-trip efficiency: LFP: $250 / (6,000 × 0.90 × 0.90) = $0.051/kWh …” [S4]\n- Sodium-ion batteries approach cost parity with lithium iron phosphate, with 70 GWh in supply deals — Fix The News: “Sodium-ion batteries are nearing cell-level cost parity with lithium iron phosphate, with supply agreements covering more than 70 GWh worldwide. Their upfront price averages $229/kWh against roughly $200/kWh for lithium iron phosphate, but Wood Mackenzie estimates a 21% lower total cost of ownership over 20 years. China leads production; BYD targets 30 GWh of capacity. Tax policy in China, the United States, and …” [S5]\n- Levelised Cost of Storage for Sodium-Ion, 2026–2030: “Capex: the pack is 40–60% of a cabinet, so a 20% cell price difference is about a 10% LCOS difference. The tariff spread does not change LCOS — it decides whether the project exists. Indicative 2026 ranges Sodium (NFPP),LFP,Lead-acid, Capex per kWh,150–220 USD,140–200 USD,90–130 USD Cycles at 80% DoD,4,000–8,000,3,000–6,000,400–800 Round-trip efficiency,88–92%,92–95%,75–85% These move quarterly. The interesting …” [S6]\n\n## What are the commercial deployment statuses, major utility-scale pilot projects, and safety/thermal runaway profiles for sodium-ion versus LFP battery energy storage systems (BESS)?\n\n- Sodium-Ion vs LFP: C&I Battery Selection Guide: “In 2025, LFP accounted for around 90% of global battery storage deployments, while current sodium-ion cell manufacturing capacity was still only slightly above 1% of lithium-ion capacity, according to the International Energy Agency’s analysis of global battery trends” [S7]\n- Commercial Battery Storage Safety: Sodium vs Lithium Indoors: “Sodium-ion at any level: No propagation observed — CATL's Naxtra achieved zero thermal runaway in GB 38031-2025 testing including nail penetration, crushing, and drilling” [S8]\n- Commercial Battery Storage Safety: Sodium vs Lithium Indoors: “LFP at module level: ~250°C — significantly better than NMC, but still requiring suppression” [S9]\n",
+   "word_count": 662,
+   "edits_applied": 0,
+   "revisions": []
+  },
+  {
+   "seq": 35,
+   "elapsed_ms": 23664,
+   "type": "phase_change",
+   "phase": "finalize",
+   "loop": 0,
+   "message": "Attaching verification badges"
+  },
+  {
+   "seq": 36,
+   "elapsed_ms": 23664,
+   "type": "final_report",
+   "report": {
+    "run_id": "912d7acd7e7f",
+    "query": "How do sodium-ion batteries compare with lithium-iron-phosphate for grid-scale energy storage?",
+    "depth": "quick",
+    "title": "How do sodium-ion batteries compare with lithium-iron-phosphate for grid-scale energy storage",
+    "markdown": "# How do sodium-ion batteries compare with lithium-iron-phosphate for grid-scale energy storage\n\nNo language model was available to write this report (rate limit, quota or overload), so below is the evidence the research workers filed, quoted verbatim and grouped by sub-question. It has not been synthesised or audited.\n\n## How do sodium-ion and lithium-iron-phosphate (LFP) batteries compare in terms of key technical performance metrics for grid-scale energy storage, such as energy density, round-trip efficiency, and cycle life?\n\n- Sodium-Ion vs Lithium-Ion for Grid Storage: 2026 Spec Reality Check | SpecForge: “Cell-level energy density for commercial sodium-ion packs sits in a 100–160 Wh/kg window, while mainstream lithium-ion runs 120–250 Wh/kg; round-trip efficiency for sodium-ion in stationary ESS is reported at 85–90%, comparable to lithium iron phosphate in fixed applications” [S1]\n- Sodium-Ion vs Lithium-Ion for Grid Storage: 2026 Spec Reality Check | SpecForge: “Cycle life bands of 2,000–5,000 cycles for sodium-ion versus 3,000–10,000 cycles for LiFePO4 are the key spec trade-off grid operators must price in for capex modelling” [S2]\n- LiFePO4 vs Sodium-Ion Batteries: 2026 Comparison – iForway: “Energy density is LFP's quiet win. At roughly 120–160 Wh/kg versus sodium-ion's ~100–160 Wh/kg (both figures for commercial cells in 2026), LFP packs come out somewhat smaller and lighter for the same capacity.” [S3]\n\n## What are the current and projected capital costs, levelized cost of storage (LCOS), and raw material supply chain dynamics comparing sodium-ion to LFP batteries for utility-scale deployment?\n\n- Sodium-Ion vs LFP for Grid Storage: Duration and Cost: “I price storage with a simple throughput form of levelized cost of storage: LCOS equals the installed cost per kilowatt-hour divided by (cycles to end-of-life × depth of discharge × round-trip efficiency), plus an annual operations and maintenance term. Assume a turnkey LFP system at $250/kWh, 6,000 cycles, 90 % depth of discharge and 90 % AC round-trip efficiency: LFP: $250 / (6,000 × 0.90 × 0.90) = $0.051/kWh …” [S4]\n- Sodium-ion batteries approach cost parity with lithium iron phosphate, with 70 GWh in supply deals — Fix The News: “Sodium-ion batteries are nearing cell-level cost parity with lithium iron phosphate, with supply agreements covering more than 70 GWh worldwide. Their upfront price averages $229/kWh against roughly $200/kWh for lithium iron phosphate, but Wood Mackenzie estimates a 21% lower total cost of ownership over 20 years. China leads production; BYD targets 30 GWh of capacity. Tax policy in China, the United States, and …” [S5]\n- Levelised Cost of Storage for Sodium-Ion, 2026–2030: “Capex: the pack is 40–60% of a cabinet, so a 20% cell price difference is about a 10% LCOS difference. The tariff spread does not change LCOS — it decides whether the project exists. Indicative 2026 ranges Sodium (NFPP),LFP,Lead-acid, Capex per kWh,150–220 USD,140–200 USD,90–130 USD Cycles at 80% DoD,4,000–8,000,3,000–6,000,400–800 Round-trip efficiency,88–92%,92–95%,75–85% These move quarterly. The interesting …” [S6]\n\n## What are the commercial deployment statuses, major utility-scale pilot projects, and safety/thermal runaway profiles for sodium-ion versus LFP battery energy storage systems (BESS)?\n\n- Sodium-Ion vs LFP: C&I Battery Selection Guide: “In 2025, LFP accounted for around 90% of global battery storage deployments, while current sodium-ion cell manufacturing capacity was still only slightly above 1% of lithium-ion capacity, according to the International Energy Agency’s analysis of global battery trends” [S7]\n- Commercial Battery Storage Safety: Sodium vs Lithium Indoors: “Sodium-ion at any level: No propagation observed — CATL's Naxtra achieved zero thermal runaway in GB 38031-2025 testing including nail penetration, crushing, and drilling” [S8]\n- Commercial Battery Storage Safety: Sodium vs Lithium Indoors: “LFP at module level: ~250°C — significantly better than NMC, but still requiring suppression” [S9]\n",
+    "annotated_markdown": "# How do sodium-ion batteries compare with lithium-iron-phosphate for grid-scale energy storage\n\nNo language model was available to write this report (rate limit, quota or overload), so below is the evidence the research workers filed, quoted verbatim and grouped by sub-question. It has not been synthesised or audited.\n\n## How do sodium-ion and lithium-iron-phosphate (LFP) batteries compare in terms of key technical performance metrics for grid-scale energy storage, such as energy density, round-trip efficiency, and cycle life?\n\n- Sodium-Ion vs Lithium-Ion for Grid Storage: 2026 Spec Reality Check | SpecForge: “Cell-level energy density for commercial sodium-ion packs sits in a 100–160 Wh/kg window, while mainstream lithium-ion runs 120–250 Wh/kg; round-trip efficiency for sodium-ion in stationary ESS is reported at 85–90%, comparable to lithium iron phosphate in fixed applications” [S1]\n- Sodium-Ion vs Lithium-Ion for Grid Storage: 2026 Spec Reality Check | SpecForge: “Cycle life bands of 2,000–5,000 cycles for sodium-ion versus 3,000–10,000 cycles for LiFePO4 are the key spec trade-off grid operators must price in for capex modelling” [S2]\n- LiFePO4 vs Sodium-Ion Batteries: 2026 Comparison – iForway: “Energy density is LFP's quiet win. At roughly 120–160 Wh/kg versus sodium-ion's ~100–160 Wh/kg (both figures for commercial cells in 2026), LFP packs come out somewhat smaller and lighter for the same capacity.” [S3]\n\n## What are the current and projected capital costs, levelized cost of storage (LCOS), and raw material supply chain dynamics comparing sodium-ion to LFP batteries for utility-scale deployment?\n\n- Sodium-Ion vs LFP for Grid Storage: Duration and Cost: “I price storage with a simple throughput form of levelized cost of storage: LCOS equals the installed cost per kilowatt-hour divided by (cycles to end-of-life × depth of discharge × round-trip efficiency), plus an annual operations and maintenance term. Assume a turnkey LFP system at $250/kWh, 6,000 cycles, 90 % depth of discharge and 90 % AC round-trip efficiency: LFP: $250 / (6,000 × 0.90 × 0.90) = $0.051/kWh …” [S4]\n- Sodium-ion batteries approach cost parity with lithium iron phosphate, with 70 GWh in supply deals — Fix The News: “Sodium-ion batteries are nearing cell-level cost parity with lithium iron phosphate, with supply agreements covering more than 70 GWh worldwide. Their upfront price averages $229/kWh against roughly $200/kWh for lithium iron phosphate, but Wood Mackenzie estimates a 21% lower total cost of ownership over 20 years. China leads production; BYD targets 30 GWh of capacity. Tax policy in China, the United States, and …” [S5]\n- Levelised Cost of Storage for Sodium-Ion, 2026–2030: “Capex: the pack is 40–60% of a cabinet, so a 20% cell price difference is about a 10% LCOS difference. The tariff spread does not change LCOS — it decides whether the project exists. Indicative 2026 ranges Sodium (NFPP),LFP,Lead-acid, Capex per kWh,150–220 USD,140–200 USD,90–130 USD Cycles at 80% DoD,4,000–8,000,3,000–6,000,400–800 Round-trip efficiency,88–92%,92–95%,75–85% These move quarterly. The interesting …” [S6]\n\n## What are the commercial deployment statuses, major utility-scale pilot projects, and safety/thermal runaway profiles for sodium-ion versus LFP battery energy storage systems (BESS)?\n\n- Sodium-Ion vs LFP: C&I Battery Selection Guide: “In 2025, LFP accounted for around 90% of global battery storage deployments, while current sodium-ion cell manufacturing capacity was still only slightly above 1% of lithium-ion capacity, according to the International Energy Agency’s analysis of global battery trends” [S7]\n- Commercial Battery Storage Safety: Sodium vs Lithium Indoors: “Sodium-ion at any level: No propagation observed — CATL's Naxtra achieved zero thermal runaway in GB 38031-2025 testing including nail penetration, crushing, and drilling” [S8]\n- Commercial Battery Storage Safety: Sodium vs Lithium Indoors: “LFP at module level: ~250°C — significantly better than NMC, but still requiring suppression” [S9]\n\n---\n\n## Citation audit\n\nThis report was not audited.\n\n## Sources\n\n- **[S1]** [Sodium-Ion vs Lithium-Ion for Grid Storage: 2026 Spec Reality Check | SpecForge](https://www.sourcebyspec.com/news/sodium-ion-vs-lithium-ion-for-grid-storage-2026-spec-reality-check.html): “Cell-level energy density for commercial sodium-ion packs sits in a 100–160 Wh/kg window, while mainstream lithium-ion runs 120–250 Wh/kg; round-trip efficiency for sodium-ion in stationary ESS is reported at 85–90%, comparable to lithium iron phosphate in fixed applications”\n- **[S2]** [Sodium-Ion vs Lithium-Ion for Grid Storage: 2026 Spec Reality Check | SpecForge](https://www.sourcebyspec.com/news/sodium-ion-vs-lithium-ion-for-grid-storage-2026-spec-reality-check.html): “Cycle life bands of 2,000–5,000 cycles for sodium-ion versus 3,000–10,000 cycles for LiFePO4 are the key spec trade-off grid operators must price in for capex modelling”\n- **[S3]** [LiFePO4 vs Sodium-Ion Batteries: 2026 Comparison – iForway](https://www.iforway.com/blogs/news/lifepo4-vs-sodium-ion-battery): “Energy density is LFP's quiet win. At roughly 120–160 Wh/kg versus sodium-ion's ~100–160 Wh/kg (both figures for commercial cells in 2026), LFP packs come out somewhat smaller and lighter for the same capacity.”\n- **[S4]** [Sodium-Ion vs LFP for Grid Storage: Duration and Cost](https://chinadronebattery.com/sodium-ion-vs-lfp-for-grid-storage-duration-and-cost): “I price storage with a simple throughput form of levelized cost of storage: LCOS equals the installed cost per kilowatt-hour divided by (cycles to end-of-life × depth of discharge × round-trip efficiency), plus an annual operations and maintenance term. Assume a turnkey LFP system at $250/kWh, 6,000 cycles, 90 % depth of discharge and 90 % AC round-trip efficiency:\nLFP: $250 / (6,000 × 0.90 × 0.90) = $0.051/kWh cycled, plus about $0.008/kWh O&M → roughly $0.059/kWh [...] Sodium-ion at the same $250/kWh, 3,500 cycles, 0.90 DoD, 0.88 efficiency: $250 / (3,500 × 0.90 × 0.88) = $0.090/kWh, plus O&M → roughly $0.098/kWh\nThe break-even is easy to solve.”\n- **[S5]** [Sodium-ion batteries approach cost parity with lithium iron phosphate, with 70 GWh in supply deals — Fix The News](https://fixthenews.com/s/sodium-ion-batteries-approach-cost-parity-with-lithium-iron-f2afd8): “Sodium-ion batteries are nearing cell-level cost parity with lithium iron phosphate, with supply agreements covering more than 70 GWh worldwide. Their upfront price averages $229/kWh against roughly $200/kWh for lithium iron phosphate, but Wood Mackenzie estimates a 21% lower total cost of ownership over 20 years. China leads production; BYD targets 30 GWh of capacity. Tax policy in China, the United States, and Europe is now actively shaping which chemistry wins commercial contracts.”\n- **[S6]** [Levelised Cost of Storage for Sodium-Ion, 2026–2030](https://nacellpower.com/sodium-ion-lcoe-2026-2030): “Capex: the pack is 40–60% of a cabinet, so a 20% cell price difference is about a 10% LCOS difference. The tariff spread does not change LCOS — it decides whether the project exists.\nIndicative 2026 ranges\nSodium (NFPP),LFP,Lead-acid,\nCapex per kWh,150–220 USD,140–200 USD,90–130 USD\nCycles at 80% DoD,4,000–8,000,3,000–6,000,400–800\nRound-trip efficiency,88–92%,92–95%,75–85%\n\nThese move quarterly. The interesting column is the last one: lead-acid is cheap to buy and expensive per cycle.”\n- **[S7]** [Sodium-Ion vs LFP: C&I Battery Selection Guide](https://www.bonnenbatteries.com/sodium-ion-vs-lfp-battery-for-ci-and-industrial-energy-storage-projects-a-complete-selection-guide): “In 2025, LFP accounted for around 90% of global battery storage deployments, while current sodium-ion cell manufacturing capacity was still only slightly above 1% of lithium-ion capacity, according to the International Energy Agency’s analysis of global battery trends”\n- **[S8]** [Commercial Battery Storage Safety: Sodium vs Lithium Indoors](https://www.zvepow.com/news/commercial-battery-storage-safety): “Sodium-ion at any level: No propagation observed — CATL's Naxtra achieved zero thermal runaway in GB 38031-2025 testing including nail penetration, crushing, and drilling”\n- **[S9]** [Commercial Battery Storage Safety: Sodium vs Lithium Indoors](https://www.zvepow.com/news/commercial-battery-storage-safety): “LFP at module level: ~250°C — significantly better than NMC, but still requiring suppression”\n",
+    "claims": [],
+    "sources": [
+     {
+      "source_id": "S1",
+      "url": "https://www.sourcebyspec.com/news/sodium-ion-vs-lithium-ion-for-grid-storage-2026-spec-reality-check.html",
+      "title": "Sodium-Ion vs Lithium-Ion for Grid Storage: 2026 Spec Reality Check | SpecForge",
+      "verbatim_snippet": "Cell-level energy density for commercial sodium-ion packs sits in a 100–160 Wh/kg window, while mainstream lithium-ion runs 120–250 Wh/kg; round-trip efficiency for sodium-ion in stationary ESS is reported at 85–90%, comparable to lithium iron phosphate in fixed applications",
+      "sub_question": "How do sodium-ion and lithium-iron-phosphate (LFP) batteries compare in terms of key technical performance metrics for grid-scale energy storage, such as energy density, round-trip efficiency, and cycle life?",
+      "published_date": null,
+      "quote_verified": true,
+      "cited": true,
+      "citation_count": 1
+     },
+     {
+      "source_id": "S2",
+      "url": "https://www.sourcebyspec.com/news/sodium-ion-vs-lithium-ion-for-grid-storage-2026-spec-reality-check.html",
+      "title": "Sodium-Ion vs Lithium-Ion for Grid Storage: 2026 Spec Reality Check | SpecForge",
+      "verbatim_snippet": "Cycle life bands of 2,000–5,000 cycles for sodium-ion versus 3,000–10,000 cycles for LiFePO4 are the key spec trade-off grid operators must price in for capex modelling",
+      "sub_question": "How do sodium-ion and lithium-iron-phosphate (LFP) batteries compare in terms of key technical performance metrics for grid-scale energy storage, such as energy density, round-trip efficiency, and cycle life?",
+      "published_date": null,
+      "quote_verified": true,
+      "cited": true,
+      "citation_count": 1
+     },
+     {
+      "source_id": "S3",
+      "url": "https://www.iforway.com/blogs/news/lifepo4-vs-sodium-ion-battery",
+      "title": "LiFePO4 vs Sodium-Ion Batteries: 2026 Comparison – iForway",
+      "verbatim_snippet": "Energy density is LFP's quiet win. At roughly 120–160 Wh/kg versus sodium-ion's ~100–160 Wh/kg (both figures for commercial cells in 2026), LFP packs come out somewhat smaller and lighter for the same capacity.",
+      "sub_question": "How do sodium-ion and lithium-iron-phosphate (LFP) batteries compare in terms of key technical performance metrics for grid-scale energy storage, such as energy density, round-trip efficiency, and cycle life?",
+      "published_date": null,
+      "quote_verified": true,
+      "cited": true,
+      "citation_count": 1
+     },
+     {
+      "source_id": "S4",
+      "url": "https://chinadronebattery.com/sodium-ion-vs-lfp-for-grid-storage-duration-and-cost",
+      "title": "Sodium-Ion vs LFP for Grid Storage: Duration and Cost",
+      "verbatim_snippet": "I price storage with a simple throughput form of levelized cost of storage: LCOS equals the installed cost per kilowatt-hour divided by (cycles to end-of-life × depth of discharge × round-trip efficiency), plus an annual operations and maintenance term. Assume a turnkey LFP system at $250/kWh, 6,000 cycles, 90 % depth of discharge and 90 % AC round-trip efficiency:\nLFP: $250 / (6,000 × 0.90 × 0.90) = $0.051/kWh cycled, plus about $0.008/kWh O&M → roughly $0.059/kWh [...] Sodium-ion at the same $250/kWh, 3,500 cycles, 0.90 DoD, 0.88 efficiency: $250 / (3,500 × 0.90 × 0.88) = $0.090/kWh, plus O&M → roughly $0.098/kWh\nThe break-even is easy to solve.",
+      "sub_question": "What are the current and projected capital costs, levelized cost of storage (LCOS), and raw material supply chain dynamics comparing sodium-ion to LFP batteries for utility-scale deployment?",
+      "published_date": null,
+      "quote_verified": true,
+      "cited": true,
+      "citation_count": 1
+     },
+     {
+      "source_id": "S5",
+      "url": "https://fixthenews.com/s/sodium-ion-batteries-approach-cost-parity-with-lithium-iron-f2afd8",
+      "title": "Sodium-ion batteries approach cost parity with lithium iron phosphate, with 70 GWh in supply deals — Fix The News",
+      "verbatim_snippet": "Sodium-ion batteries are nearing cell-level cost parity with lithium iron phosphate, with supply agreements covering more than 70 GWh worldwide. Their upfront price averages $229/kWh against roughly $200/kWh for lithium iron phosphate, but Wood Mackenzie estimates a 21% lower total cost of ownership over 20 years. China leads production; BYD targets 30 GWh of capacity. Tax policy in China, the United States, and Europe is now actively shaping which chemistry wins commercial contracts.",
+      "sub_question": "What are the current and projected capital costs, levelized cost of storage (LCOS), and raw material supply chain dynamics comparing sodium-ion to LFP batteries for utility-scale deployment?",
+      "published_date": null,
+      "quote_verified": true,
+      "cited": true,
+      "citation_count": 1
+     },
+     {
+      "source_id": "S6",
+      "url": "https://nacellpower.com/sodium-ion-lcoe-2026-2030",
+      "title": "Levelised Cost of Storage for Sodium-Ion, 2026–2030",
+      "verbatim_snippet": "Capex: the pack is 40–60% of a cabinet, so a 20% cell price difference is about a 10% LCOS difference. The tariff spread does not change LCOS — it decides whether the project exists.\nIndicative 2026 ranges\nSodium (NFPP),LFP,Lead-acid,\nCapex per kWh,150–220 USD,140–200 USD,90–130 USD\nCycles at 80% DoD,4,000–8,000,3,000–6,000,400–800\nRound-trip efficiency,88–92%,92–95%,75–85%\n\nThese move quarterly. The interesting column is the last one: lead-acid is cheap to buy and expensive per cycle.",
+      "sub_question": "What are the current and projected capital costs, levelized cost of storage (LCOS), and raw material supply chain dynamics comparing sodium-ion to LFP batteries for utility-scale deployment?",
+      "published_date": null,
+      "quote_verified": true,
+      "cited": true,
+      "citation_count": 1
+     },
+     {
+      "source_id": "S7",
+      "url": "https://www.bonnenbatteries.com/sodium-ion-vs-lfp-battery-for-ci-and-industrial-energy-storage-projects-a-complete-selection-guide",
+      "title": "Sodium-Ion vs LFP: C&I Battery Selection Guide",
+      "verbatim_snippet": "In 2025, LFP accounted for around 90% of global battery storage deployments, while current sodium-ion cell manufacturing capacity was still only slightly above 1% of lithium-ion capacity, according to the International Energy Agency’s analysis of global battery trends",
+      "sub_question": "What are the commercial deployment statuses, major utility-scale pilot projects, and safety/thermal runaway profiles for sodium-ion versus LFP battery energy storage systems (BESS)?",
+      "published_date": null,
+      "quote_verified": true,
+      "cited": true,
+      "citation_count": 1
+     },
+     {
+      "source_id": "S8",
+      "url": "https://www.zvepow.com/news/commercial-battery-storage-safety",
+      "title": "Commercial Battery Storage Safety: Sodium vs Lithium Indoors",
+      "verbatim_snippet": "Sodium-ion at any level: No propagation observed — CATL's Naxtra achieved zero thermal runaway in GB 38031-2025 testing including nail penetration, crushing, and drilling",
+      "sub_question": "What are the commercial deployment statuses, major utility-scale pilot projects, and safety/thermal runaway profiles for sodium-ion versus LFP battery energy storage systems (BESS)?",
+      "published_date": null,
+      "quote_verified": true,
+      "cited": true,
+      "citation_count": 1
+     },
+     {
+      "source_id": "S9",
+      "url": "https://www.zvepow.com/news/commercial-battery-storage-safety",
+      "title": "Commercial Battery Storage Safety: Sodium vs Lithium Indoors",
+      "verbatim_snippet": "LFP at module level: ~250°C — significantly better than NMC, but still requiring suppression",
+      "sub_question": "What are the commercial deployment statuses, major utility-scale pilot projects, and safety/thermal runaway profiles for sodium-ion versus LFP battery energy storage systems (BESS)?",
+      "published_date": null,
+      "quote_verified": true,
+      "cited": true,
+      "citation_count": 1
+     }
+    ],
+    "audit_rounds": [],
+    "revisions": [],
+    "metrics": {
+     "faithfulness_score": 0.0,
+     "total_claims": 0,
+     "verified": 0,
+     "needs_check": 0,
+     "conflicting": 0,
+     "revised_claims": 0,
+     "audit_loops": 0,
+     "sources_found": 9,
+     "sources_cited": 9,
+     "spent_usd": 0.032618,
+     "budget_usd": 0.3,
+     "total_tokens": 18738,
+     "elapsed_s": 23.66,
+     "budget_exceeded": false,
+     "audited": false,
+     "halt_reason": "models_unavailable"
+    },
+    "models_used": {
+     "scope": "gemini-3.6-flash",
+     "compressor": "gemini-3.5-flash-lite"
+    },
+    "notice": "The language models ran out of capacity (rate limit, quota or overload) during this run. What could be produced is shown, unaudited."
+   }
+  }
+ ]
+}

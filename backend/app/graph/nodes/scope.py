@@ -9,9 +9,10 @@ from app.config import DEPTH_PROFILES, DepthProfile
 from app.graph.emit import emit, emit_usage
 from app.graph.utils.budget import AccountingUpdate, accounting
 from app.graph.utils.text import normalise
+from app.llm.gemini import LLMUnavailableError
 from app.runtime import RunContext
-from app.schemas.domain import SubQuestion
-from app.schemas.events import PhaseChange, ScopePlanned, SubQuestionView
+from app.schemas.domain import SubQuestion, UsageEntry
+from app.schemas.events import Notice, PhaseChange, ScopePlanned, SubQuestionView
 from app.schemas.state import ResearchState
 
 
@@ -58,9 +59,23 @@ async def scope_node(state: ResearchState, runtime: Runtime[RunContext]) -> Scop
     profile = DEPTH_PROFILES[state["depth"]]
     emit(PhaseChange(phase="scope", loop=0, message="Decomposing the question into sub-questions"))
 
-    result = await ctx.agents.plan_scope(query=state["query"], profile=profile, today=ctx.today)
-    emit_usage(result.usage)
-    sub_questions = normalise_plan(result.value, profile, state["query"])
+    usage: tuple[UsageEntry, ...] = ()
+    try:
+        result = await ctx.agents.plan_scope(query=state["query"], profile=profile, today=ctx.today)
+    except LLMUnavailableError:
+        emit(
+            Notice(
+                level="warning",
+                code="degraded",
+                message="Scope model unavailable; researching the question as one sub-question.",
+            )
+        )
+        plan = ScopeOutput(sub_questions=[])
+    else:
+        usage = result.usage
+        emit_usage(usage)
+        plan = result.value
+    sub_questions = normalise_plan(plan, profile, state["query"])
 
     emit(
         ScopePlanned(
@@ -75,4 +90,4 @@ async def scope_node(state: ResearchState, runtime: Runtime[RunContext]) -> Scop
             ]
         )
     )
-    return ScopeUpdate(sub_questions=sub_questions, **accounting(result.usage))
+    return ScopeUpdate(sub_questions=sub_questions, **accounting(usage))

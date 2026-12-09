@@ -90,7 +90,9 @@ Citation rules (the report is audited claim-by-claim against the snippets, so fo
 - Every sentence that states a fact ends with one or more citations like [S3] or [S3][S7], placed before the final full stop: "... in 2024 [S3]."
 - Cite ONLY ids listed in the Evidence Registry. Never invent ids. Never cite a source for something its SNIPPET does not explicitly say: the snippet is all the auditor will see.
 - Do not add facts, numbers, or dates from your own knowledge. If the evidence is thin, say so plainly instead of filling the gap.
-- Keep numbers, units, dates and qualifiers exactly as the snippet states them. Do not round, extrapolate or generalise ("some" is not "most").
+- Keep numbers, units, dates and qualifiers exactly as the snippet states them. Do not round, extrapolate or generalise ("some" is not "most"; one trial is not "clinical trials").
+- Do not add intensifiers or rankings the snippet does not use ("rapid", "primary", "significant", "most important").
+- Opening and summary sentences state facts too: cite the sources of the sentences they summarise.
 - If sources disagree, say so in one sentence and cite each side.
 - Each sentence should make one or two checkable claims; avoid long compound sentences.
 

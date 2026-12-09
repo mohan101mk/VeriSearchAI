@@ -115,6 +115,15 @@ class EditRequest:
     problems: tuple[ClaimAudit, ...]
 
 
+@dataclass(frozen=True, slots=True)
+class Verification:
+    """The auditor's verdicts, plus the claims no model could check."""
+
+    output: AuditOutput
+    # Claims whose batch failed on every model in the chain (quota, overload).
+    unchecked_claim_ids: tuple[str, ...] = ()
+
+
 class ResearchAgents(Protocol):
     """Every model-backed step of the pipeline."""
 
@@ -143,7 +152,7 @@ class ResearchAgents(Protocol):
 
     async def verify_claims(
         self, *, claims: list[AtomicClaim], registry: list[EvidenceChunk]
-    ) -> Charged[AuditOutput]: ...
+    ) -> Charged[Verification]: ...
 
     async def plan_remediation(
         self, *, query: str, failures: list[ClaimAudit], registry: list[EvidenceChunk]

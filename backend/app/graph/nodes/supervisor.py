@@ -16,6 +16,7 @@ from app.config import DEPTH_PROFILES
 from app.graph.emit import emit, emit_usage
 from app.graph.utils.budget import AccountingUpdate, accounting, remaining_budget
 from app.graph.utils.text import content_tokens
+from app.llm.gemini import LLMUnavailableError
 from app.runtime import RunContext
 from app.schemas.domain import ClaimAudit, HaltReason, UsageEntry, Verdict, WorkerTask
 from app.schemas.events import Notice, PhaseChange, RemediationPlanned, RemediationTarget
@@ -92,20 +93,39 @@ async def supervisor_node(state: ResearchState, runtime: Runtime[RunContext]) ->
         ]
         available = remaining_budget(state) - DOWNSTREAM_RESERVE * state["max_budget_usd"]
     else:
-        failures = failing_claims(state["claim_audits"])[: profile.max_remediation_tasks]
+        flagged = failing_claims(state["claim_audits"])
+        failures = flagged[: profile.max_remediation_tasks]
+        if len(flagged) > len(failures):
+            message = (
+                f"Re-researching the {len(failures)} highest-priority of {len(flagged)} flagged "
+                "claims; the rest are revised from the existing register"
+            )
+        else:
+            message = f"Re-researching {len(failures)} flagged claim(s) only"
         emit(
             PhaseChange(
                 phase="remediation",
                 loop=loop,
-                message=f"Re-researching {len(failures)} flagged claim(s) only",
+                message=message,
             )
         )
-        plan = await ctx.agents.plan_remediation(
-            query=state["query"], failures=failures, registry=state["evidence"]
-        )
-        usage.extend(plan.usage)
-        emit_usage(plan.usage)
-        query_for = {q.claim_id: q.search_query.strip() for q in plan.value.queries}
+        query_for: dict[str, str] = {}
+        try:
+            plan = await ctx.agents.plan_remediation(
+                query=state["query"], failures=failures, registry=state["evidence"]
+            )
+        except LLMUnavailableError:
+            emit(
+                Notice(
+                    level="warning",
+                    code="degraded",
+                    message="Remediation planner unavailable; searching each claim's key terms.",
+                )
+            )
+        else:
+            usage.extend(plan.usage)
+            emit_usage(plan.usage)
+            query_for = {q.claim_id: q.search_query.strip() for q in plan.value.queries}
         sub_question_for = {e.source_id: e.sub_question_id for e in state["evidence"]}
         tasks = []
         targets: list[RemediationTarget] = []

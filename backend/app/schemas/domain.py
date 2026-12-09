@@ -97,6 +97,7 @@ Verdict = Literal[
     "misattributed",
     "uncited",
     "fabricated_citation",
+    "not_checked",  # the auditor model was unavailable (quota/overload)
 ]
 # What the reader sees.
 ClaimStatus = Literal["verified", "needs_check", "conflicting"]
@@ -114,6 +115,7 @@ def status_for(verdict: Verdict) -> ClaimStatus:
             | "misattributed"
             | "uncited"
             | "fabricated_citation"
+            | "not_checked"
         ):
             return "needs_check"
 
@@ -159,7 +161,9 @@ class Revision(Frozen):
 
 
 AuditDecision = Literal["remediate", "finalize"]
-HaltReason = Literal["passed", "loop_cap", "budget", "auditor_disabled", "no_claims"]
+HaltReason = Literal[
+    "passed", "loop_cap", "budget", "auditor_disabled", "no_claims", "models_unavailable"
+]
 
 
 class AuditRound(Frozen):

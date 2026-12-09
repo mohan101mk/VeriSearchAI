@@ -1,0 +1,3694 @@
+{
+ "slug": "glp1-long-term",
+ "recorded_at": "2026-12-14T20:39:31+00:00",
+ "question": "How effective are GLP-1 drugs for long-term weight loss, and what happens when people stop taking them?",
+ "depth": "quick",
+ "events": [
+  {
+   "seq": 1,
+   "elapsed_ms": 0,
+   "type": "run_started",
+   "run_id": "edf1bb98be05",
+   "query": "How effective are GLP-1 drugs for long-term weight loss, and what happens when people stop taking them?",
+   "depth": "quick",
+   "budget_usd": 0.3,
+   "max_audit_loops": 2,
+   "mock_mode": false,
+   "models": {
+    "scope": "gemini-3.1-pro-preview",
+    "supervisor": "gemini-3.1-pro-preview",
+    "compressor": "gemini-3.5-flash-lite",
+    "synthesizer": "gemini-3.1-pro-preview",
+    "claim_extractor": "gemini-3.6-flash",
+    "auditor": "gemini-3.1-pro-preview",
+    "judge": "gemini-3.6-flash"
+   }
+  },
+  {
+   "seq": 2,
+   "elapsed_ms": 21,
+   "type": "phase_change",
+   "phase": "scope",
+   "loop": 0,
+   "message": "Decomposing the question into sub-questions"
+  },
+  {
+   "seq": 3,
+   "elapsed_ms": 23839,
+   "type": "budget_update",
+   "spent_usd": 0.001391,
+   "budget_usd": 0.3,
+   "total_tokens": 583,
+   "input_tokens": 265,
+   "output_tokens": 318,
+   "last_node": "scope",
+   "last_model": "gemini-3.6-flash",
+   "last_cost_usd": 0.001391,
+   "fallback": true
+  },
+  {
+   "seq": 4,
+   "elapsed_ms": 23840,
+   "type": "notice",
+   "level": "info",
+   "code": "model_fallback",
+   "message": "Scope answered by gemini-3.6-flash (gemini-3.1-pro-preview unavailable on this key)."
+  },
+  {
+   "seq": 5,
+   "elapsed_ms": 23840,
+   "type": "scope_planned",
+   "sub_questions": [
+    {
+     "id": "Q1",
+     "question": "What is the long-term effectiveness and weight maintenance efficacy of GLP-1 receptor agonists over multi-year clinical trials?",
+     "rationale": "Establishes baseline quantitative evidence regarding how much weight patients lose and maintain while actively remaining on GLP-1 therapy long-term.",
+     "search_queries": [
+      "GLP-1 long term weight loss efficacy trial data 2 year 4 year semaglutide tirzepatide"
+     ]
+    },
+    {
+     "id": "Q2",
+     "question": "What physiological mechanisms and body composition changes occur upon the cessation or withdrawal of GLP-1 medication?",
+     "rationale": "Explores the physiological dynamics, rebound hunger, metabolic rate changes, and lean muscle vs fat ratio shifts following GLP-1 discontinuation.",
+     "search_queries": [
+      "GLP-1 withdrawal physiological mechanism body composition regain appetite rebound"
+     ]
+    },
+    {
+     "id": "Q3",
+     "question": "What rate of weight regain and cardiometabolic reversal is documented in clinical studies following GLP-1 treatment discontinuation?",
+     "rationale": "Provides empirical data on the magnitude and timeline of weight regain and health metric changes after stopping GLP-1 drugs.",
+     "search_queries": [
+      "weight regain after stopping GLP-1 semaglutide tirzepatide withdrawal clinical study data"
+     ]
+    }
+   ]
+  },
+  {
+   "seq": 6,
+   "elapsed_ms": 23842,
+   "type": "phase_change",
+   "phase": "research",
+   "loop": 0,
+   "message": "Fanning out 3 parallel researcher workers"
+  },
+  {
+   "seq": 7,
+   "elapsed_ms": 23845,
+   "type": "worker_started",
+   "worker_id": "L0-Q1",
+   "kind": "initial",
+   "loop": 0,
+   "sub_question_id": "Q1",
+   "question": "What is the long-term effectiveness and weight maintenance efficacy of GLP-1 receptor agonists over multi-year clinical trials?",
+   "queries": [
+    "GLP-1 long term weight loss efficacy trial data 2 year 4 year semaglutide tirzepatide"
+   ],
+   "target_claim_ids": []
+  },
+  {
+   "seq": 8,
+   "elapsed_ms": 23845,
+   "type": "worker_started",
+   "worker_id": "L0-Q2",
+   "kind": "initial",
+   "loop": 0,
+   "sub_question_id": "Q2",
+   "question": "What physiological mechanisms and body composition changes occur upon the cessation or withdrawal of GLP-1 medication?",
+   "queries": [
+    "GLP-1 withdrawal physiological mechanism body composition regain appetite rebound"
+   ],
+   "target_claim_ids": []
+  },
+  {
+   "seq": 9,
+   "elapsed_ms": 23845,
+   "type": "worker_started",
+   "worker_id": "L0-Q3",
+   "kind": "initial",
+   "loop": 0,
+   "sub_question_id": "Q3",
+   "question": "What rate of weight regain and cardiometabolic reversal is documented in clinical studies following GLP-1 treatment discontinuation?",
+   "queries": [
+    "weight regain after stopping GLP-1 semaglutide tirzepatide withdrawal clinical study data"
+   ],
+   "target_claim_ids": []
+  },
+  {
+   "seq": 10,
+   "elapsed_ms": 25002,
+   "type": "budget_update",
+   "spent_usd": 0.009391,
+   "budget_usd": 0.3,
+   "total_tokens": 583,
+   "input_tokens": 265,
+   "output_tokens": 318,
+   "last_node": "researcher_worker",
+   "last_model": "tavily:basic",
+   "last_cost_usd": 0.008,
+   "fallback": false
+  },
+  {
+   "seq": 11,
+   "elapsed_ms": 25002,
+   "type": "source_found",
+   "worker_id": "L0-Q2",
+   "query": "GLP-1 withdrawal physiological mechanism body composition regain appetite rebound",
+   "url": "https://meagain.com/blog/weight-gain-after-stopping-glp-1",
+   "title": "What Causes Weight Gain After Stopping GLP-1 (And How to Reduce It) | MeAgain",
+   "preview": "The speed and scale of regain are largely driven by biology, not willpower. When GLP-1 medications are discontinued, ghrelin (the hunger hormone) rebounds while leptin sensitivity remains blunted, creating a state in…"
+  },
+  {
+   "seq": 12,
+   "elapsed_ms": 25003,
+   "type": "source_found",
+   "worker_id": "L0-Q2",
+   "query": "GLP-1 withdrawal physiological mechanism body composition regain appetite rebound",
+   "url": "https://getradiantresults.com/maintaining-results-after-stopping-glp-1",
+   "title": "Maintaining Results After Stopping GLP-1 Medications",
+   "preview": "Key Takeaways\nMost patients who stop a GLP-1 medication experience meaningful weight regain, but real-world data shows a substantial share maintain meaningful loss at one year — often through treatment resumption or…"
+  },
+  {
+   "seq": 13,
+   "elapsed_ms": 25003,
+   "type": "source_found",
+   "worker_id": "L0-Q2",
+   "query": "GLP-1 withdrawal physiological mechanism body composition regain appetite rebound",
+   "url": "https://glp1-explained.vercel.app/glp1-weight-regain-guide",
+   "title": "GLP-1 Weight Regain: What Happens When You Stop Ozempic or Wegovy (2026) | GLP-1 Explained",
+   "preview": "The result: post-discontinuation appetite is often higher than it was before the patient ever started the medication, because leptin levels are low (from the reduced fat mass) but the GLP-1 agonist suppression is gone."
+  },
+  {
+   "seq": 14,
+   "elapsed_ms": 25003,
+   "type": "source_found",
+   "worker_id": "L0-Q2",
+   "query": "GLP-1 withdrawal physiological mechanism body composition regain appetite rebound",
+   "url": "https://glp3weightloss.com/blog/glp1-drug-holidays-dose-tapering-weight-regain",
+   "title": "GLP-1 Drug Holidays and Tapering: Weight Regain Evidence",
+   "preview": "GLP-1 receptor agonists suppress appetite partly through central effects on the hypothalamus and brainstem — specifically the arcuate nucleus and the nucleus tractus solitarius — reducing neuropeptide Y and AgRP…"
+  },
+  {
+   "seq": 15,
+   "elapsed_ms": 25007,
+   "type": "budget_update",
+   "spent_usd": 0.017391,
+   "budget_usd": 0.3,
+   "total_tokens": 583,
+   "input_tokens": 265,
+   "output_tokens": 318,
+   "last_node": "researcher_worker",
+   "last_model": "tavily:basic",
+   "last_cost_usd": 0.008,
+   "fallback": false
+  },
+  {
+   "seq": 16,
+   "elapsed_ms": 25007,
+   "type": "source_found",
+   "worker_id": "L0-Q3",
+   "query": "weight regain after stopping GLP-1 semaglutide tirzepatide withdrawal clinical study data",
+   "url": "https://pepevolution.com/blog/weight-regain-after-stopping-glp1-semaglutide-tirzepatide",
+   "title": "Weight Regain After Stopping Semaglutide or Tirzepatide: What the Trials Show | PepEvolution Blog",
+   "preview": "After 36 weeks of open-label tirzepatide, mean weight change was about −20.9%. Participants were then randomized to continue or switch to placebo for 52 weeks. Continuation produced another 5.5% loss."
+  },
+  {
+   "seq": 17,
+   "elapsed_ms": 25007,
+   "type": "source_found",
+   "worker_id": "L0-Q3",
+   "query": "weight regain after stopping GLP-1 semaglutide tirzepatide withdrawal clinical study data",
+   "url": "https://jumpstartmd.com/hub/glp1-weight-loss/stopping-glp1-weight-regain",
+   "title": "Weight Regain After Stopping GLP-1 | JumpstartMD",
+   "preview": "A 2026 BMJ meta-analysis of 37 studies and 9,341 people found weight returns at roughly 0.8 kg (about 1.75 lb) per month after stopping semaglutide or tirzepatide, on track to reach pre-treatment weight in about a year…"
+  },
+  {
+   "seq": 18,
+   "elapsed_ms": 25007,
+   "type": "source_found",
+   "worker_id": "L0-Q3",
+   "query": "weight regain after stopping GLP-1 semaglutide tirzepatide withdrawal clinical study data",
+   "url": "https://luxefitwellness.com/glp-1-weight-loss-maintenance",
+   "title": "GLP-1 Weight-Loss Maintenance: How to Keep Weight Off After Semaglutide or Tirzepatide | LuxeFit Wellness",
+   "preview": "GLP-1 Weight-Loss Maintenance: How to Keep Weight Off After Semaglutide or Tirzepatide\nThe #1 fear about GLP-1 weight loss is not how much you lose — it is whether the weight comes back."
+  },
+  {
+   "seq": 19,
+   "elapsed_ms": 25008,
+   "type": "source_found",
+   "worker_id": "L0-Q3",
+   "query": "weight regain after stopping GLP-1 semaglutide tirzepatide withdrawal clinical study data",
+   "url": "https://blackwellbiolabs.com/research/weight-regain-after-stopping-glp-1",
+   "title": "Weight Regain After Stopping GLP-1s: What the Withdrawal Data Shows | Research Guide | Blackwell BioLabs",
+   "preview": "Key Findings\n In the STEP 1 extension (Wilding 2022), participants regained about two-thirds of prior weight loss one year after semaglutide withdrawal: from a 17.3% peak loss back to roughly 5.6% net.\n In SURMOUNT-4…"
+  },
+  {
+   "seq": 20,
+   "elapsed_ms": 25362,
+   "type": "budget_update",
+   "spent_usd": 0.025391,
+   "budget_usd": 0.3,
+   "total_tokens": 583,
+   "input_tokens": 265,
+   "output_tokens": 318,
+   "last_node": "researcher_worker",
+   "last_model": "tavily:basic",
+   "last_cost_usd": 0.008,
+   "fallback": false
+  },
+  {
+   "seq": 21,
+   "elapsed_ms": 25362,
+   "type": "source_found",
+   "worker_id": "L0-Q1",
+   "query": "GLP-1 long term weight loss efficacy trial data 2 year 4 year semaglutide tirzepatide",
+   "url": "https://trytrimi.com/blog/glp1-long-term-effects-maintenance",
+   "title": "Tirzepatide and Semaglutide: Long-Term Effects and Maintenance",
+   "preview": "GLP-1 receptor agonists like semaglutide and tirzepatide were designed for chronic use, similar to medications for high blood pressure or cholesterol."
+  },
+  {
+   "seq": 22,
+   "elapsed_ms": 25362,
+   "type": "source_found",
+   "worker_id": "L0-Q1",
+   "query": "GLP-1 long term weight loss efficacy trial data 2 year 4 year semaglutide tirzepatide",
+   "url": "https://acibademinternational.com/blog/glp-1-long-term-effects-what-multi-year-studies-show-about-staying-on-these-medicines",
+   "title": "GLP-1 Long Term Effects: What Multi-Year Studies Show",
+   "preview": "Multi-year studies of GLP-1 medicines such as semaglutide and tirzepatide, with follow-up of up to about four years, have not identified new serious long-term harms beyond the known risks: digestive effects, gallbladder…"
+  },
+  {
+   "seq": 23,
+   "elapsed_ms": 25362,
+   "type": "source_found",
+   "worker_id": "L0-Q1",
+   "query": "GLP-1 long term weight loss efficacy trial data 2 year 4 year semaglutide tirzepatide",
+   "url": "https://formblends.com/articles/aeo-hub/long-take-glp-1-weight-loss-complete-guide",
+   "title": "Long-Term GLP-1 Weight Loss: What the Evidence Shows",
+   "preview": "Long-Term GLP-1 Treatment Data\nLong-term GLP-1 therapy shows sustained efficacy with manageable safety profiles."
+  },
+  {
+   "seq": 24,
+   "elapsed_ms": 25362,
+   "type": "source_found",
+   "worker_id": "L0-Q1",
+   "query": "GLP-1 long term weight loss efficacy trial data 2 year 4 year semaglutide tirzepatide",
+   "url": "https://formblends.com/articles/experience-hub/glp-1-efficacy-comparison-weight-loss-by-drug",
+   "title": "GLP-1 weight loss drugs compared by efficacy and dosing",
+   "preview": "Patients who switched between semaglutide and tirzepatide provide the most useful comparison data. Common patterns from community reports: tirzepatide tends to produce stronger appetite suppression at equivalent dose…"
+  },
+  {
+   "seq": 25,
+   "elapsed_ms": 27272,
+   "type": "budget_update",
+   "spent_usd": 0.029053,
+   "budget_usd": 0.3,
+   "total_tokens": 10309,
+   "input_tokens": 9653,
+   "output_tokens": 656,
+   "last_node": "researcher_worker",
+   "last_model": "gemini-3.5-flash-lite",
+   "last_cost_usd": 0.003661,
+   "fallback": false
+  },
+  {
+   "seq": 26,
+   "elapsed_ms": 27272,
+   "type": "worker_completed",
+   "worker_id": "L0-Q3",
+   "status": "ok",
+   "findings": 3,
+   "hits_seen": 4,
+   "notes": "Clinical withdrawal trials (such as STEP 1, STEP 4, and SURMOUNT-4) demonstrate that stopping GLP-1 and GIP/GLP-1 receptor agonist treatment leads to substantial weight regain [R4]. Participants typically regain roughly two-thirds of their lost weight or approximately 14% of their body weight within one year of discontinuation [R4]. Improved cardiometabolic parameters, including blood pressure, lipids, and HbA1c, consistently reverse and track back toward baseline alongside the weight rebound [R4].",
+   "error": null
+  },
+  {
+   "seq": 27,
+   "elapsed_ms": 27622,
+   "type": "budget_update",
+   "spent_usd": 0.032329,
+   "budget_usd": 0.3,
+   "total_tokens": 18985,
+   "input_tokens": 18023,
+   "output_tokens": 962,
+   "last_node": "researcher_worker",
+   "last_model": "gemini-3.5-flash-lite",
+   "last_cost_usd": 0.003276,
+   "fallback": false
+  },
+  {
+   "seq": 28,
+   "elapsed_ms": 27622,
+   "type": "worker_completed",
+   "worker_id": "L0-Q1",
+   "status": "ok",
+   "findings": 3,
+   "hits_seen": 4,
+   "notes": "Multi-year trials demonstrate that GLP-1 receptor agonists maintain significant weight loss (10-15%) for up to 2 to 4 years of continuous treatment [R1, R2]. Conversely, discontinuation leads to substantial weight regain, with patients typically recovering two-thirds or more of lost weight within one year [R1, R2]. Safety profiles in these extended studies remain manageable, with no new serious long-term harms identified beyond known digestive and gallbladder risks [R2].",
+   "error": null
+  },
+  {
+   "seq": 29,
+   "elapsed_ms": 29371,
+   "type": "budget_update",
+   "spent_usd": 0.035276,
+   "budget_usd": 0.3,
+   "total_tokens": 26873,
+   "input_tokens": 25647,
+   "output_tokens": 1226,
+   "last_node": "researcher_worker",
+   "last_model": "gemini-3.5-flash-lite",
+   "last_cost_usd": 0.002947,
+   "fallback": false
+  },
+  {
+   "seq": 30,
+   "elapsed_ms": 29371,
+   "type": "worker_completed",
+   "worker_id": "L0-Q2",
+   "status": "ok",
+   "findings": 3,
+   "hits_seen": 4,
+   "notes": "Stopping GLP-1 medications triggers neuroendocrine and metabolic shifts, including ghrelin elevation and persistent leptin blunting [R1]. Lean muscle loss during treatment contributes to a lower resting metabolic rate and increased vulnerability to fat regain [R2]. Additionally, gastric emptying normalizes within 1 to 2 weeks post-cessation, removing mechanical satiety [R4].",
+   "error": null
+  },
+  {
+   "seq": 31,
+   "elapsed_ms": 29372,
+   "type": "evidence_registered",
+   "total": 9,
+   "added": [
+    {
+     "source_id": "S1",
+     "url": "https://trytrimi.com/blog/glp1-long-term-effects-maintenance",
+     "title": "Tirzepatide and Semaglutide: Long-Term Effects and Maintenance",
+     "worker_id": "L0-Q1",
+     "sub_question_id": "Q1",
+     "snippet": "STEP 5 Trial: Semaglutide users maintained 15% weight loss after 2 years of continuous treatment",
+     "published_date": null,
+     "quote_verified": true
+    },
+    {
+     "source_id": "S2",
+     "url": "https://acibademinternational.com/blog/glp-1-long-term-effects-what-multi-year-studies-show-about-staying-on-these-medicines",
+     "title": "GLP-1 Long Term Effects: What Multi-Year Studies Show",
+     "worker_id": "L0-Q1",
+     "sub_question_id": "Q1",
+     "snippet": "In the STEP 1 extension, participants regained about two-thirds of their lost weight within a year of stopping semaglutide, and in SURMOUNT-4 those switched from tirzepatide to placebo regained about 14 percentage points in a year.",
+     "published_date": null,
+     "quote_verified": true
+    },
+    {
+     "source_id": "S3",
+     "url": "https://acibademinternational.com/blog/glp-1-long-term-effects-what-multi-year-studies-show-about-staying-on-these-medicines",
+     "title": "GLP-1 Long Term Effects: What Multi-Year Studies Show",
+     "worker_id": "L0-Q1",
+     "sub_question_id": "Q1",
+     "snippet": "The longest randomized weight-management data, from the SELECT trial, show average weight loss of about 10 percent holding steady for four years without rising doses.",
+     "published_date": null,
+     "quote_verified": true
+    },
+    {
+     "source_id": "S4",
+     "url": "https://meagain.com/blog/weight-gain-after-stopping-glp-1",
+     "title": "What Causes Weight Gain After Stopping GLP-1 (And How to Reduce It) | MeAgain",
+     "worker_id": "L0-Q2",
+     "sub_question_id": "Q2",
+     "snippet": "When GLP-1 medications are discontinued, ghrelin (the hunger hormone) rebounds while leptin sensitivity remains blunted, creating a state in which hunger signals are louder and fullness signals are quieter.",
+     "published_date": null,
+     "quote_verified": true
+    },
+    {
+     "source_id": "S5",
+     "url": "https://getradiantresults.com/maintaining-results-after-stopping-glp-1",
+     "title": "Maintaining Results After Stopping GLP-1 Medications",
+     "worker_id": "L0-Q2",
+     "sub_question_id": "Q2",
+     "snippet": "A meaningful share of weight lost on GLP-1 medications can come from lean muscle tissue, lowering resting calorie burn and making fat regain more likely after stopping.",
+     "published_date": null,
+     "quote_verified": true
+    },
+    {
+     "source_id": "S6",
+     "url": "https://glp3weightloss.com/blog/glp1-drug-holidays-dose-tapering-weight-regain",
+     "title": "GLP-1 Drug Holidays and Tapering: Weight Regain Evidence",
+     "worker_id": "L0-Q2",
+     "sub_question_id": "Q2",
+     "snippet": "Upon discontinuation, gastric transit returns to baseline within 1–2 weeks, removing a key mechanical satiety driver.",
+     "published_date": null,
+     "quote_verified": true
+    },
+    {
+     "source_id": "S7",
+     "url": "https://blackwellbiolabs.com/research/weight-regain-after-stopping-glp-1",
+     "title": "Weight Regain After Stopping GLP-1s: What the Withdrawal Data Shows | Research Guide | Blackwell BioLabs",
+     "worker_id": "L0-Q3",
+     "sub_question_id": "Q3",
+     "snippet": "In the STEP 1 extension (Wilding 2022), participants regained about two-thirds of prior weight loss one year after semaglutide withdrawal: from a 17.3% peak loss back to roughly 5.6% net.",
+     "published_date": null,
+     "quote_verified": true
+    },
+    {
+     "source_id": "S8",
+     "url": "https://blackwellbiolabs.com/research/weight-regain-after-stopping-glp-1",
+     "title": "Weight Regain After Stopping GLP-1s: What the Withdrawal Data Shows | Research Guide | Blackwell BioLabs",
+     "worker_id": "L0-Q3",
+     "sub_question_id": "Q3",
+     "snippet": "In SURMOUNT-4 (Aronne 2024), a placebo switch after tirzepatide produced a mean 14.0% weight regain, versus a further 5.5% loss on continued treatment.",
+     "published_date": null,
+     "quote_verified": true
+    },
+    {
+     "source_id": "S9",
+     "url": "https://blackwellbiolabs.com/research/weight-regain-after-stopping-glp-1",
+     "title": "Weight Regain After Stopping GLP-1s: What the Withdrawal Data Shows | Research Guide | Blackwell BioLabs",
+     "worker_id": "L0-Q3",
+     "sub_question_id": "Q3",
+     "snippet": "Cardiometabolic markers (blood pressure, lipids, HbA1c, CRP) tracked weight back toward baseline after withdrawal in all three trials.",
+     "published_date": null,
+     "quote_verified": true
+    }
+   ]
+  },
+  {
+   "seq": 32,
+   "elapsed_ms": 29374,
+   "type": "phase_change",
+   "phase": "synthesis",
+   "loop": 0,
+   "message": "Writing the cited report from 9 registered sources"
+  },
+  {
+   "seq": 33,
+   "elapsed_ms": 39681,
+   "type": "budget_update",
+   "spent_usd": 0.043495,
+   "budget_usd": 0.3,
+   "total_tokens": 30500,
+   "input_tokens": 27441,
+   "output_tokens": 3059,
+   "last_node": "synthesizer",
+   "last_model": "gemini-3.6-flash",
+   "last_cost_usd": 0.008219,
+   "fallback": true
+  },
+  {
+   "seq": 34,
+   "elapsed_ms": 39681,
+   "type": "notice",
+   "level": "info",
+   "code": "model_fallback",
+   "message": "Synthesizer answered by gemini-3.6-flash (gemini-3.1-pro-preview unavailable on this key)."
+  },
+  {
+   "seq": 35,
+   "elapsed_ms": 39681,
+   "type": "draft_ready",
+   "revision": 1,
+   "markdown": "# Long-Term Efficacy and Discontinuation Dynamics of GLP-1 Receptor Agonists\n\nContinuous treatment with GLP-1 receptor agonists provides durable long-term weight reduction, maintaining losses between 10% and 15% for up to four years [S1][S3]. However, stopping medication triggers physiological shifts and rapid weight regain [S4][S5][S6]. Clinical trials show patients typically regain roughly two-thirds of their lost weight within one year of withdrawal, accompanied by a reversal of cardiometabolic improvements [S7][S8][S9].\n\n## Multi-Year Weight Maintenance Efficacy\n\nContinuous administration of GLP-1 receptor agonists yields sustained weight loss over extended periods. In the STEP 5 trial, semaglutide users maintained a 15% weight loss after 2 years of continuous treatment [S1]. Extended data from the SELECT trial demonstrated that an average weight loss of about 10 percent held steady for four years without requiring rising doses [S3].\n\n## Physiological Mechanisms Upon Discontinuation\n\nWhen GLP-1 treatment is discontinued, several physiological mechanisms promote weight rebound. Gastric transit returns to baseline within 1–2 weeks post-cessation, removing a primary mechanical satiety driver [S6]. Hormonally, ghrelin rebounds while leptin sensitivity remains blunted, resulting in stronger hunger signals and quieter fullness cues [S4]. Furthermore, lean muscle tissue lost during treatment lowers resting calorie burn, making fat regain more likely after stopping [S5].\n\n## Weight Regain and Cardiometabolic Reversal\n\nWithdrawal studies demonstrate substantial weight regain and physiological reversal following treatment cessation.\n\n- **STEP 1 Extension:** One year after semaglutide withdrawal, participants regained about two-thirds of prior weight loss, moving from a 17.3% peak loss to roughly 5.6% net loss [S7].\n- **SURMOUNT-4 Trial:** Switching from tirzepatide to placebo produced a mean 14.0% weight regain over one year, whereas continuous treatment yielded a further 5.5% loss [S8].\n- **Cardiometabolic Reversal:** Key clinical markers—including blood pressure, lipids, HbA1c, and C-reactive protein (CRP)—tracked weight back toward baseline after withdrawal across trials [S9].\n\n## Limitations and open questions\n\nExisting trial data focus heavily on abrupt drug withdrawal or continuous usage. The evidence does not address whether gradual dose tapering or lifestyle interventions can effectively mitigate post-discontinuation metabolic shifts, ghrelin rebound, or lean muscle loss.\n",
+   "word_count": 339,
+   "edits_applied": 0,
+   "revisions": []
+  },
+  {
+   "seq": 36,
+   "elapsed_ms": 39688,
+   "type": "phase_change",
+   "phase": "audit",
+   "loop": 0,
+   "message": "Extracting atomic claims and checking each citation against its verbatim snippet"
+  },
+  {
+   "seq": 37,
+   "elapsed_ms": 48688,
+   "type": "budget_update",
+   "spent_usd": 0.049344,
+   "budget_usd": 0.3,
+   "total_tokens": 32615,
+   "input_tokens": 28135,
+   "output_tokens": 4480,
+   "last_node": "auditor",
+   "last_model": "gemini-3.6-flash",
+   "last_cost_usd": 0.005849,
+   "fallback": false
+  },
+  {
+   "seq": 38,
+   "elapsed_ms": 48688,
+   "type": "claims_extracted",
+   "loop": 0,
+   "total": 24,
+   "reused": 0
+  },
+  {
+   "seq": 39,
+   "elapsed_ms": 101077,
+   "type": "budget_update",
+   "spent_usd": 0.074369,
+   "budget_usd": 0.3,
+   "total_tokens": 40725,
+   "input_tokens": 29931,
+   "output_tokens": 10794,
+   "last_node": "auditor",
+   "last_model": "gemini-3.6-flash",
+   "last_cost_usd": 0.025025,
+   "fallback": true
+  },
+  {
+   "seq": 40,
+   "elapsed_ms": 101077,
+   "type": "notice",
+   "level": "info",
+   "code": "model_fallback",
+   "message": "Auditor answered by gemini-3.6-flash (gemini-3.1-pro-preview unavailable on this key)."
+  },
+  {
+   "seq": 41,
+   "elapsed_ms": 101077,
+   "type": "budget_update",
+   "spent_usd": 0.089416,
+   "budget_usd": 0.3,
+   "total_tokens": 45996,
+   "input_tokens": 31504,
+   "output_tokens": 14492,
+   "last_node": "auditor",
+   "last_model": "gemini-3.6-flash",
+   "last_cost_usd": 0.015047,
+   "fallback": true
+  },
+  {
+   "seq": 42,
+   "elapsed_ms": 101077,
+   "type": "audit_verdict",
+   "loop": 0,
+   "claim_id": "C1",
+   "claim_text": "Continuous treatment with GLP-1 receptor agonists provides durable long-term weight reduction.",
+   "anchor": "Continuous treatment with GLP-1 receptor agonists provides durable long-term weight reduction, maintaining losses between 10% and 15% for up to four years [S1][S3].",
+   "cited_source_ids": [
+    "S1",
+    "S3"
+   ],
+   "verdict": "supported",
+   "status": "verified",
+   "reasoning": "S1 and S3 state that continuous treatment with semaglutide/GLP-1s maintains weight loss of 10% to 15% for 2 to 4 years.",
+   "supporting_quote": "show average weight loss of about 10 percent holding steady for four years without rising doses.",
+   "supporting_source_id": "S3",
+   "suggested_source_id": null,
+   "reused": false
+  },
+  {
+   "seq": 43,
+   "elapsed_ms": 101078,
+   "type": "audit_verdict",
+   "loop": 0,
+   "claim_id": "C2",
+   "claim_text": "Continuous treatment with GLP-1 receptor agonists maintains weight losses between 10% and 15% for up to four years.",
+   "anchor": "Continuous treatment with GLP-1 receptor agonists provides durable long-term weight reduction, maintaining losses between 10% and 15% for up to four years [S1][S3].",
+   "cited_source_ids": [
+    "S1",
+    "S3"
+   ],
+   "verdict": "partially_supported",
+   "status": "needs_check",
+   "reasoning": "S1 reports 15% weight loss after 2 years, while S3 reports 10% weight loss for 4 years. Claiming 10% to 15% weight loss is maintained for up to four years conflates the 15% figure (from 2 years) with the 4-year timeframe.",
+   "supporting_quote": "Semaglutide users maintained 15% weight loss after 2 years of continuous treatment",
+   "supporting_source_id": "S1",
+   "suggested_source_id": null,
+   "reused": false
+  },
+  {
+   "seq": 44,
+   "elapsed_ms": 101078,
+   "type": "audit_verdict",
+   "loop": 0,
+   "claim_id": "C3",
+   "claim_text": "Stopping GLP-1 receptor agonist medication triggers physiological shifts.",
+   "anchor": "However, stopping medication triggers physiological shifts and rapid weight regain [S4][S5][S6].",
+   "cited_source_ids": [
+    "S4",
+    "S5",
+    "S6"
+   ],
+   "verdict": "supported",
+   "status": "verified",
+   "reasoning": "Cited snippets S4, S5, and S6 detail multiple physiological shifts upon GLP-1 discontinuation, including hormone rebound, loss of lean muscle lowering calorie burn, and return of gastric transit.",
+   "supporting_quote": "When GLP-1 medications are discontinued, ghrelin (the hunger hormone) rebounds while leptin sensitivity remains blunted",
+   "supporting_source_id": "S4",
+   "suggested_source_id": null,
+   "reused": false
+  },
+  {
+   "seq": 45,
+   "elapsed_ms": 101078,
+   "type": "audit_verdict",
+   "loop": 0,
+   "claim_id": "C4",
+   "claim_text": "Stopping GLP-1 receptor agonist medication triggers rapid weight regain.",
+   "anchor": "However, stopping medication triggers physiological shifts and rapid weight regain [S4][S5][S6].",
+   "cited_source_ids": [
+    "S4",
+    "S5",
+    "S6"
+   ],
+   "verdict": "partially_supported",
+   "status": "needs_check",
+   "reasoning": "S4, S5, and S6 mention mechanisms making fat regain more likely, but none of them state that weight regain is 'rapid'.",
+   "supporting_quote": "making fat regain more likely after stopping.",
+   "supporting_source_id": "S5",
+   "suggested_source_id": null,
+   "reused": false
+  },
+  {
+   "seq": 46,
+   "elapsed_ms": 101078,
+   "type": "audit_verdict",
+   "loop": 0,
+   "claim_id": "C5",
+   "claim_text": "Clinical trials show patients typically regain roughly two-thirds of their lost weight within one year of GLP-1 receptor agonist withdrawal.",
+   "anchor": "Clinical trials show patients typically regain roughly two-thirds of their lost weight within one year of withdrawal, accompanied by a reversal of cardiometabolic improvements [S7][S8][S9].",
+   "cited_source_ids": [
+    "S7",
+    "S8",
+    "S9"
+   ],
+   "verdict": "partially_supported",
+   "status": "needs_check",
+   "reasoning": "S7 specifies that participants regained roughly two-thirds of lost weight in the STEP 1 extension, whereas the claim overgeneralizes this specific finding to clinical trials in general.",
+   "supporting_quote": "In the STEP 1 extension (Wilding 2022), participants regained about two-thirds of prior weight loss one year after semaglutide withdrawal",
+   "supporting_source_id": "S7",
+   "suggested_source_id": null,
+   "reused": false
+  },
+  {
+   "seq": 47,
+   "elapsed_ms": 101078,
+   "type": "audit_verdict",
+   "loop": 0,
+   "claim_id": "C6",
+   "claim_text": "Clinical trials show weight regain following GLP-1 receptor agonist withdrawal is accompanied by a reversal of cardiometabolic improvements.",
+   "anchor": "Clinical trials show patients typically regain roughly two-thirds of their lost weight within one year of withdrawal, accompanied by a reversal of cardiometabolic improvements [S7][S8][S9].",
+   "cited_source_ids": [
+    "S7",
+    "S8",
+    "S9"
+   ],
+   "verdict": "supported",
+   "status": "verified",
+   "reasoning": "S9 explicitly confirms that cardiometabolic markers tracked weight back toward baseline following withdrawal in all three trials.",
+   "supporting_quote": "Cardiometabolic markers (blood pressure, lipids, HbA1c, CRP) tracked weight back toward baseline after withdrawal in all three trials.",
+   "supporting_source_id": "S9",
+   "suggested_source_id": null,
+   "reused": false
+  },
+  {
+   "seq": 48,
+   "elapsed_ms": 101078,
+   "type": "audit_verdict",
+   "loop": 0,
+   "claim_id": "C7",
+   "claim_text": "Continuous administration of GLP-1 receptor agonists yields sustained weight loss over extended periods.",
+   "anchor": "Continuous administration of GLP-1 receptor agonists yields sustained weight loss over extended periods.",
+   "cited_source_ids": [],
+   "verdict": "uncited",
+   "status": "needs_check",
+   "reasoning": "This factual statement carries no citation, so it cannot be checked against any source.",
+   "supporting_quote": "",
+   "supporting_source_id": null,
+   "suggested_source_id": null,
+   "reused": false
+  },
+  {
+   "seq": 49,
+   "elapsed_ms": 101078,
+   "type": "audit_verdict",
+   "loop": 0,
+   "claim_id": "C8",
+   "claim_text": "In the STEP 5 trial, semaglutide users maintained a 15% weight loss after 2 years of continuous treatment.",
+   "anchor": "In the STEP 5 trial, semaglutide users maintained a 15% weight loss after 2 years of continuous treatment [S1].",
+   "cited_source_ids": [
+    "S1"
+   ],
+   "verdict": "supported",
+   "status": "verified",
+   "reasoning": "S1 explicitly states that STEP 5 trial semaglutide users maintained 15% weight loss after 2 years of continuous treatment.",
+   "supporting_quote": "STEP 5 Trial: Semaglutide users maintained 15% weight loss after 2 years of continuous treatment",
+   "supporting_source_id": "S1",
+   "suggested_source_id": null,
+   "reused": false
+  },
+  {
+   "seq": 50,
+   "elapsed_ms": 101078,
+   "type": "audit_verdict",
+   "loop": 0,
+   "claim_id": "C9",
+   "claim_text": "Extended data from the SELECT trial demonstrated that an average weight loss of about 10 percent held steady for four years without requiring rising doses.",
+   "anchor": "Extended data from the SELECT trial demonstrated that an average weight loss of about 10 percent held steady for four years without requiring rising doses [S3].",
+   "cited_source_ids": [
+    "S3"
+   ],
+   "verdict": "supported",
+   "status": "verified",
+   "reasoning": "S3 explicitly states that data from the SELECT trial show average weight loss of about 10 percent holding steady for four years without rising doses.",
+   "supporting_quote": "from the SELECT trial, show average weight loss of about 10 percent holding steady for four years without rising doses.",
+   "supporting_source_id": "S3",
+   "suggested_source_id": null,
+   "reused": false
+  },
+  {
+   "seq": 51,
+   "elapsed_ms": 101078,
+   "type": "audit_verdict",
+   "loop": 0,
+   "claim_id": "C10",
+   "claim_text": "When GLP-1 treatment is discontinued, several physiological mechanisms promote weight rebound.",
+   "anchor": "When GLP-1 treatment is discontinued, several physiological mechanisms promote weight rebound.",
+   "cited_source_ids": [],
+   "verdict": "uncited",
+   "status": "needs_check",
+   "reasoning": "This factual statement carries no citation, so it cannot be checked against any source.",
+   "supporting_quote": "",
+   "supporting_source_id": null,
+   "suggested_source_id": null,
+   "reused": false
+  },
+  {
+   "seq": 52,
+   "elapsed_ms": 101078,
+   "type": "audit_verdict",
+   "loop": 0,
+   "claim_id": "C11",
+   "claim_text": "Gastric transit returns to baseline within 1–2 weeks post-cessation of GLP-1 treatment.",
+   "anchor": "Gastric transit returns to baseline within 1–2 weeks post-cessation, removing a primary mechanical satiety driver [S6].",
+   "cited_source_ids": [
+    "S6"
+   ],
+   "verdict": "supported",
+   "status": "verified",
+   "reasoning": "S6 explicitly states that gastric transit returns to baseline within 1–2 weeks upon discontinuation.",
+   "supporting_quote": "Upon discontinuation, gastric transit returns to baseline within 1–2 weeks",
+   "supporting_source_id": "S6",
+   "suggested_source_id": null,
+   "reused": false
+  },
+  {
+   "seq": 53,
+   "elapsed_ms": 101078,
+   "type": "audit_verdict",
+   "loop": 0,
+   "claim_id": "C12",
+   "claim_text": "The return of gastric transit to baseline within 1–2 weeks post-cessation removes a primary mechanical satiety driver.",
+   "anchor": "Gastric transit returns to baseline within 1–2 weeks post-cessation, removing a primary mechanical satiety driver [S6].",
+   "cited_source_ids": [
+    "S6"
+   ],
+   "verdict": "partially_supported",
+   "status": "needs_check",
+   "reasoning": "S6 describes it as 'a key mechanical satiety driver', whereas the claim elevates it to 'a primary mechanical satiety driver'.",
+   "supporting_quote": "removing a key mechanical satiety driver.",
+   "supporting_source_id": "S6",
+   "suggested_source_id": null,
+   "reused": false
+  },
+  {
+   "seq": 54,
+   "elapsed_ms": 101078,
+   "type": "audit_verdict",
+   "loop": 0,
+   "claim_id": "C13",
+   "claim_text": "Hormonally, after GLP-1 treatment cessation, ghrelin rebounds while leptin sensitivity remains blunted.",
+   "anchor": "Hormonally, ghrelin rebounds while leptin sensitivity remains blunted, resulting in stronger hunger signals and quieter fullness cues [S4].",
+   "cited_source_ids": [
+    "S4"
+   ],
+   "verdict": "supported",
+   "status": "verified",
+   "reasoning": "S4 explicitly states that upon discontinuing GLP-1 medications, ghrelin rebounds while leptin sensitivity remains blunted.",
+   "supporting_quote": "When GLP-1 medications are discontinued, ghrelin (the hunger hormone) rebounds while leptin sensitivity remains blunted",
+   "supporting_source_id": "S4",
+   "suggested_source_id": null,
+   "reused": false
+  },
+  {
+   "seq": 55,
+   "elapsed_ms": 101078,
+   "type": "audit_verdict",
+   "loop": 0,
+   "claim_id": "C14",
+   "claim_text": "Hormonal shifts post-GLP-1 cessation result in stronger hunger signals and quieter fullness cues.",
+   "anchor": "Hormonally, ghrelin rebounds while leptin sensitivity remains blunted, resulting in stronger hunger signals and quieter fullness cues [S4].",
+   "cited_source_ids": [
+    "S4"
+   ],
+   "verdict": "supported",
+   "status": "verified",
+   "reasoning": "S4 explicitly supports that post-GLP-1 cessation hormonal shifts create a state where hunger signals are louder and fullness signals are quieter.",
+   "supporting_quote": "creating a state in which hunger signals are louder and fullness signals are quieter.",
+   "supporting_source_id": "S4",
+   "suggested_source_id": null,
+   "reused": false
+  },
+  {
+   "seq": 56,
+   "elapsed_ms": 101078,
+   "type": "audit_verdict",
+   "loop": 0,
+   "claim_id": "C15",
+   "claim_text": "Lean muscle tissue lost during GLP-1 treatment lowers resting calorie burn.",
+   "anchor": "Furthermore, lean muscle tissue lost during treatment lowers resting calorie burn, making fat regain more likely after stopping [S5].",
+   "cited_source_ids": [
+    "S5"
+   ],
+   "verdict": "supported",
+   "status": "verified",
+   "reasoning": "Snippet S5 directly states that weight lost from lean muscle tissue lowers resting calorie burn.",
+   "supporting_quote": "A meaningful share of weight lost on GLP-1 medications can come from lean muscle tissue, lowering resting calorie burn",
+   "supporting_source_id": "S5",
+   "suggested_source_id": null,
+   "reused": false
+  },
+  {
+   "seq": 57,
+   "elapsed_ms": 101078,
+   "type": "audit_verdict",
+   "loop": 0,
+   "claim_id": "C16",
+   "claim_text": "Lowered resting calorie burn from lean muscle tissue lost during GLP-1 treatment makes fat regain more likely after stopping.",
+   "anchor": "Furthermore, lean muscle tissue lost during treatment lowers resting calorie burn, making fat regain more likely after stopping [S5].",
+   "cited_source_ids": [
+    "S5"
+   ],
+   "verdict": "supported",
+   "status": "verified",
+   "reasoning": "Snippet S5 directly states that lowering resting calorie burn makes fat regain more likely after stopping.",
+   "supporting_quote": "lowering resting calorie burn and making fat regain more likely after stopping.",
+   "supporting_source_id": "S5",
+   "suggested_source_id": null,
+   "reused": false
+  },
+  {
+   "seq": 58,
+   "elapsed_ms": 101078,
+   "type": "audit_verdict",
+   "loop": 0,
+   "claim_id": "C17",
+   "claim_text": "Withdrawal studies demonstrate substantial weight regain following treatment cessation.",
+   "anchor": "Withdrawal studies demonstrate substantial weight regain and physiological reversal following treatment cessation.",
+   "cited_source_ids": [],
+   "verdict": "uncited",
+   "status": "needs_check",
+   "reasoning": "This factual statement carries no citation, so it cannot be checked against any source.",
+   "supporting_quote": "",
+   "supporting_source_id": null,
+   "suggested_source_id": null,
+   "reused": false
+  },
+  {
+   "seq": 59,
+   "elapsed_ms": 101078,
+   "type": "audit_verdict",
+   "loop": 0,
+   "claim_id": "C18",
+   "claim_text": "Withdrawal studies demonstrate physiological reversal following treatment cessation.",
+   "anchor": "Withdrawal studies demonstrate substantial weight regain and physiological reversal following treatment cessation.",
+   "cited_source_ids": [],
+   "verdict": "uncited",
+   "status": "needs_check",
+   "reasoning": "This factual statement carries no citation, so it cannot be checked against any source.",
+   "supporting_quote": "",
+   "supporting_source_id": null,
+   "suggested_source_id": null,
+   "reused": false
+  },
+  {
+   "seq": 60,
+   "elapsed_ms": 101078,
+   "type": "audit_verdict",
+   "loop": 0,
+   "claim_id": "C19",
+   "claim_text": "In the STEP 1 Extension, one year after semaglutide withdrawal, participants regained about two-thirds of prior weight loss.",
+   "anchor": "**STEP 1 Extension:** One year after semaglutide withdrawal, participants regained about two-thirds of prior weight loss, moving from a 17.3% peak loss to roughly 5.6% net loss [S7].",
+   "cited_source_ids": [
+    "S7"
+   ],
+   "verdict": "supported",
+   "status": "verified",
+   "reasoning": "Snippet S7 explicitly states that STEP 1 extension participants regained about two-thirds of prior weight loss one year after semaglutide withdrawal.",
+   "supporting_quote": "In the STEP 1 extension (Wilding 2022), participants regained about two-thirds of prior weight loss one year after semaglutide withdrawal",
+   "supporting_source_id": "S7",
+   "suggested_source_id": null,
+   "reused": false
+  },
+  {
+   "seq": 61,
+   "elapsed_ms": 101079,
+   "type": "audit_verdict",
+   "loop": 0,
+   "claim_id": "C20",
+   "claim_text": "In the STEP 1 Extension, participants moved from a 17.3% peak weight loss to roughly 5.6% net loss one year after semaglutide withdrawal.",
+   "anchor": "**STEP 1 Extension:** One year after semaglutide withdrawal, participants regained about two-thirds of prior weight loss, moving from a 17.3% peak loss to roughly 5.6% net loss [S7].",
+   "cited_source_ids": [
+    "S7"
+   ],
+   "verdict": "supported",
+   "status": "verified",
+   "reasoning": "Snippet S7 explicitly states that participants moved from a 17.3% peak loss back to roughly 5.6% net weight loss one year after withdrawal.",
+   "supporting_quote": "from a 17.3% peak loss back to roughly 5.6% net.",
+   "supporting_source_id": "S7",
+   "suggested_source_id": null,
+   "reused": false
+  },
+  {
+   "seq": 62,
+   "elapsed_ms": 101079,
+   "type": "audit_verdict",
+   "loop": 0,
+   "claim_id": "C21",
+   "claim_text": "In the SURMOUNT-4 Trial, switching from tirzepatide to placebo produced a mean 14.0% weight regain over one year.",
+   "anchor": "**SURMOUNT-4 Trial:** Switching from tirzepatide to placebo produced a mean 14.0% weight regain over one year, whereas continuous treatment yielded a further 5.5% loss [S8].",
+   "cited_source_ids": [
+    "S8"
+   ],
+   "verdict": "partially_supported",
+   "status": "needs_check",
+   "reasoning": "Snippet S8 states that a placebo switch produced a mean 14.0% weight regain, but does not specify the timeframe of 'over one year'.",
+   "supporting_quote": "In SURMOUNT-4 (Aronne 2024), a placebo switch after tirzepatide produced a mean 14.0% weight regain",
+   "supporting_source_id": "S8",
+   "suggested_source_id": null,
+   "reused": false
+  },
+  {
+   "seq": 63,
+   "elapsed_ms": 101079,
+   "type": "audit_verdict",
+   "loop": 0,
+   "claim_id": "C22",
+   "claim_text": "In the SURMOUNT-4 Trial, continuous tirzepatide treatment yielded a further 5.5% weight loss over one year.",
+   "anchor": "**SURMOUNT-4 Trial:** Switching from tirzepatide to placebo produced a mean 14.0% weight regain over one year, whereas continuous treatment yielded a further 5.5% loss [S8].",
+   "cited_source_ids": [
+    "S8"
+   ],
+   "verdict": "partially_supported",
+   "status": "needs_check",
+   "reasoning": "Snippet S8 states continuous treatment yielded a further 5.5% weight loss, but does not state the timeframe of 'over one year'.",
+   "supporting_quote": "versus a further 5.5% loss on continued treatment.",
+   "supporting_source_id": "S8",
+   "suggested_source_id": null,
+   "reused": false
+  },
+  {
+   "seq": 64,
+   "elapsed_ms": 101079,
+   "type": "audit_verdict",
+   "loop": 0,
+   "claim_id": "C23",
+   "claim_text": "Across trials, key clinical markers including blood pressure, lipids, HbA1c, and C-reactive protein (CRP) tracked weight back toward baseline after withdrawal.",
+   "anchor": "**Cardiometabolic Reversal:** Key clinical markers—including blood pressure, lipids, HbA1c, and C-reactive protein (CRP)—tracked weight back toward baseline after withdrawal across trials [S9].",
+   "cited_source_ids": [
+    "S9"
+   ],
+   "verdict": "supported",
+   "status": "verified",
+   "reasoning": "Snippet S9 explicitly states that cardiometabolic markers including blood pressure, lipids, HbA1c, and CRP tracked weight back toward baseline after withdrawal across trials.",
+   "supporting_quote": "Cardiometabolic markers (blood pressure, lipids, HbA1c, CRP) tracked weight back toward baseline after withdrawal in all three trials.",
+   "supporting_source_id": "S9",
+   "suggested_source_id": null,
+   "reused": false
+  },
+  {
+   "seq": 65,
+   "elapsed_ms": 101079,
+   "type": "audit_verdict",
+   "loop": 0,
+   "claim_id": "C24",
+   "claim_text": "Existing trial data focus heavily on abrupt drug withdrawal or continuous usage.",
+   "anchor": "Existing trial data focus heavily on abrupt drug withdrawal or continuous usage.",
+   "cited_source_ids": [],
+   "verdict": "uncited",
+   "status": "needs_check",
+   "reasoning": "This factual statement carries no citation, so it cannot be checked against any source.",
+   "supporting_quote": "",
+   "supporting_source_id": null,
+   "suggested_source_id": null,
+   "reused": false
+  },
+  {
+   "seq": 66,
+   "elapsed_ms": 101079,
+   "type": "audit_summary",
+   "loop": 0,
+   "total": 24,
+   "verified": 13,
+   "needs_check": 11,
+   "conflicting": 0,
+   "decision": "remediate",
+   "reason": "11 of 24 claims flagged; re-researching them."
+  },
+  {
+   "seq": 67,
+   "elapsed_ms": 101084,
+   "type": "phase_change",
+   "phase": "remediation",
+   "loop": 1,
+   "message": "Re-researching 2 flagged claim(s) only"
+  },
+  {
+   "seq": 68,
+   "elapsed_ms": 114155,
+   "type": "budget_update",
+   "spent_usd": 0.090033,
+   "budget_usd": 0.3,
+   "total_tokens": 46430,
+   "input_tokens": 31841,
+   "output_tokens": 14589,
+   "last_node": "supervisor",
+   "last_model": "gemini-3.6-flash",
+   "last_cost_usd": 0.000616,
+   "fallback": true
+  },
+  {
+   "seq": 69,
+   "elapsed_ms": 114155,
+   "type": "notice",
+   "level": "info",
+   "code": "model_fallback",
+   "message": "Supervisor answered by gemini-3.6-flash (gemini-3.1-pro-preview unavailable on this key)."
+  },
+  {
+   "seq": 70,
+   "elapsed_ms": 114156,
+   "type": "remediation_planned",
+   "loop": 1,
+   "targets": [
+    {
+     "claim_id": "C12",
+     "claim_text": "The return of gastric transit to baseline within 1–2 weeks post-cessation removes a primary mechanical satiety driver.",
+     "verdict": "partially_supported",
+     "search_query": "GLP-1 receptor agonist gastric emptying delayed transit time baseline recovery duration"
+    },
+    {
+     "claim_id": "C2",
+     "claim_text": "Continuous treatment with GLP-1 receptor agonists maintains weight losses between 10% and 15% for up to four years.",
+     "verdict": "partially_supported",
+     "search_query": "SELECT trial long term semaglutide four year weight loss percentage STEP 10"
+    }
+   ]
+  },
+  {
+   "seq": 71,
+   "elapsed_ms": 114159,
+   "type": "worker_started",
+   "worker_id": "L1-R1",
+   "kind": "remediation",
+   "loop": 1,
+   "sub_question_id": "Q2",
+   "question": "The return of gastric transit to baseline within 1–2 weeks post-cessation removes a primary mechanical satiety driver.",
+   "queries": [
+    "GLP-1 receptor agonist gastric emptying delayed transit time baseline recovery duration"
+   ],
+   "target_claim_ids": [
+    "C12"
+   ]
+  },
+  {
+   "seq": 72,
+   "elapsed_ms": 114159,
+   "type": "worker_started",
+   "worker_id": "L1-R2",
+   "kind": "remediation",
+   "loop": 1,
+   "sub_question_id": "Q1",
+   "question": "Continuous treatment with GLP-1 receptor agonists maintains weight losses between 10% and 15% for up to four years.",
+   "queries": [
+    "SELECT trial long term semaglutide four year weight loss percentage STEP 10"
+   ],
+   "target_claim_ids": [
+    "C2"
+   ]
+  },
+  {
+   "seq": 73,
+   "elapsed_ms": 116223,
+   "type": "budget_update",
+   "spent_usd": 0.098033,
+   "budget_usd": 0.3,
+   "total_tokens": 46430,
+   "input_tokens": 31841,
+   "output_tokens": 14589,
+   "last_node": "researcher_worker",
+   "last_model": "tavily:basic",
+   "last_cost_usd": 0.008,
+   "fallback": false
+  },
+  {
+   "seq": 74,
+   "elapsed_ms": 116223,
+   "type": "source_found",
+   "worker_id": "L1-R1",
+   "query": "GLP-1 receptor agonist gastric emptying delayed transit time baseline recovery duration",
+   "url": "https://www.droracle.ai/articles/954635/if-a-glp1-receptor-agonist-is-discontinued-how-long",
+   "title": "If a GLP‑1 receptor agonist is discontinued, how long does it take for gastric emptying and related symptoms to improve?",
+   "preview": "The recovery of gastric emptying after stopping GLP-1 receptor agonists depends critically on the drug's half-life and whether tachyphylaxis has developed, but current evidence suggests waiting at least three half-lives…"
+  },
+  {
+   "seq": 75,
+   "elapsed_ms": 116224,
+   "type": "source_found",
+   "worker_id": "L1-R1",
+   "query": "GLP-1 receptor agonist gastric emptying delayed transit time baseline recovery duration",
+   "url": "https://www.boltpharmacy.co.uk/guide/how-long-does-glp-1-delay-gastric-emptying",
+   "title": "How Long Does GLP-1 Delay Gastric Emptying? Clinical Guide – Bolt Pharmacy",
+   "preview": "The duration and extent of this effect vary by medication type, treatment duration, and individual patient factors."
+  },
+  {
+   "seq": 76,
+   "elapsed_ms": 116224,
+   "type": "source_found",
+   "worker_id": "L1-R1",
+   "query": "GLP-1 receptor agonist gastric emptying delayed transit time baseline recovery duration",
+   "url": "https://bioengineer.org/glp-1-receptor-agonists-significantly-prolong-gastric-emptying-half-time-by-74-minutes",
+   "title": "GLP-1 Receptor Agonists Significantly Prolong Gastric Emptying Half-Time by",
+   "preview": "Baseline gastric emptying half-times reported across individual studies ranged from one to four hours depending on meal composition, while post-treatment gastric emptying half-times showed increases ranging from ten…"
+  },
+  {
+   "seq": 77,
+   "elapsed_ms": 116224,
+   "type": "source_found",
+   "worker_id": "L1-R1",
+   "query": "GLP-1 receptor agonist gastric emptying delayed transit time baseline recovery duration",
+   "url": "https://academic.oup.com/jcem/article-abstract/110/1/1/7824836",
+   "title": "Clinical Consequences of Delayed Gastric Emptying With GLP-1 Receptor Agonists and Tirzepatide | The Journal of Clinical Endocrinology & Metabolism | Oxford Academic",
+   "preview": "Nauck et al evaluated the effect of exogenous IV GLP-1 (7-36 amide), delivered at 0.8 pmol.kg−1.l−1 for 8 hours, on gastric emptying (by a dye dilution technique) of 2 successive meals consumed at baseline and after…"
+  },
+  {
+   "seq": 78,
+   "elapsed_ms": 116241,
+   "type": "budget_update",
+   "spent_usd": 0.106033,
+   "budget_usd": 0.3,
+   "total_tokens": 46430,
+   "input_tokens": 31841,
+   "output_tokens": 14589,
+   "last_node": "researcher_worker",
+   "last_model": "tavily:basic",
+   "last_cost_usd": 0.008,
+   "fallback": false
+  },
+  {
+   "seq": 79,
+   "elapsed_ms": 116241,
+   "type": "source_found",
+   "worker_id": "L1-R2",
+   "query": "SELECT trial long term semaglutide four year weight loss percentage STEP 10",
+   "url": "https://www.seekpeptides.com/blog/articles/how-long-do-you-stay-on-semaglutide-for-weight-loss",
+   "title": "How long do you stay on semaglutide for weight loss - SeekPeptides",
+   "preview": "The SELECT trial took it further. Over 17,604 adults participated for up to four years. Weight loss remained significant at negative 10.2% for the semaglutide group versus negative 1.5% for placebo at the four-year…"
+  },
+  {
+   "seq": 80,
+   "elapsed_ms": 116241,
+   "type": "source_found",
+   "worker_id": "L1-R2",
+   "query": "SELECT trial long term semaglutide four year weight loss percentage STEP 10",
+   "url": "https://www.epocrates.com/online/article/select-trial-new-data-shows-semaglutide-weight-loss-sustained-up-to-four",
+   "title": "SELECT trial: New data shows semaglutide weight loss sustained up to four years | epocrates",
+   "preview": "Participants in the SELECT trial also lost an average of 10% of their total body weight over 65 weeks. According to this latest analysis, at four years, the percentage of weight loss was roughly sustained and stood at a…"
+  },
+  {
+   "seq": 81,
+   "elapsed_ms": 116241,
+   "type": "source_found",
+   "worker_id": "L1-R2",
+   "query": "SELECT trial long term semaglutide four year weight loss percentage STEP 10",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11271387",
+   "title": "Long-term weight loss effects of semaglutide in obesity without diabetes in the SELECT trial",
+   "preview": "Weight and anthropometric outcomes\nPercentage weight loss\nThe average percentage weight-loss trajectories with semaglutide and placebo over 4 years of observation are shown in Fig. 1a (ref. 21)."
+  },
+  {
+   "seq": 82,
+   "elapsed_ms": 116241,
+   "type": "source_found",
+   "worker_id": "L1-R2",
+   "query": "SELECT trial long term semaglutide four year weight loss percentage STEP 10",
+   "url": "https://www.nature.com/articles/s41591-024-02996-7",
+   "title": "Long-term weight loss effects of semaglutide in obesity without diabetes in the SELECT trial | Nature Medicine",
+   "preview": "In patients treated with semaglutide, weight loss continued over 65 weeks and was sustained for up to 4 years. At 208 weeks, semaglutide was associated with mean reduction in weight (−10.2%), waist circumference (−7.7…"
+  },
+  {
+   "seq": 83,
+   "elapsed_ms": 117634,
+   "type": "budget_update",
+   "spent_usd": 0.10861,
+   "budget_usd": 0.3,
+   "total_tokens": 54626,
+   "input_tokens": 39983,
+   "output_tokens": 14643,
+   "last_node": "researcher_worker",
+   "last_model": "gemini-3.5-flash-lite",
+   "last_cost_usd": 0.002578,
+   "fallback": false
+  },
+  {
+   "seq": 84,
+   "elapsed_ms": 117634,
+   "type": "worker_completed",
+   "worker_id": "L1-R1",
+   "status": "ok",
+   "findings": 0,
+   "hits_seen": 4,
+   "notes": "No passages from the provided search results directly address the specific sub-claim regarding the return of gastric transit to baseline within 1-2 weeks post-cessation or its mechanical satiety effects.",
+   "error": null
+  },
+  {
+   "seq": 85,
+   "elapsed_ms": 118922,
+   "type": "budget_update",
+   "spent_usd": 0.111976,
+   "budget_usd": 0.3,
+   "total_tokens": 62942,
+   "input_tokens": 47903,
+   "output_tokens": 15039,
+   "last_node": "researcher_worker",
+   "last_model": "gemini-3.5-flash-lite",
+   "last_cost_usd": 0.003366,
+   "fallback": false
+  },
+  {
+   "seq": 86,
+   "elapsed_ms": 118922,
+   "type": "worker_completed",
+   "worker_id": "L1-R2",
+   "status": "ok",
+   "findings": 3,
+   "hits_seen": 4,
+   "notes": "Long-term data from the SELECT trial establishes that continuous treatment with semaglutide maintains weight loss around 10.2% to 11.7% for up to four years (208 weeks) [R3]. No conflicts were found among the sources, as they all reference the same clinical trial findings [R1, R2, R3, R4].",
+   "error": null
+  },
+  {
+   "seq": 87,
+   "elapsed_ms": 118923,
+   "type": "evidence_registered",
+   "total": 12,
+   "added": [
+    {
+     "source_id": "S10",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11271387",
+     "title": "Long-term weight loss effects of semaglutide in obesity without diabetes in the SELECT trial",
+     "worker_id": "L1-R2",
+     "sub_question_id": "Q1",
+     "snippet": "For those in the semaglutide group, the weight-loss trajectory continued to week 65 and then was sustained for the study period through week 208 (−10.2% for the semaglutide group, −1.5% for the placebo group; treatment difference −8.7%; 95% CI −9.42 to −7.88; P < 0.0001).",
+     "published_date": null,
+     "quote_verified": true
+    },
+    {
+     "source_id": "S11",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11271387",
+     "title": "Long-term weight loss effects of semaglutide in obesity without diabetes in the SELECT trial",
+     "worker_id": "L1-R2",
+     "sub_question_id": "Q1",
+     "snippet": "At 208 weeks, semaglutide was associated with mean reduction in weight (−10.2%), waist circumference (−7.7 cm) and waist-to-height ratio (−6.9%) versus placebo (−1.5%, −1.3 cm and −1.0%, respectively; P < 0.0001 for all comparisons versus placebo).",
+     "published_date": null,
+     "quote_verified": true
+    },
+    {
+     "source_id": "S12",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11271387",
+     "title": "Long-term weight loss effects of semaglutide in obesity without diabetes in the SELECT trial",
+     "worker_id": "L1-R2",
+     "sub_question_id": "Q1",
+     "snippet": "Indeed, in our first on-treatment analysis at week 208, weight loss was greater (−11.7% for semaglutide) compared with the in-trial analysis (−10.2% for semaglutide).",
+     "published_date": null,
+     "quote_verified": true
+    }
+   ]
+  },
+  {
+   "seq": 88,
+   "elapsed_ms": 118926,
+   "type": "phase_change",
+   "phase": "synthesis",
+   "loop": 1,
+   "message": "Revising 9 flagged sentence(s); the rest stays untouched"
+  },
+  {
+   "seq": 89,
+   "elapsed_ms": 135550,
+   "type": "budget_update",
+   "spent_usd": 0.116002,
+   "budget_usd": 0.3,
+   "total_tokens": 66310,
+   "input_tokens": 50771,
+   "output_tokens": 15539,
+   "last_node": "synthesizer",
+   "last_model": "gemini-3.6-flash",
+   "last_cost_usd": 0.004026,
+   "fallback": true
+  },
+  {
+   "seq": 90,
+   "elapsed_ms": 135550,
+   "type": "draft_ready",
+   "revision": 2,
+   "markdown": "# Long-Term Efficacy and Discontinuation Dynamics of GLP-1 Receptor Agonists\n\nContinuous treatment with GLP-1 receptor agonists provides durable long-term weight reduction, maintaining a 15% loss after 2 years in STEP 5 and holding a 10% loss steady for up to four years in SELECT [S1][S3]. However, stopping medication triggers physiological shifts that promote weight regain [S4][S5][S6]. In the STEP 1 extension trial, participants regained roughly two-thirds of their lost weight within one year of semaglutide withdrawal, while cardiometabolic improvements tracked back toward baseline across multiple trials [S7][S9].\n\n## Multi-Year Weight Maintenance Efficacy\n\nContinuous administration of GLP-1 receptor agonists yields sustained weight loss for up to four years [S1][S3]. In the STEP 5 trial, semaglutide users maintained a 15% weight loss after 2 years of continuous treatment [S1]. Extended data from the SELECT trial demonstrated that an average weight loss of about 10 percent held steady for four years without requiring rising doses [S3].\n\n## Physiological Mechanisms Upon Discontinuation\n\nWhen GLP-1 treatment is discontinued, several physiological mechanisms, including hormonal shifts and changes in calorie burn, promote weight rebound [S4][S5]. Gastric transit returns to baseline within 1–2 weeks post-cessation, removing a key mechanical satiety driver [S6]. Hormonally, ghrelin rebounds while leptin sensitivity remains blunted, resulting in stronger hunger signals and quieter fullness cues [S4]. Furthermore, lean muscle tissue lost during treatment lowers resting calorie burn, making fat regain more likely after stopping [S5].\n\n## Weight Regain and Cardiometabolic Reversal\n\nWithdrawal studies demonstrate substantial weight regain and physiological reversal following treatment cessation [S7][S8][S9].\n\n- **STEP 1 Extension:** One year after semaglutide withdrawal, participants regained about two-thirds of prior weight loss, moving from a 17.3% peak loss to roughly 5.6% net loss [S7].\n- **SURMOUNT-4 Trial:** Switching from tirzepatide to placebo produced a mean 14.0% weight regain in a year, whereas continuous treatment yielded a further 5.5% loss [S2][S8].\n- **Cardiometabolic Reversal:** Key clinical markers—including blood pressure, lipids, HbA1c, and C-reactive protein (CRP)—tracked weight back toward baseline after withdrawal across trials [S9].\n\n## Limitations and open questions\n\n The evidence does not address whether gradual dose tapering or lifestyle interventions can effectively mitigate post-discontinuation metabolic shifts, ghrelin rebound, or lean muscle loss.\n",
+   "word_count": 355,
+   "edits_applied": 9,
+   "revisions": [
+    {
+     "loop": 1,
+     "edit_id": "E1",
+     "before": "Continuous treatment with GLP-1 receptor agonists provides durable long-term weight reduction, maintaining losses between 10% and 15% for up to four years [S1][S3].",
+     "after": "Continuous treatment with GLP-1 receptor agonists provides durable long-term weight reduction, maintaining a 15% loss after 2 years in STEP 5 and holding a 10% loss steady for up to four years in SELECT [S1][S3].",
+     "claim_ids": [
+      "C2"
+     ]
+    },
+    {
+     "loop": 1,
+     "edit_id": "E2",
+     "before": "However, stopping medication triggers physiological shifts and rapid weight regain [S4][S5][S6].",
+     "after": "However, stopping medication triggers physiological shifts that promote weight regain [S4][S5][S6].",
+     "claim_ids": [
+      "C4"
+     ]
+    },
+    {
+     "loop": 1,
+     "edit_id": "E3",
+     "before": "Clinical trials show patients typically regain roughly two-thirds of their lost weight within one year of withdrawal, accompanied by a reversal of cardiometabolic improvements [S7][S8][S9].",
+     "after": "In the STEP 1 extension trial, participants regained roughly two-thirds of their lost weight within one year of semaglutide withdrawal, while cardiometabolic improvements tracked back toward baseline across multiple trials [S7][S9].",
+     "claim_ids": [
+      "C5"
+     ]
+    },
+    {
+     "loop": 1,
+     "edit_id": "E4",
+     "before": "Continuous administration of GLP-1 receptor agonists yields sustained weight loss over extended periods.",
+     "after": "Continuous administration of GLP-1 receptor agonists yields sustained weight loss for up to four years [S1][S3].",
+     "claim_ids": [
+      "C7"
+     ]
+    },
+    {
+     "loop": 1,
+     "edit_id": "E5",
+     "before": "When GLP-1 treatment is discontinued, several physiological mechanisms promote weight rebound.",
+     "after": "When GLP-1 treatment is discontinued, several physiological mechanisms, including hormonal shifts and changes in calorie burn, promote weight rebound [S4][S5].",
+     "claim_ids": [
+      "C10"
+     ]
+    },
+    {
+     "loop": 1,
+     "edit_id": "E6",
+     "before": "Gastric transit returns to baseline within 1–2 weeks post-cessation, removing a primary mechanical satiety driver [S6].",
+     "after": "Gastric transit returns to baseline within 1–2 weeks post-cessation, removing a key mechanical satiety driver [S6].",
+     "claim_ids": [
+      "C12"
+     ]
+    },
+    {
+     "loop": 1,
+     "edit_id": "E7",
+     "before": "Withdrawal studies demonstrate substantial weight regain and physiological reversal following treatment cessation.",
+     "after": "Withdrawal studies demonstrate substantial weight regain and physiological reversal following treatment cessation [S7][S8][S9].",
+     "claim_ids": [
+      "C17",
+      "C18"
+     ]
+    },
+    {
+     "loop": 1,
+     "edit_id": "E8",
+     "before": "**SURMOUNT-4 Trial:** Switching from tirzepatide to placebo produced a mean 14.0% weight regain over one year, whereas continuous treatment yielded a further 5.5% loss [S8].",
+     "after": "**SURMOUNT-4 Trial:** Switching from tirzepatide to placebo produced a mean 14.0% weight regain in a year, whereas continuous treatment yielded a further 5.5% loss [S2][S8].",
+     "claim_ids": [
+      "C21",
+      "C22"
+     ]
+    },
+    {
+     "loop": 1,
+     "edit_id": "E9",
+     "before": "Existing trial data focus heavily on abrupt drug withdrawal or continuous usage.",
+     "after": "",
+     "claim_ids": [
+      "C24"
+     ]
+    }
+   ]
+  },
+  {
+   "seq": 91,
+   "elapsed_ms": 135556,
+   "type": "phase_change",
+   "phase": "audit",
+   "loop": 1,
+   "message": "Extracting atomic claims and checking each citation against its verbatim snippet"
+  },
+  {
+   "seq": 92,
+   "elapsed_ms": 173063,
+   "type": "budget_update",
+   "spent_usd": 0.120026,
+   "budget_usd": 0.3,
+   "total_tokens": 67787,
+   "input_tokens": 51276,
+   "output_tokens": 16511,
+   "last_node": "auditor",
+   "last_model": "gemini-3.6-flash",
+   "last_cost_usd": 0.004024,
+   "fallback": false
+  },
+  {
+   "seq": 93,
+   "elapsed_ms": 173063,
+   "type": "claims_extracted",
+   "loop": 1,
+   "total": 25,
+   "reused": 9
+  },
+  {
+   "seq": 94,
+   "elapsed_ms": 296118,
+   "type": "budget_update",
+   "spent_usd": 0.152624,
+   "budget_usd": 0.3,
+   "total_tokens": 78215,
+   "input_tokens": 53445,
+   "output_tokens": 24770,
+   "last_node": "auditor",
+   "last_model": "gemini-3.6-flash",
+   "last_cost_usd": 0.032598,
+   "fallback": true
+  },
+  {
+   "seq": 95,
+   "elapsed_ms": 296118,
+   "type": "budget_update",
+   "spent_usd": 0.168771,
+   "budget_usd": 0.3,
+   "total_tokens": 83977,
+   "input_tokens": 55265,
+   "output_tokens": 28712,
+   "last_node": "auditor",
+   "last_model": "gemini-3.6-flash",
+   "last_cost_usd": 0.016147,
+   "fallback": true
+  },
+  {
+   "seq": 96,
+   "elapsed_ms": 296118,
+   "type": "audit_verdict",
+   "loop": 1,
+   "claim_id": "C25",
+   "claim_text": "Continuous treatment with GLP-1 receptor agonists provides durable long-term weight reduction.",
+   "anchor": "Continuous treatment with GLP-1 receptor agonists provides durable long-term weight reduction, maintaining a 15% loss after 2 years in STEP 5 and holding a 10% loss steady for up to four years in SELECT [S1][S3].",
+   "cited_source_ids": [
+    "S1",
+    "S3"
+   ],
+   "verdict": "supported",
+   "status": "verified",
+   "reasoning": "Snippet S3 explicitly confirms that continuous GLP-1 treatment in the SELECT trial maintains weight loss for four years.",
+   "supporting_quote": "The longest randomized weight-management data, from the SELECT trial, show average weight loss of about 10 percent holding steady for four years without rising doses.",
+   "supporting_source_id": "S3",
+   "suggested_source_id": null,
+   "reused": false
+  },
+  {
+   "seq": 97,
+   "elapsed_ms": 296118,
+   "type": "audit_verdict",
+   "loop": 1,
+   "claim_id": "C26",
+   "claim_text": "Continuous treatment with GLP-1 receptor agonists maintains a 15% weight loss after 2 years in STEP 5.",
+   "anchor": "Continuous treatment with GLP-1 receptor agonists provides durable long-term weight reduction, maintaining a 15% loss after 2 years in STEP 5 and holding a 10% loss steady for up to four years in SELECT [S1][S3].",
+   "cited_source_ids": [
+    "S1",
+    "S3"
+   ],
+   "verdict": "supported",
+   "status": "verified",
+   "reasoning": "Snippet S1 explicitly confirms 15% weight loss maintenance after 2 years of continuous semaglutide treatment in STEP 5.",
+   "supporting_quote": "STEP 5 Trial: Semaglutide users maintained 15% weight loss after 2 years of continuous treatment",
+   "supporting_source_id": "S1",
+   "suggested_source_id": null,
+   "reused": false
+  },
+  {
+   "seq": 98,
+   "elapsed_ms": 296119,
+   "type": "audit_verdict",
+   "loop": 1,
+   "claim_id": "C27",
+   "claim_text": "Continuous treatment with GLP-1 receptor agonists holds a 10% weight loss steady for up to four years in SELECT.",
+   "anchor": "Continuous treatment with GLP-1 receptor agonists provides durable long-term weight reduction, maintaining a 15% loss after 2 years in STEP 5 and holding a 10% loss steady for up to four years in SELECT [S1][S3].",
+   "cited_source_ids": [
+    "S1",
+    "S3"
+   ],
+   "verdict": "partially_supported",
+   "status": "needs_check",
+   "reasoning": "Snippet S3 states weight loss held steady for four years, whereas the claim alters this duration qualifier to 'up to four years'.",
+   "supporting_quote": "The longest randomized weight-management data, from the SELECT trial, show average weight loss of about 10 percent holding steady for four years without rising doses.",
+   "supporting_source_id": "S3",
+   "suggested_source_id": null,
+   "reused": false
+  },
+  {
+   "seq": 99,
+   "elapsed_ms": 296119,
+   "type": "audit_verdict",
+   "loop": 1,
+   "claim_id": "C28",
+   "claim_text": "Stopping GLP-1 receptor agonist medication triggers physiological shifts that promote weight regain.",
+   "anchor": "However, stopping medication triggers physiological shifts that promote weight regain [S4][S5][S6].",
+   "cited_source_ids": [
+    "S4",
+    "S5",
+    "S6"
+   ],
+   "verdict": "supported",
+   "status": "verified",
+   "reasoning": "The cited sources detailed physiological changes upon GLP-1 discontinuation such as ghrelin rebound, lowered resting calorie burn, and altered gastric transit that promote weight regain.",
+   "supporting_quote": "When GLP-1 medications are discontinued, ghrelin (the hunger hormone) rebounds while leptin sensitivity remains blunted, creating a state in which hunger signals are louder and fullness signals are quieter.",
+   "supporting_source_id": "S4",
+   "suggested_source_id": null,
+   "reused": false
+  },
+  {
+   "seq": 100,
+   "elapsed_ms": 296119,
+   "type": "audit_verdict",
+   "loop": 1,
+   "claim_id": "C29",
+   "claim_text": "In the STEP 1 extension trial, participants regained roughly two-thirds of their lost weight within one year of semaglutide withdrawal.",
+   "anchor": "In the STEP 1 extension trial, participants regained roughly two-thirds of their lost weight within one year of semaglutide withdrawal, while cardiometabolic improvements tracked back toward baseline across multiple trials [S7][S9].",
+   "cited_source_ids": [
+    "S7",
+    "S9"
+   ],
+   "verdict": "misattributed",
+   "status": "needs_check",
+   "reasoning": "Cited snippet S7 says 'one year after', whereas uncited snippet S2 explicitly contains 'within a year of stopping semaglutide'.",
+   "supporting_quote": "",
+   "supporting_source_id": null,
+   "suggested_source_id": "S2",
+   "reused": false
+  },
+  {
+   "seq": 101,
+   "elapsed_ms": 296119,
+   "type": "audit_verdict",
+   "loop": 1,
+   "claim_id": "C30",
+   "claim_text": "Cardiometabolic improvements tracked back toward baseline across multiple trials following semaglutide withdrawal.",
+   "anchor": "In the STEP 1 extension trial, participants regained roughly two-thirds of their lost weight within one year of semaglutide withdrawal, while cardiometabolic improvements tracked back toward baseline across multiple trials [S7][S9].",
+   "cited_source_ids": [
+    "S7",
+    "S9"
+   ],
+   "verdict": "partially_supported",
+   "status": "needs_check",
+   "reasoning": "Snippet S9 mentions withdrawal across all three trials (which includes non-semaglutide trials like SURMOUNT-4), whereas the claim restricts the context to semaglutide withdrawal.",
+   "supporting_quote": "Cardiometabolic markers (blood pressure, lipids, HbA1c, CRP) tracked weight back toward baseline after withdrawal in all three trials.",
+   "supporting_source_id": "S9",
+   "suggested_source_id": null,
+   "reused": false
+  },
+  {
+   "seq": 102,
+   "elapsed_ms": 296119,
+   "type": "audit_verdict",
+   "loop": 1,
+   "claim_id": "C31",
+   "claim_text": "Continuous administration of GLP-1 receptor agonists yields sustained weight loss for up to four years.",
+   "anchor": "Continuous administration of GLP-1 receptor agonists yields sustained weight loss for up to four years [S1][S3].",
+   "cited_source_ids": [
+    "S1",
+    "S3"
+   ],
+   "verdict": "partially_supported",
+   "status": "needs_check",
+   "reasoning": "Snippet S3 states weight loss held steady for four years, whereas the claim introduces the qualifier 'up to four years'.",
+   "supporting_quote": "The longest randomized weight-management data, from the SELECT trial, show average weight loss of about 10 percent holding steady for four years without rising doses.",
+   "supporting_source_id": "S3",
+   "suggested_source_id": null,
+   "reused": false
+  },
+  {
+   "seq": 103,
+   "elapsed_ms": 296119,
+   "type": "audit_verdict",
+   "loop": 1,
+   "claim_id": "C8",
+   "claim_text": "In the STEP 5 trial, semaglutide users maintained a 15% weight loss after 2 years of continuous treatment.",
+   "anchor": "In the STEP 5 trial, semaglutide users maintained a 15% weight loss after 2 years of continuous treatment [S1].",
+   "cited_source_ids": [
+    "S1"
+   ],
+   "verdict": "supported",
+   "status": "verified",
+   "reasoning": "S1 explicitly states that STEP 5 trial semaglutide users maintained 15% weight loss after 2 years of continuous treatment.",
+   "supporting_quote": "STEP 5 Trial: Semaglutide users maintained 15% weight loss after 2 years of continuous treatment",
+   "supporting_source_id": "S1",
+   "suggested_source_id": null,
+   "reused": true
+  },
+  {
+   "seq": 104,
+   "elapsed_ms": 296119,
+   "type": "audit_verdict",
+   "loop": 1,
+   "claim_id": "C9",
+   "claim_text": "Extended data from the SELECT trial demonstrated that an average weight loss of about 10 percent held steady for four years without requiring rising doses.",
+   "anchor": "Extended data from the SELECT trial demonstrated that an average weight loss of about 10 percent held steady for four years without requiring rising doses [S3].",
+   "cited_source_ids": [
+    "S3"
+   ],
+   "verdict": "supported",
+   "status": "verified",
+   "reasoning": "S3 explicitly states that data from the SELECT trial show average weight loss of about 10 percent holding steady for four years without rising doses.",
+   "supporting_quote": "from the SELECT trial, show average weight loss of about 10 percent holding steady for four years without rising doses.",
+   "supporting_source_id": "S3",
+   "suggested_source_id": null,
+   "reused": true
+  },
+  {
+   "seq": 105,
+   "elapsed_ms": 296119,
+   "type": "audit_verdict",
+   "loop": 1,
+   "claim_id": "C32",
+   "claim_text": "When GLP-1 treatment is discontinued, several physiological mechanisms promote weight rebound.",
+   "anchor": "When GLP-1 treatment is discontinued, several physiological mechanisms, including hormonal shifts and changes in calorie burn, promote weight rebound [S4][S5].",
+   "cited_source_ids": [
+    "S4",
+    "S5"
+   ],
+   "verdict": "supported",
+   "status": "verified",
+   "reasoning": "Cited sources S4 and S5 describe multiple physiological mechanisms triggered by discontinuation that promote weight rebound.",
+   "supporting_quote": "When GLP-1 medications are discontinued, ghrelin (the hunger hormone) rebounds while leptin sensitivity remains blunted, creating a state in which hunger signals are louder and fullness signals are quieter.",
+   "supporting_source_id": "S4",
+   "suggested_source_id": null,
+   "reused": false
+  },
+  {
+   "seq": 106,
+   "elapsed_ms": 296119,
+   "type": "audit_verdict",
+   "loop": 1,
+   "claim_id": "C33",
+   "claim_text": "Physiological mechanisms that promote weight rebound following GLP-1 treatment discontinuation include hormonal shifts.",
+   "anchor": "When GLP-1 treatment is discontinued, several physiological mechanisms, including hormonal shifts and changes in calorie burn, promote weight rebound [S4][S5].",
+   "cited_source_ids": [
+    "S4",
+    "S5"
+   ],
+   "verdict": "supported",
+   "status": "verified",
+   "reasoning": "Snippet S4 explicitly identifies hormonal shifts involving ghrelin rebound and blunted leptin sensitivity after discontinuation.",
+   "supporting_quote": "When GLP-1 medications are discontinued, ghrelin (the hunger hormone) rebounds while leptin sensitivity remains blunted, creating a state in which hunger signals are louder and fullness signals are quieter.",
+   "supporting_source_id": "S4",
+   "suggested_source_id": null,
+   "reused": false
+  },
+  {
+   "seq": 107,
+   "elapsed_ms": 296119,
+   "type": "audit_verdict",
+   "loop": 1,
+   "claim_id": "C34",
+   "claim_text": "Physiological mechanisms that promote weight rebound following GLP-1 treatment discontinuation include changes in calorie burn.",
+   "anchor": "When GLP-1 treatment is discontinued, several physiological mechanisms, including hormonal shifts and changes in calorie burn, promote weight rebound [S4][S5].",
+   "cited_source_ids": [
+    "S4",
+    "S5"
+   ],
+   "verdict": "supported",
+   "status": "verified",
+   "reasoning": "Snippet S5 explicitly states that loss of lean muscle tissue lowers resting calorie burn and promotes fat regain post-discontinuation.",
+   "supporting_quote": "A meaningful share of weight lost on GLP-1 medications can come from lean muscle tissue, lowering resting calorie burn and making fat regain more likely after stopping.",
+   "supporting_source_id": "S5",
+   "suggested_source_id": null,
+   "reused": false
+  },
+  {
+   "seq": 108,
+   "elapsed_ms": 296119,
+   "type": "audit_verdict",
+   "loop": 1,
+   "claim_id": "C35",
+   "claim_text": "Gastric transit returns to baseline within 1–2 weeks post-cessation of GLP-1 treatment.",
+   "anchor": "Gastric transit returns to baseline within 1–2 weeks post-cessation, removing a key mechanical satiety driver [S6].",
+   "cited_source_ids": [
+    "S6"
+   ],
+   "verdict": "supported",
+   "status": "verified",
+   "reasoning": "Snippet S6 explicitly confirms that gastric transit returns to baseline within 1–2 weeks upon GLP-1 discontinuation.",
+   "supporting_quote": "Upon discontinuation, gastric transit returns to baseline within 1–2 weeks, removing a key mechanical satiety driver.",
+   "supporting_source_id": "S6",
+   "suggested_source_id": null,
+   "reused": false
+  },
+  {
+   "seq": 109,
+   "elapsed_ms": 296119,
+   "type": "audit_verdict",
+   "loop": 1,
+   "claim_id": "C36",
+   "claim_text": "Gastric transit is a key mechanical satiety driver.",
+   "anchor": "Gastric transit returns to baseline within 1–2 weeks post-cessation, removing a key mechanical satiety driver [S6].",
+   "cited_source_ids": [
+    "S6"
+   ],
+   "verdict": "partially_supported",
+   "status": "needs_check",
+   "reasoning": "Snippet S6 notes that the return of gastric transit to baseline removes a satiety driver, implying that delayed transit was the driver rather than transit itself.",
+   "supporting_quote": "Upon discontinuation, gastric transit returns to baseline within 1–2 weeks, removing a key mechanical satiety driver.",
+   "supporting_source_id": "S6",
+   "suggested_source_id": null,
+   "reused": false
+  },
+  {
+   "seq": 110,
+   "elapsed_ms": 296119,
+   "type": "audit_verdict",
+   "loop": 1,
+   "claim_id": "C13",
+   "claim_text": "Hormonally, after GLP-1 treatment cessation, ghrelin rebounds while leptin sensitivity remains blunted.",
+   "anchor": "Hormonally, ghrelin rebounds while leptin sensitivity remains blunted, resulting in stronger hunger signals and quieter fullness cues [S4].",
+   "cited_source_ids": [
+    "S4"
+   ],
+   "verdict": "supported",
+   "status": "verified",
+   "reasoning": "S4 explicitly states that upon discontinuing GLP-1 medications, ghrelin rebounds while leptin sensitivity remains blunted.",
+   "supporting_quote": "When GLP-1 medications are discontinued, ghrelin (the hunger hormone) rebounds while leptin sensitivity remains blunted",
+   "supporting_source_id": "S4",
+   "suggested_source_id": null,
+   "reused": true
+  },
+  {
+   "seq": 111,
+   "elapsed_ms": 296119,
+   "type": "audit_verdict",
+   "loop": 1,
+   "claim_id": "C14",
+   "claim_text": "Hormonal shifts post-GLP-1 cessation result in stronger hunger signals and quieter fullness cues.",
+   "anchor": "Hormonally, ghrelin rebounds while leptin sensitivity remains blunted, resulting in stronger hunger signals and quieter fullness cues [S4].",
+   "cited_source_ids": [
+    "S4"
+   ],
+   "verdict": "supported",
+   "status": "verified",
+   "reasoning": "S4 explicitly supports that post-GLP-1 cessation hormonal shifts create a state where hunger signals are louder and fullness signals are quieter.",
+   "supporting_quote": "creating a state in which hunger signals are louder and fullness signals are quieter.",
+   "supporting_source_id": "S4",
+   "suggested_source_id": null,
+   "reused": true
+  },
+  {
+   "seq": 112,
+   "elapsed_ms": 296119,
+   "type": "audit_verdict",
+   "loop": 1,
+   "claim_id": "C15",
+   "claim_text": "Lean muscle tissue lost during GLP-1 treatment lowers resting calorie burn.",
+   "anchor": "Furthermore, lean muscle tissue lost during treatment lowers resting calorie burn, making fat regain more likely after stopping [S5].",
+   "cited_source_ids": [
+    "S5"
+   ],
+   "verdict": "supported",
+   "status": "verified",
+   "reasoning": "Snippet S5 directly states that weight lost from lean muscle tissue lowers resting calorie burn.",
+   "supporting_quote": "A meaningful share of weight lost on GLP-1 medications can come from lean muscle tissue, lowering resting calorie burn",
+   "supporting_source_id": "S5",
+   "suggested_source_id": null,
+   "reused": true
+  },
+  {
+   "seq": 113,
+   "elapsed_ms": 296119,
+   "type": "audit_verdict",
+   "loop": 1,
+   "claim_id": "C16",
+   "claim_text": "Lowered resting calorie burn from lean muscle tissue lost during GLP-1 treatment makes fat regain more likely after stopping.",
+   "anchor": "Furthermore, lean muscle tissue lost during treatment lowers resting calorie burn, making fat regain more likely after stopping [S5].",
+   "cited_source_ids": [
+    "S5"
+   ],
+   "verdict": "supported",
+   "status": "verified",
+   "reasoning": "Snippet S5 directly states that lowering resting calorie burn makes fat regain more likely after stopping.",
+   "supporting_quote": "lowering resting calorie burn and making fat regain more likely after stopping.",
+   "supporting_source_id": "S5",
+   "suggested_source_id": null,
+   "reused": true
+  },
+  {
+   "seq": 114,
+   "elapsed_ms": 296119,
+   "type": "audit_verdict",
+   "loop": 1,
+   "claim_id": "C37",
+   "claim_text": "Withdrawal studies demonstrate substantial weight regain following GLP-1 treatment cessation.",
+   "anchor": "Withdrawal studies demonstrate substantial weight regain and physiological reversal following treatment cessation [S7][S8][S9].",
+   "cited_source_ids": [
+    "S7",
+    "S8",
+    "S9"
+   ],
+   "verdict": "supported",
+   "status": "verified",
+   "reasoning": "Snippet S7 explicitly confirms substantial weight regain after GLP-1 (semaglutide) withdrawal, showing participants regained about two-thirds of prior weight loss within a year.",
+   "supporting_quote": "participants regained about two-thirds of prior weight loss one year after semaglutide withdrawal",
+   "supporting_source_id": "S7",
+   "suggested_source_id": null,
+   "reused": false
+  },
+  {
+   "seq": 115,
+   "elapsed_ms": 296119,
+   "type": "audit_verdict",
+   "loop": 1,
+   "claim_id": "C38",
+   "claim_text": "Withdrawal studies demonstrate physiological reversal following GLP-1 treatment cessation.",
+   "anchor": "Withdrawal studies demonstrate substantial weight regain and physiological reversal following treatment cessation [S7][S8][S9].",
+   "cited_source_ids": [
+    "S7",
+    "S8",
+    "S9"
+   ],
+   "verdict": "partially_supported",
+   "status": "needs_check",
+   "reasoning": "Snippet S9 states that cardiometabolic markers tracked back toward baseline after withdrawal, but does not use the broader term 'physiological reversal'.",
+   "supporting_quote": "Cardiometabolic markers (blood pressure, lipids, HbA1c, CRP) tracked weight back toward baseline after withdrawal in all three trials.",
+   "supporting_source_id": "S9",
+   "suggested_source_id": null,
+   "reused": false
+  },
+  {
+   "seq": 116,
+   "elapsed_ms": 296119,
+   "type": "audit_verdict",
+   "loop": 1,
+   "claim_id": "C19",
+   "claim_text": "In the STEP 1 Extension, one year after semaglutide withdrawal, participants regained about two-thirds of prior weight loss.",
+   "anchor": "**STEP 1 Extension:** One year after semaglutide withdrawal, participants regained about two-thirds of prior weight loss, moving from a 17.3% peak loss to roughly 5.6% net loss [S7].",
+   "cited_source_ids": [
+    "S7"
+   ],
+   "verdict": "supported",
+   "status": "verified",
+   "reasoning": "Snippet S7 explicitly states that STEP 1 extension participants regained about two-thirds of prior weight loss one year after semaglutide withdrawal.",
+   "supporting_quote": "In the STEP 1 extension (Wilding 2022), participants regained about two-thirds of prior weight loss one year after semaglutide withdrawal",
+   "supporting_source_id": "S7",
+   "suggested_source_id": null,
+   "reused": true
+  },
+  {
+   "seq": 117,
+   "elapsed_ms": 296119,
+   "type": "audit_verdict",
+   "loop": 1,
+   "claim_id": "C20",
+   "claim_text": "In the STEP 1 Extension, participants moved from a 17.3% peak weight loss to roughly 5.6% net loss one year after semaglutide withdrawal.",
+   "anchor": "**STEP 1 Extension:** One year after semaglutide withdrawal, participants regained about two-thirds of prior weight loss, moving from a 17.3% peak loss to roughly 5.6% net loss [S7].",
+   "cited_source_ids": [
+    "S7"
+   ],
+   "verdict": "supported",
+   "status": "verified",
+   "reasoning": "Snippet S7 explicitly states that participants moved from a 17.3% peak loss back to roughly 5.6% net weight loss one year after withdrawal.",
+   "supporting_quote": "from a 17.3% peak loss back to roughly 5.6% net.",
+   "supporting_source_id": "S7",
+   "suggested_source_id": null,
+   "reused": true
+  },
+  {
+   "seq": 118,
+   "elapsed_ms": 296119,
+   "type": "audit_verdict",
+   "loop": 1,
+   "claim_id": "C39",
+   "claim_text": "In the SURMOUNT-4 Trial, switching from tirzepatide to placebo produced a mean 14.0% weight regain in a year.",
+   "anchor": "**SURMOUNT-4 Trial:** Switching from tirzepatide to placebo produced a mean 14.0% weight regain in a year, whereas continuous treatment yielded a further 5.5% loss [S2][S8].",
+   "cited_source_ids": [
+    "S2",
+    "S8"
+   ],
+   "verdict": "supported",
+   "status": "verified",
+   "reasoning": "Snippet S8 states a placebo switch in SURMOUNT-4 produced a mean 14.0% weight regain, and cited snippet S2 confirms this occurred in a year.",
+   "supporting_quote": "In SURMOUNT-4 (Aronne 2024), a placebo switch after tirzepatide produced a mean 14.0% weight regain",
+   "supporting_source_id": "S8",
+   "suggested_source_id": null,
+   "reused": false
+  },
+  {
+   "seq": 119,
+   "elapsed_ms": 296119,
+   "type": "audit_verdict",
+   "loop": 1,
+   "claim_id": "C40",
+   "claim_text": "In the SURMOUNT-4 Trial, continuous tirzepatide treatment yielded a further 5.5% weight loss over a year.",
+   "anchor": "**SURMOUNT-4 Trial:** Switching from tirzepatide to placebo produced a mean 14.0% weight regain in a year, whereas continuous treatment yielded a further 5.5% loss [S2][S8].",
+   "cited_source_ids": [
+    "S2",
+    "S8"
+   ],
+   "verdict": "partially_supported",
+   "status": "needs_check",
+   "reasoning": "Snippet S8 confirms a further 5.5% weight loss on continued tirzepatide treatment in SURMOUNT-4, but neither cited snippet specifies the 'over a year' duration for this continued treatment group.",
+   "supporting_quote": "versus a further 5.5% loss on continued treatment",
+   "supporting_source_id": "S8",
+   "suggested_source_id": null,
+   "reused": false
+  },
+  {
+   "seq": 120,
+   "elapsed_ms": 296120,
+   "type": "audit_verdict",
+   "loop": 1,
+   "claim_id": "C23",
+   "claim_text": "Across trials, key clinical markers including blood pressure, lipids, HbA1c, and C-reactive protein (CRP) tracked weight back toward baseline after withdrawal.",
+   "anchor": "**Cardiometabolic Reversal:** Key clinical markers—including blood pressure, lipids, HbA1c, and C-reactive protein (CRP)—tracked weight back toward baseline after withdrawal across trials [S9].",
+   "cited_source_ids": [
+    "S9"
+   ],
+   "verdict": "supported",
+   "status": "verified",
+   "reasoning": "Snippet S9 explicitly states that cardiometabolic markers including blood pressure, lipids, HbA1c, and CRP tracked weight back toward baseline after withdrawal across trials.",
+   "supporting_quote": "Cardiometabolic markers (blood pressure, lipids, HbA1c, CRP) tracked weight back toward baseline after withdrawal in all three trials.",
+   "supporting_source_id": "S9",
+   "suggested_source_id": null,
+   "reused": true
+  },
+  {
+   "seq": 121,
+   "elapsed_ms": 296120,
+   "type": "audit_summary",
+   "loop": 1,
+   "total": 25,
+   "verified": 18,
+   "needs_check": 7,
+   "conflicting": 0,
+   "decision": "remediate",
+   "reason": "7 of 25 claims flagged; re-researching them."
+  },
+  {
+   "seq": 122,
+   "elapsed_ms": 296126,
+   "type": "phase_change",
+   "phase": "remediation",
+   "loop": 2,
+   "message": "Re-researching 2 flagged claim(s) only"
+  },
+  {
+   "seq": 123,
+   "elapsed_ms": 384007,
+   "type": "budget_update",
+   "spent_usd": 0.169347,
+   "budget_usd": 0.3,
+   "total_tokens": 84364,
+   "input_tokens": 55557,
+   "output_tokens": 28807,
+   "last_node": "supervisor",
+   "last_model": "gemini-3.6-flash",
+   "last_cost_usd": 0.000575,
+   "fallback": true
+  },
+  {
+   "seq": 124,
+   "elapsed_ms": 384007,
+   "type": "remediation_planned",
+   "loop": 2,
+   "targets": [
+    {
+     "claim_id": "C29",
+     "claim_text": "In the STEP 1 extension trial, participants regained roughly two-thirds of their lost weight within one year of semaglutide withdrawal.",
+     "verdict": "misattributed",
+     "search_query": "STEP 1 trial off treatment extension weight regain semaglutide 1 year"
+    },
+    {
+     "claim_id": "C27",
+     "claim_text": "Continuous treatment with GLP-1 receptor agonists holds a 10% weight loss steady for up to four years in SELECT.",
+     "verdict": "partially_supported",
+     "search_query": "SELECT trial semaglutide long term weight loss duration four years"
+    }
+   ]
+  },
+  {
+   "seq": 125,
+   "elapsed_ms": 384010,
+   "type": "worker_started",
+   "worker_id": "L2-R1",
+   "kind": "remediation",
+   "loop": 2,
+   "sub_question_id": "Q3",
+   "question": "In the STEP 1 extension trial, participants regained roughly two-thirds of their lost weight within one year of semaglutide withdrawal.",
+   "queries": [
+    "STEP 1 trial off treatment extension weight regain semaglutide 1 year"
+   ],
+   "target_claim_ids": [
+    "C29"
+   ]
+  },
+  {
+   "seq": 126,
+   "elapsed_ms": 384011,
+   "type": "worker_started",
+   "worker_id": "L2-R2",
+   "kind": "remediation",
+   "loop": 2,
+   "sub_question_id": "Q1",
+   "question": "Continuous treatment with GLP-1 receptor agonists holds a 10% weight loss steady for up to four years in SELECT.",
+   "queries": [
+    "SELECT trial semaglutide long term weight loss duration four years"
+   ],
+   "target_claim_ids": [
+    "C27"
+   ]
+  },
+  {
+   "seq": 127,
+   "elapsed_ms": 384940,
+   "type": "budget_update",
+   "spent_usd": 0.177347,
+   "budget_usd": 0.3,
+   "total_tokens": 84364,
+   "input_tokens": 55557,
+   "output_tokens": 28807,
+   "last_node": "researcher_worker",
+   "last_model": "tavily:basic",
+   "last_cost_usd": 0.008,
+   "fallback": false
+  },
+  {
+   "seq": 128,
+   "elapsed_ms": 384940,
+   "type": "source_found",
+   "worker_id": "L2-R2",
+   "query": "SELECT trial semaglutide long term weight loss duration four years",
+   "url": "https://www.epocrates.com/online/article/select-trial-new-data-shows-semaglutide-weight-loss-sustained-up-to-four",
+   "title": "SELECT trial: New data shows semaglutide weight loss sustained up to four years | epocrates",
+   "preview": "Nat Med\nSELECT trial: New data shows semaglutide weight loss sustained up to four years\ncard-image\nSemaglutide leads to clinically significant weight loss that's sustained for up to four years, according to data…"
+  },
+  {
+   "seq": 129,
+   "elapsed_ms": 384940,
+   "type": "source_found",
+   "worker_id": "L2-R2",
+   "query": "SELECT trial semaglutide long term weight loss duration four years",
+   "url": "https://www.incarenow.com/how-to-manage-semaglutides-long-term-effects-safely",
+   "title": "How to Manage Semaglutide's Long Term Effects Safely | InCare",
+   "preview": "The SELECT trial found that weight loss remained steady for up to four years in adults with obesity who did not have diabetes.\n A large meta-analysis found an average 12.1% body weight reduction long term, with about…"
+  },
+  {
+   "seq": 130,
+   "elapsed_ms": 384940,
+   "type": "source_found",
+   "worker_id": "L2-R2",
+   "query": "SELECT trial semaglutide long term weight loss duration four years",
+   "url": "https://www.medchemexpress.com/at/de/publications/38740993.html",
+   "title": "Long-term weight loss effects of semaglutide in obesity without diabetes in the SELECT trial PMID: 38740993 | MedChemExpress",
+   "preview": "In patients treated with semaglutide, weight loss continued over 65 weeks and was sustained for up to 4 years. At 208 weeks, semaglutide was associated with mean reduction in weight (-10.2%), waist circumference (-7.7…"
+  },
+  {
+   "seq": 131,
+   "elapsed_ms": 384940,
+   "type": "source_found",
+   "worker_id": "L2-R2",
+   "query": "SELECT trial semaglutide long term weight loss duration four years",
+   "url": "https://research.rug.nl/en/publications/long-term-weight-loss-effects-of-semaglutide-in-obesity-without-d",
+   "title": "Long-term weight loss effects of semaglutide in obesity without diabetes in the SELECT trial - the University of Groningen research portal",
+   "preview": "In patients treated with semaglutide, weight loss continued over 65 weeks and was sustained for up to 4 years. At 208 weeks, semaglutide was associated with mean reduction in weight (-10.2%), waist circumference (-7.7…"
+  },
+  {
+   "seq": 132,
+   "elapsed_ms": 385010,
+   "type": "budget_update",
+   "spent_usd": 0.185347,
+   "budget_usd": 0.3,
+   "total_tokens": 84364,
+   "input_tokens": 55557,
+   "output_tokens": 28807,
+   "last_node": "researcher_worker",
+   "last_model": "tavily:basic",
+   "last_cost_usd": 0.008,
+   "fallback": false
+  },
+  {
+   "seq": 133,
+   "elapsed_ms": 385010,
+   "type": "source_found",
+   "worker_id": "L2-R1",
+   "query": "STEP 1 trial off treatment extension weight regain semaglutide 1 year",
+   "url": "https://formblends.com/articles/glp1-hub/ozempic-rebound-weight-regain",
+   "title": "Ozempic Rebound Weight Regain: What to Expect | FormBlends",
+   "preview": "See my options →\nKey Takeaway\nThe STEP 1 trial extension showed that participants regained about two-thirds of their lost weight within one year of stopping semaglutide."
+  },
+  {
+   "seq": 134,
+   "elapsed_ms": 385010,
+   "type": "source_found",
+   "worker_id": "L2-R1",
+   "query": "STEP 1 trial off treatment extension weight regain semaglutide 1 year",
+   "url": "https://rethinkpeptides.com/articles/semaglutide-weight-regain-what-the-studies-show-after-discontinuation",
+   "title": "Semaglutide Weight Regain After Stopping | RethinkPeptides",
+   "preview": "Semaglutide for Weight Loss\nTwo-Thirds Regained\nIn the STEP 1 trial extension, participants who stopped semaglutide 2.4 mg regained two-thirds of their prior weight loss within one year.\nWilding et al., Diabetes Obesity…"
+  },
+  {
+   "seq": 135,
+   "elapsed_ms": 385010,
+   "type": "source_found",
+   "worker_id": "L2-R1",
+   "query": "STEP 1 trial off treatment extension weight regain semaglutide 1 year",
+   "url": "https://rethinkpeptides.com/articles/what-happens-when-you-stop-taking-semaglutide",
+   "title": "What Happens When You Stop Taking Semaglutide? | RethinkPeptides",
+   "preview": "Semaglutide produces substantial weight loss when used consistently. The STEP 1 trial showed 14.9% average body weight reduction over 68 weeks.[\\[2\\]](#ref-2) But what happens when patients stop?"
+  },
+  {
+   "seq": 136,
+   "elapsed_ms": 385010,
+   "type": "source_found",
+   "worker_id": "L2-R1",
+   "query": "STEP 1 trial off treatment extension weight regain semaglutide 1 year",
+   "url": "https://utsouthwestern.elsevierpure.com/en/publications/weight-regain-and-cardiometabolic-effects-after-withdrawal-of-sem",
+   "title": "Weight regain and cardiometabolic effects after withdrawal of semaglutide: The STEP 1 trial extension - University of Texas Southwestern Medical Center",
+   "preview": "Cardiometabolic improvements seen from week 0 to week 68 with semaglutide reverted towards baseline at week 120 for most variables."
+  },
+  {
+   "seq": 137,
+   "elapsed_ms": 386562,
+   "type": "budget_update",
+   "spent_usd": 0.187907,
+   "budget_usd": 0.3,
+   "total_tokens": 90347,
+   "input_tokens": 61192,
+   "output_tokens": 29155,
+   "last_node": "researcher_worker",
+   "last_model": "gemini-3.5-flash-lite",
+   "last_cost_usd": 0.00256,
+   "fallback": false
+  },
+  {
+   "seq": 138,
+   "elapsed_ms": 386563,
+   "type": "worker_completed",
+   "worker_id": "L2-R2",
+   "status": "ok",
+   "findings": 3,
+   "hits_seen": 4,
+   "notes": "The SELECT trial demonstrated that continuous treatment with the GLP-1 receptor agonist semaglutide maintains approximately a 10.2% mean body weight reduction steady for up to four years (208 weeks) in non-diabetic adults with overweight or obesity [R1, R2, R3]. Participants also experienced significant reductions in waist circumference and waist-to-height ratio compared to the placebo group [R1, R3]. All sources consistently support the durability of these weight loss effects over the long-term trial period [R1, R2, R3].",
+   "error": null
+  },
+  {
+   "seq": 139,
+   "elapsed_ms": 387608,
+   "type": "budget_update",
+   "spent_usd": 0.191713,
+   "budget_usd": 0.3,
+   "total_tokens": 100152,
+   "input_tokens": 70604,
+   "output_tokens": 29548,
+   "last_node": "researcher_worker",
+   "last_model": "gemini-3.5-flash-lite",
+   "last_cost_usd": 0.003806,
+   "fallback": false
+  },
+  {
+   "seq": 140,
+   "elapsed_ms": 387608,
+   "type": "worker_completed",
+   "worker_id": "L2-R1",
+   "status": "ok",
+   "findings": 3,
+   "hits_seen": 4,
+   "notes": "Participants in the STEP 1 trial extension achieved a mean weight loss of 17.3% during the initial 68-week treatment period [R4]. Following the withdrawal of semaglutide and lifestyle intervention, participants regained an average of 11.6 percentage points, which represents roughly two-thirds of their prior weight loss [R4]. This left a net weight loss of 5.6% from baseline by week 120, alongside a reversal of cardiometabolic improvements toward baseline [R4].",
+   "error": null
+  },
+  {
+   "seq": 141,
+   "elapsed_ms": 387610,
+   "type": "evidence_registered",
+   "total": 18,
+   "added": [
+    {
+     "source_id": "S13",
+     "url": "https://www.epocrates.com/online/article/select-trial-new-data-shows-semaglutide-weight-loss-sustained-up-to-four",
+     "title": "SELECT trial: New data shows semaglutide weight loss sustained up to four years | epocrates",
+     "worker_id": "L2-R2",
+     "sub_question_id": "Q1",
+     "snippet": "According to this latest analysis, at four years, the percentage of weight loss was roughly sustained and stood at a mean reduction of 10.2%.",
+     "published_date": null,
+     "quote_verified": true
+    },
+    {
+     "source_id": "S14",
+     "url": "https://www.incarenow.com/how-to-manage-semaglutides-long-term-effects-safely",
+     "title": "How to Manage Semaglutide's Long Term Effects Safely | InCare",
+     "worker_id": "L2-R2",
+     "sub_question_id": "Q1",
+     "snippet": "The SELECT trial found that weight loss remained steady for up to four years in adults with obesity who did not have diabetes.",
+     "published_date": null,
+     "quote_verified": true
+    },
+    {
+     "source_id": "S15",
+     "url": "https://www.medchemexpress.com/at/de/publications/38740993.html",
+     "title": "Long-term weight loss effects of semaglutide in obesity without diabetes in the SELECT trial PMID: 38740993 | MedChemExpress",
+     "worker_id": "L2-R2",
+     "sub_question_id": "Q1",
+     "snippet": "At 208 weeks, semaglutide was associated with mean reduction in weight (-10.2%), waist circumference (-7.7 cm) and waist-to-height ratio (-6.9%) versus placebo (-1.5%, -1.3 cm and -1.0%, respectively; P < 0.0001 for all comparisons versus placebo).",
+     "published_date": null,
+     "quote_verified": true
+    },
+    {
+     "source_id": "S16",
+     "url": "https://utsouthwestern.elsevierpure.com/en/publications/weight-regain-and-cardiometabolic-effects-after-withdrawal-of-sem",
+     "title": "Weight regain and cardiometabolic effects after withdrawal of semaglutide: The STEP 1 trial extension - University of Texas Southwestern Medical Center",
+     "worker_id": "L2-R1",
+     "sub_question_id": "Q3",
+     "snippet": "From week 0 to week 68, mean weight loss was 17.3% (SD: 9.3%) with semaglutide and 2.0% (SD: 6.1%) with placebo.",
+     "published_date": null,
+     "quote_verified": true
+    },
+    {
+     "source_id": "S17",
+     "url": "https://utsouthwestern.elsevierpure.com/en/publications/weight-regain-and-cardiometabolic-effects-after-withdrawal-of-sem",
+     "title": "Weight regain and cardiometabolic effects after withdrawal of semaglutide: The STEP 1 trial extension - University of Texas Southwestern Medical Center",
+     "worker_id": "L2-R1",
+     "sub_question_id": "Q3",
+     "snippet": "Following treatment withdrawal, semaglutide and placebo participants regained 11.6 (SD: 7.7) and 1.9 (SD: 4.8) percentage points of lost weight, respectively, by week 120, resulting in net losses of 5.6% (SD: 8.9%) and 0.1% (SD: 5.8%), respectively, from week 0 to week 120.",
+     "published_date": null,
+     "quote_verified": true
+    },
+    {
+     "source_id": "S18",
+     "url": "https://utsouthwestern.elsevierpure.com/en/publications/weight-regain-and-cardiometabolic-effects-after-withdrawal-of-sem",
+     "title": "Weight regain and cardiometabolic effects after withdrawal of semaglutide: The STEP 1 trial extension - University of Texas Southwestern Medical Center",
+     "worker_id": "L2-R1",
+     "sub_question_id": "Q3",
+     "snippet": "One year after withdrawal of once-weekly subcutaneous semaglutide 2.4 mg and lifestyle intervention, participants regained two-thirds of their prior weight loss, with similar changes in cardiometabolic variables.",
+     "published_date": null,
+     "quote_verified": true
+    }
+   ]
+  },
+  {
+   "seq": 142,
+   "elapsed_ms": 387612,
+   "type": "phase_change",
+   "phase": "synthesis",
+   "loop": 2,
+   "message": "Revising 6 flagged sentence(s); the rest stays untouched"
+  },
+  {
+   "seq": 143,
+   "elapsed_ms": 433458,
+   "type": "budget_update",
+   "spent_usd": 0.195762,
+   "budget_usd": 0.3,
+   "total_tokens": 104066,
+   "input_tokens": 74147,
+   "output_tokens": 29919,
+   "last_node": "synthesizer",
+   "last_model": "gemini-3.8-flash",
+   "last_cost_usd": 0.004049,
+   "fallback": true
+  },
+  {
+   "seq": 144,
+   "elapsed_ms": 433458,
+   "type": "draft_ready",
+   "revision": 3,
+   "markdown": "# Long-Term Efficacy and Discontinuation Dynamics of GLP-1 Receptor Agonists\n\nContinuous treatment with GLP-1 receptor agonists provides durable long-term weight reduction, maintaining a 15% loss after 2 years in STEP 5 and holding steady for up to four years in SELECT [S1][S14]. However, stopping medication triggers physiological shifts that promote weight regain [S4][S5][S6]. In the STEP 1 extension trial, participants regained roughly two-thirds of their lost weight within a year of stopping semaglutide, with similar changes in cardiometabolic variables [S2][S18].\n\n## Multi-Year Weight Maintenance Efficacy\n\nContinuous administration of GLP-1 receptor agonists yields sustained weight loss for up to four years [S14]. In the STEP 5 trial, semaglutide users maintained a 15% weight loss after 2 years of continuous treatment [S1]. Extended data from the SELECT trial demonstrated that an average weight loss of about 10 percent held steady for four years without requiring rising doses [S3].\n\n## Physiological Mechanisms Upon Discontinuation\n\nWhen GLP-1 treatment is discontinued, several physiological mechanisms, including hormonal shifts and changes in calorie burn, promote weight rebound [S4][S5]. Upon discontinuation, gastric transit returns to baseline within 1–2 weeks, removing a key mechanical satiety driver [S6]. Hormonally, ghrelin rebounds while leptin sensitivity remains blunted, resulting in stronger hunger signals and quieter fullness cues [S4]. Furthermore, lean muscle tissue lost during treatment lowers resting calorie burn, making fat regain more likely after stopping [S5].\n\n## Weight Regain and Cardiometabolic Reversal\n\nWithdrawal studies demonstrate substantial weight regain, with cardiometabolic markers tracking back toward baseline following treatment cessation [S7][S8][S9].\n\n- **STEP 1 Extension:** One year after semaglutide withdrawal, participants regained about two-thirds of prior weight loss, moving from a 17.3% peak loss to roughly 5.6% net loss [S7].\n- **SURMOUNT-4 Trial:** Switching from tirzepatide to placebo produced a regain of about 14 percentage points in a year, whereas continuous treatment yielded a further 5.5% loss [S2][S8].\n- **Cardiometabolic Reversal:** Key clinical markers—including blood pressure, lipids, HbA1c, and C-reactive protein (CRP)—tracked weight back toward baseline after withdrawal across trials [S9].\n\n## Limitations and open questions\n\n The evidence does not address whether gradual dose tapering or lifestyle interventions can effectively mitigate post-discontinuation metabolic shifts, ghrelin rebound, or lean muscle loss.\n",
+   "word_count": 353,
+   "edits_applied": 6,
+   "revisions": [
+    {
+     "loop": 2,
+     "edit_id": "E1",
+     "before": "Continuous treatment with GLP-1 receptor agonists provides durable long-term weight reduction, maintaining a 15% loss after 2 years in STEP 5 and holding a 10% loss steady for up to four years in SELECT [S1][S3].",
+     "after": "Continuous treatment with GLP-1 receptor agonists provides durable long-term weight reduction, maintaining a 15% loss after 2 years in STEP 5 and holding steady for up to four years in SELECT [S1][S14].",
+     "claim_ids": [
+      "C27"
+     ]
+    },
+    {
+     "loop": 2,
+     "edit_id": "E2",
+     "before": "In the STEP 1 extension trial, participants regained roughly two-thirds of their lost weight within one year of semaglutide withdrawal, while cardiometabolic improvements tracked back toward baseline across multiple trials [S7][S9].",
+     "after": "In the STEP 1 extension trial, participants regained roughly two-thirds of their lost weight within a year of stopping semaglutide, with similar changes in cardiometabolic variables [S2][S18].",
+     "claim_ids": [
+      "C29",
+      "C30"
+     ]
+    },
+    {
+     "loop": 2,
+     "edit_id": "E3",
+     "before": "Continuous administration of GLP-1 receptor agonists yields sustained weight loss for up to four years [S1][S3].",
+     "after": "Continuous administration of GLP-1 receptor agonists yields sustained weight loss for up to four years [S14].",
+     "claim_ids": [
+      "C31"
+     ]
+    },
+    {
+     "loop": 2,
+     "edit_id": "E4",
+     "before": "Gastric transit returns to baseline within 1–2 weeks post-cessation, removing a key mechanical satiety driver [S6].",
+     "after": "Upon discontinuation, gastric transit returns to baseline within 1–2 weeks, removing a key mechanical satiety driver [S6].",
+     "claim_ids": [
+      "C36"
+     ]
+    },
+    {
+     "loop": 2,
+     "edit_id": "E5",
+     "before": "Withdrawal studies demonstrate substantial weight regain and physiological reversal following treatment cessation [S7][S8][S9].",
+     "after": "Withdrawal studies demonstrate substantial weight regain, with cardiometabolic markers tracking back toward baseline following treatment cessation [S7][S8][S9].",
+     "claim_ids": [
+      "C38"
+     ]
+    },
+    {
+     "loop": 2,
+     "edit_id": "E6",
+     "before": "**SURMOUNT-4 Trial:** Switching from tirzepatide to placebo produced a mean 14.0% weight regain in a year, whereas continuous treatment yielded a further 5.5% loss [S2][S8].",
+     "after": "**SURMOUNT-4 Trial:** Switching from tirzepatide to placebo produced a regain of about 14 percentage points in a year, whereas continuous treatment yielded a further 5.5% loss [S2][S8].",
+     "claim_ids": [
+      "C40"
+     ]
+    }
+   ]
+  },
+  {
+   "seq": 145,
+   "elapsed_ms": 433465,
+   "type": "phase_change",
+   "phase": "audit",
+   "loop": 2,
+   "message": "Extracting atomic claims and checking each citation against its verbatim snippet"
+  },
+  {
+   "seq": 146,
+   "elapsed_ms": 435692,
+   "type": "budget_update",
+   "spent_usd": 0.197569,
+   "budget_usd": 0.3,
+   "total_tokens": 105176,
+   "input_tokens": 74587,
+   "output_tokens": 30589,
+   "last_node": "auditor",
+   "last_model": "gemini-3.5-flash-lite",
+   "last_cost_usd": 0.001807,
+   "fallback": true
+  },
+  {
+   "seq": 147,
+   "elapsed_ms": 435693,
+   "type": "notice",
+   "level": "info",
+   "code": "model_fallback",
+   "message": "Claim extractor answered by gemini-3.5-flash-lite (gemini-3.6-flash unavailable on this key)."
+  },
+  {
+   "seq": 148,
+   "elapsed_ms": 435693,
+   "type": "claims_extracted",
+   "loop": 2,
+   "total": 22,
+   "reused": 13
+  },
+  {
+   "seq": 149,
+   "elapsed_ms": 468171,
+   "type": "budget_update",
+   "spent_usd": 0.203849,
+   "budget_usd": 0.3,
+   "total_tokens": 109141,
+   "input_tokens": 77450,
+   "output_tokens": 31691,
+   "last_node": "auditor",
+   "last_model": "gemini-3.8-flash",
+   "last_cost_usd": 0.00628,
+   "fallback": true
+  },
+  {
+   "seq": 150,
+   "elapsed_ms": 468171,
+   "type": "audit_verdict",
+   "loop": 2,
+   "claim_id": "C41",
+   "claim_text": "Continuous treatment with GLP-1 receptor agonists provides durable long-term weight reduction, maintaining a 15% loss after 2 years in STEP 5.",
+   "anchor": "Continuous treatment with GLP-1 receptor agonists provides durable long-term weight reduction, maintaining a 15% loss after 2 years in STEP 5 and holding steady for up to four years in SELECT [S1][S14].",
+   "cited_source_ids": [
+    "S1",
+    "S14"
+   ],
+   "verdict": "supported",
+   "status": "verified",
+   "reasoning": "S1 explicitly states that semaglutide users maintained 15% weight loss after 2 years of continuous treatment in the STEP 5 Trial.",
+   "supporting_quote": "STEP 5 Trial: Semaglutide users maintained 15% weight loss after 2 years of continuous treatment",
+   "supporting_source_id": "S1",
+   "suggested_source_id": null,
+   "reused": false
+  },
+  {
+   "seq": 151,
+   "elapsed_ms": 468171,
+   "type": "audit_verdict",
+   "loop": 2,
+   "claim_id": "C42",
+   "claim_text": "Continuous treatment with GLP-1 receptor agonists holds steady for up to four years in SELECT.",
+   "anchor": "Continuous treatment with GLP-1 receptor agonists provides durable long-term weight reduction, maintaining a 15% loss after 2 years in STEP 5 and holding steady for up to four years in SELECT [S1][S14].",
+   "cited_source_ids": [
+    "S1",
+    "S14"
+   ],
+   "verdict": "supported",
+   "status": "verified",
+   "reasoning": "S14 confirms that the SELECT trial found weight loss remained steady for up to four years.",
+   "supporting_quote": "The SELECT trial found that weight loss remained steady for up to four years in adults with obesity who did not have diabetes.",
+   "supporting_source_id": "S14",
+   "suggested_source_id": null,
+   "reused": false
+  },
+  {
+   "seq": 152,
+   "elapsed_ms": 468171,
+   "type": "audit_verdict",
+   "loop": 2,
+   "claim_id": "C28",
+   "claim_text": "Stopping GLP-1 receptor agonist medication triggers physiological shifts that promote weight regain.",
+   "anchor": "However, stopping medication triggers physiological shifts that promote weight regain [S4][S5][S6].",
+   "cited_source_ids": [
+    "S4",
+    "S5",
+    "S6"
+   ],
+   "verdict": "supported",
+   "status": "verified",
+   "reasoning": "The cited sources detailed physiological changes upon GLP-1 discontinuation such as ghrelin rebound, lowered resting calorie burn, and altered gastric transit that promote weight regain.",
+   "supporting_quote": "When GLP-1 medications are discontinued, ghrelin (the hunger hormone) rebounds while leptin sensitivity remains blunted, creating a state in which hunger signals are louder and fullness signals are quieter.",
+   "supporting_source_id": "S4",
+   "suggested_source_id": null,
+   "reused": true
+  },
+  {
+   "seq": 153,
+   "elapsed_ms": 468171,
+   "type": "audit_verdict",
+   "loop": 2,
+   "claim_id": "C43",
+   "claim_text": "In the STEP 1 extension trial, participants regained roughly two-thirds of their lost weight within a year of stopping semaglutide.",
+   "anchor": "In the STEP 1 extension trial, participants regained roughly two-thirds of their lost weight within a year of stopping semaglutide, with similar changes in cardiometabolic variables [S2][S18].",
+   "cited_source_ids": [
+    "S2",
+    "S18"
+   ],
+   "verdict": "supported",
+   "status": "verified",
+   "reasoning": "S2 directly states that in the STEP 1 extension, participants regained about two-thirds of their lost weight within a year of stopping semaglutide.",
+   "supporting_quote": "In the STEP 1 extension, participants regained about two-thirds of their lost weight within a year of stopping semaglutide",
+   "supporting_source_id": "S2",
+   "suggested_source_id": null,
+   "reused": false
+  },
+  {
+   "seq": 154,
+   "elapsed_ms": 468171,
+   "type": "audit_verdict",
+   "loop": 2,
+   "claim_id": "C44",
+   "claim_text": "In the STEP 1 extension trial, participants experienced similar changes in cardiometabolic variables within a year of stopping semaglutide.",
+   "anchor": "In the STEP 1 extension trial, participants regained roughly two-thirds of their lost weight within a year of stopping semaglutide, with similar changes in cardiometabolic variables [S2][S18].",
+   "cited_source_ids": [
+    "S2",
+    "S18"
+   ],
+   "verdict": "supported",
+   "status": "verified",
+   "reasoning": "S18 confirms that one year after withdrawal, participants experienced similar changes in cardiometabolic variables.",
+   "supporting_quote": "One year after withdrawal of once-weekly subcutaneous semaglutide 2.4 mg and lifestyle intervention, participants regained two-thirds of their prior weight loss, with similar changes in cardiometabolic variables.",
+   "supporting_source_id": "S18",
+   "suggested_source_id": null,
+   "reused": false
+  },
+  {
+   "seq": 155,
+   "elapsed_ms": 468171,
+   "type": "audit_verdict",
+   "loop": 2,
+   "claim_id": "C45",
+   "claim_text": "Continuous administration of GLP-1 receptor agonists yields sustained weight loss for up to four years.",
+   "anchor": "Continuous administration of GLP-1 receptor agonists yields sustained weight loss for up to four years [S14].",
+   "cited_source_ids": [
+    "S14"
+   ],
+   "verdict": "supported",
+   "status": "verified",
+   "reasoning": "S14 reports that the SELECT trial found weight loss remained steady for up to four years.",
+   "supporting_quote": "The SELECT trial found that weight loss remained steady for up to four years in adults with obesity who did not have diabetes.",
+   "supporting_source_id": "S14",
+   "suggested_source_id": null,
+   "reused": false
+  },
+  {
+   "seq": 156,
+   "elapsed_ms": 468171,
+   "type": "audit_verdict",
+   "loop": 2,
+   "claim_id": "C8",
+   "claim_text": "In the STEP 5 trial, semaglutide users maintained a 15% weight loss after 2 years of continuous treatment.",
+   "anchor": "In the STEP 5 trial, semaglutide users maintained a 15% weight loss after 2 years of continuous treatment [S1].",
+   "cited_source_ids": [
+    "S1"
+   ],
+   "verdict": "supported",
+   "status": "verified",
+   "reasoning": "S1 explicitly states that STEP 5 trial semaglutide users maintained 15% weight loss after 2 years of continuous treatment.",
+   "supporting_quote": "STEP 5 Trial: Semaglutide users maintained 15% weight loss after 2 years of continuous treatment",
+   "supporting_source_id": "S1",
+   "suggested_source_id": null,
+   "reused": true
+  },
+  {
+   "seq": 157,
+   "elapsed_ms": 468171,
+   "type": "audit_verdict",
+   "loop": 2,
+   "claim_id": "C9",
+   "claim_text": "Extended data from the SELECT trial demonstrated that an average weight loss of about 10 percent held steady for four years without requiring rising doses.",
+   "anchor": "Extended data from the SELECT trial demonstrated that an average weight loss of about 10 percent held steady for four years without requiring rising doses [S3].",
+   "cited_source_ids": [
+    "S3"
+   ],
+   "verdict": "supported",
+   "status": "verified",
+   "reasoning": "S3 explicitly states that data from the SELECT trial show average weight loss of about 10 percent holding steady for four years without rising doses.",
+   "supporting_quote": "from the SELECT trial, show average weight loss of about 10 percent holding steady for four years without rising doses.",
+   "supporting_source_id": "S3",
+   "suggested_source_id": null,
+   "reused": true
+  },
+  {
+   "seq": 158,
+   "elapsed_ms": 468171,
+   "type": "audit_verdict",
+   "loop": 2,
+   "claim_id": "C32",
+   "claim_text": "When GLP-1 treatment is discontinued, several physiological mechanisms promote weight rebound.",
+   "anchor": "When GLP-1 treatment is discontinued, several physiological mechanisms, including hormonal shifts and changes in calorie burn, promote weight rebound [S4][S5].",
+   "cited_source_ids": [
+    "S4",
+    "S5"
+   ],
+   "verdict": "supported",
+   "status": "verified",
+   "reasoning": "Cited sources S4 and S5 describe multiple physiological mechanisms triggered by discontinuation that promote weight rebound.",
+   "supporting_quote": "When GLP-1 medications are discontinued, ghrelin (the hunger hormone) rebounds while leptin sensitivity remains blunted, creating a state in which hunger signals are louder and fullness signals are quieter.",
+   "supporting_source_id": "S4",
+   "suggested_source_id": null,
+   "reused": true
+  },
+  {
+   "seq": 159,
+   "elapsed_ms": 468171,
+   "type": "audit_verdict",
+   "loop": 2,
+   "claim_id": "C33",
+   "claim_text": "Physiological mechanisms that promote weight rebound following GLP-1 treatment discontinuation include hormonal shifts.",
+   "anchor": "When GLP-1 treatment is discontinued, several physiological mechanisms, including hormonal shifts and changes in calorie burn, promote weight rebound [S4][S5].",
+   "cited_source_ids": [
+    "S4",
+    "S5"
+   ],
+   "verdict": "supported",
+   "status": "verified",
+   "reasoning": "Snippet S4 explicitly identifies hormonal shifts involving ghrelin rebound and blunted leptin sensitivity after discontinuation.",
+   "supporting_quote": "When GLP-1 medications are discontinued, ghrelin (the hunger hormone) rebounds while leptin sensitivity remains blunted, creating a state in which hunger signals are louder and fullness signals are quieter.",
+   "supporting_source_id": "S4",
+   "suggested_source_id": null,
+   "reused": true
+  },
+  {
+   "seq": 160,
+   "elapsed_ms": 468171,
+   "type": "audit_verdict",
+   "loop": 2,
+   "claim_id": "C34",
+   "claim_text": "Physiological mechanisms that promote weight rebound following GLP-1 treatment discontinuation include changes in calorie burn.",
+   "anchor": "When GLP-1 treatment is discontinued, several physiological mechanisms, including hormonal shifts and changes in calorie burn, promote weight rebound [S4][S5].",
+   "cited_source_ids": [
+    "S4",
+    "S5"
+   ],
+   "verdict": "supported",
+   "status": "verified",
+   "reasoning": "Snippet S5 explicitly states that loss of lean muscle tissue lowers resting calorie burn and promotes fat regain post-discontinuation.",
+   "supporting_quote": "A meaningful share of weight lost on GLP-1 medications can come from lean muscle tissue, lowering resting calorie burn and making fat regain more likely after stopping.",
+   "supporting_source_id": "S5",
+   "suggested_source_id": null,
+   "reused": true
+  },
+  {
+   "seq": 161,
+   "elapsed_ms": 468171,
+   "type": "audit_verdict",
+   "loop": 2,
+   "claim_id": "C46",
+   "claim_text": "Upon discontinuation of GLP-1 receptor agonists, gastric transit returns to baseline within 1–2 weeks, removing a key mechanical satiety driver.",
+   "anchor": "Upon discontinuation, gastric transit returns to baseline within 1–2 weeks, removing a key mechanical satiety driver [S6].",
+   "cited_source_ids": [
+    "S6"
+   ],
+   "verdict": "supported",
+   "status": "verified",
+   "reasoning": "S6 explicitly states the exact claim character-for-character regarding gastric transit returning to baseline within 1-2 weeks.",
+   "supporting_quote": "Upon discontinuation, gastric transit returns to baseline within 1–2 weeks, removing a key mechanical satiety driver.",
+   "supporting_source_id": "S6",
+   "suggested_source_id": null,
+   "reused": false
+  },
+  {
+   "seq": 162,
+   "elapsed_ms": 468171,
+   "type": "audit_verdict",
+   "loop": 2,
+   "claim_id": "C13",
+   "claim_text": "Hormonally, after GLP-1 treatment cessation, ghrelin rebounds while leptin sensitivity remains blunted.",
+   "anchor": "Hormonally, ghrelin rebounds while leptin sensitivity remains blunted, resulting in stronger hunger signals and quieter fullness cues [S4].",
+   "cited_source_ids": [
+    "S4"
+   ],
+   "verdict": "supported",
+   "status": "verified",
+   "reasoning": "S4 explicitly states that upon discontinuing GLP-1 medications, ghrelin rebounds while leptin sensitivity remains blunted.",
+   "supporting_quote": "When GLP-1 medications are discontinued, ghrelin (the hunger hormone) rebounds while leptin sensitivity remains blunted",
+   "supporting_source_id": "S4",
+   "suggested_source_id": null,
+   "reused": true
+  },
+  {
+   "seq": 163,
+   "elapsed_ms": 468171,
+   "type": "audit_verdict",
+   "loop": 2,
+   "claim_id": "C14",
+   "claim_text": "Hormonal shifts post-GLP-1 cessation result in stronger hunger signals and quieter fullness cues.",
+   "anchor": "Hormonally, ghrelin rebounds while leptin sensitivity remains blunted, resulting in stronger hunger signals and quieter fullness cues [S4].",
+   "cited_source_ids": [
+    "S4"
+   ],
+   "verdict": "supported",
+   "status": "verified",
+   "reasoning": "S4 explicitly supports that post-GLP-1 cessation hormonal shifts create a state where hunger signals are louder and fullness signals are quieter.",
+   "supporting_quote": "creating a state in which hunger signals are louder and fullness signals are quieter.",
+   "supporting_source_id": "S4",
+   "suggested_source_id": null,
+   "reused": true
+  },
+  {
+   "seq": 164,
+   "elapsed_ms": 468171,
+   "type": "audit_verdict",
+   "loop": 2,
+   "claim_id": "C15",
+   "claim_text": "Lean muscle tissue lost during GLP-1 treatment lowers resting calorie burn.",
+   "anchor": "Furthermore, lean muscle tissue lost during treatment lowers resting calorie burn, making fat regain more likely after stopping [S5].",
+   "cited_source_ids": [
+    "S5"
+   ],
+   "verdict": "supported",
+   "status": "verified",
+   "reasoning": "Snippet S5 directly states that weight lost from lean muscle tissue lowers resting calorie burn.",
+   "supporting_quote": "A meaningful share of weight lost on GLP-1 medications can come from lean muscle tissue, lowering resting calorie burn",
+   "supporting_source_id": "S5",
+   "suggested_source_id": null,
+   "reused": true
+  },
+  {
+   "seq": 165,
+   "elapsed_ms": 468172,
+   "type": "audit_verdict",
+   "loop": 2,
+   "claim_id": "C16",
+   "claim_text": "Lowered resting calorie burn from lean muscle tissue lost during GLP-1 treatment makes fat regain more likely after stopping.",
+   "anchor": "Furthermore, lean muscle tissue lost during treatment lowers resting calorie burn, making fat regain more likely after stopping [S5].",
+   "cited_source_ids": [
+    "S5"
+   ],
+   "verdict": "supported",
+   "status": "verified",
+   "reasoning": "Snippet S5 directly states that lowering resting calorie burn makes fat regain more likely after stopping.",
+   "supporting_quote": "lowering resting calorie burn and making fat regain more likely after stopping.",
+   "supporting_source_id": "S5",
+   "suggested_source_id": null,
+   "reused": true
+  },
+  {
+   "seq": 166,
+   "elapsed_ms": 468172,
+   "type": "audit_verdict",
+   "loop": 2,
+   "claim_id": "C47",
+   "claim_text": "Withdrawal studies demonstrate substantial weight regain, with cardiometabolic markers tracking back toward baseline following treatment cessation.",
+   "anchor": "Withdrawal studies demonstrate substantial weight regain, with cardiometabolic markers tracking back toward baseline following treatment cessation [S7][S8][S9].",
+   "cited_source_ids": [
+    "S7",
+    "S8",
+    "S9"
+   ],
+   "verdict": "supported",
+   "status": "verified",
+   "reasoning": "S9 corroborates that cardiometabolic markers tracked weight back toward baseline after withdrawal across trials showing weight regain.",
+   "supporting_quote": "Cardiometabolic markers (blood pressure, lipids, HbA1c, CRP) tracked weight back toward baseline after withdrawal in all three trials.",
+   "supporting_source_id": "S9",
+   "suggested_source_id": null,
+   "reused": false
+  },
+  {
+   "seq": 167,
+   "elapsed_ms": 468172,
+   "type": "audit_verdict",
+   "loop": 2,
+   "claim_id": "C19",
+   "claim_text": "In the STEP 1 Extension, one year after semaglutide withdrawal, participants regained about two-thirds of prior weight loss.",
+   "anchor": "**STEP 1 Extension:** One year after semaglutide withdrawal, participants regained about two-thirds of prior weight loss, moving from a 17.3% peak loss to roughly 5.6% net loss [S7].",
+   "cited_source_ids": [
+    "S7"
+   ],
+   "verdict": "supported",
+   "status": "verified",
+   "reasoning": "Snippet S7 explicitly states that STEP 1 extension participants regained about two-thirds of prior weight loss one year after semaglutide withdrawal.",
+   "supporting_quote": "In the STEP 1 extension (Wilding 2022), participants regained about two-thirds of prior weight loss one year after semaglutide withdrawal",
+   "supporting_source_id": "S7",
+   "suggested_source_id": null,
+   "reused": true
+  },
+  {
+   "seq": 168,
+   "elapsed_ms": 468172,
+   "type": "audit_verdict",
+   "loop": 2,
+   "claim_id": "C20",
+   "claim_text": "In the STEP 1 Extension, participants moved from a 17.3% peak weight loss to roughly 5.6% net loss one year after semaglutide withdrawal.",
+   "anchor": "**STEP 1 Extension:** One year after semaglutide withdrawal, participants regained about two-thirds of prior weight loss, moving from a 17.3% peak loss to roughly 5.6% net loss [S7].",
+   "cited_source_ids": [
+    "S7"
+   ],
+   "verdict": "supported",
+   "status": "verified",
+   "reasoning": "Snippet S7 explicitly states that participants moved from a 17.3% peak loss back to roughly 5.6% net weight loss one year after withdrawal.",
+   "supporting_quote": "from a 17.3% peak loss back to roughly 5.6% net.",
+   "supporting_source_id": "S7",
+   "suggested_source_id": null,
+   "reused": true
+  },
+  {
+   "seq": 169,
+   "elapsed_ms": 468172,
+   "type": "audit_verdict",
+   "loop": 2,
+   "claim_id": "C48",
+   "claim_text": "In the SURMOUNT-4 Trial, switching from tirzepatide to placebo produced a regain of about 14 percentage points in a year.",
+   "anchor": "**SURMOUNT-4 Trial:** Switching from tirzepatide to placebo produced a regain of about 14 percentage points in a year, whereas continuous treatment yielded a further 5.5% loss [S2][S8].",
+   "cited_source_ids": [
+    "S2",
+    "S8"
+   ],
+   "verdict": "supported",
+   "status": "verified",
+   "reasoning": "S2 directly states that in SURMOUNT-4 those switched from tirzepatide to placebo regained about 14 percentage points in a year.",
+   "supporting_quote": "and in SURMOUNT-4 those switched from tirzepatide to placebo regained about 14 percentage points in a year.",
+   "supporting_source_id": "S2",
+   "suggested_source_id": null,
+   "reused": false
+  },
+  {
+   "seq": 170,
+   "elapsed_ms": 468172,
+   "type": "audit_verdict",
+   "loop": 2,
+   "claim_id": "C49",
+   "claim_text": "In the SURMOUNT-4 Trial, continuous treatment with tirzepatide yielded a further 5.5% loss.",
+   "anchor": "**SURMOUNT-4 Trial:** Switching from tirzepatide to placebo produced a regain of about 14 percentage points in a year, whereas continuous treatment yielded a further 5.5% loss [S2][S8].",
+   "cited_source_ids": [
+    "S2",
+    "S8"
+   ],
+   "verdict": "supported",
+   "status": "verified",
+   "reasoning": "S8 explicitly verifies that in SURMOUNT-4 continued treatment yielded a further 5.5% loss.",
+   "supporting_quote": "In SURMOUNT-4 (Aronne 2024), a placebo switch after tirzepatide produced a mean 14.0% weight regain, versus a further 5.5% loss on continued treatment.",
+   "supporting_source_id": "S8",
+   "suggested_source_id": null,
+   "reused": false
+  },
+  {
+   "seq": 171,
+   "elapsed_ms": 468172,
+   "type": "audit_verdict",
+   "loop": 2,
+   "claim_id": "C23",
+   "claim_text": "Across trials, key clinical markers including blood pressure, lipids, HbA1c, and C-reactive protein (CRP) tracked weight back toward baseline after withdrawal.",
+   "anchor": "**Cardiometabolic Reversal:** Key clinical markers—including blood pressure, lipids, HbA1c, and C-reactive protein (CRP)—tracked weight back toward baseline after withdrawal across trials [S9].",
+   "cited_source_ids": [
+    "S9"
+   ],
+   "verdict": "supported",
+   "status": "verified",
+   "reasoning": "Snippet S9 explicitly states that cardiometabolic markers including blood pressure, lipids, HbA1c, and CRP tracked weight back toward baseline after withdrawal across trials.",
+   "supporting_quote": "Cardiometabolic markers (blood pressure, lipids, HbA1c, CRP) tracked weight back toward baseline after withdrawal in all three trials.",
+   "supporting_source_id": "S9",
+   "suggested_source_id": null,
+   "reused": true
+  },
+  {
+   "seq": 172,
+   "elapsed_ms": 468172,
+   "type": "audit_summary",
+   "loop": 2,
+   "total": 22,
+   "verified": 22,
+   "needs_check": 0,
+   "conflicting": 0,
+   "decision": "finalize",
+   "reason": "All 22 claims passed the audit."
+  },
+  {
+   "seq": 173,
+   "elapsed_ms": 468175,
+   "type": "phase_change",
+   "phase": "finalize",
+   "loop": 2,
+   "message": "Attaching verification badges"
+  },
+  {
+   "seq": 174,
+   "elapsed_ms": 468175,
+   "type": "final_report",
+   "report": {
+    "run_id": "edf1bb98be05",
+    "query": "How effective are GLP-1 drugs for long-term weight loss, and what happens when people stop taking them?",
+    "depth": "quick",
+    "title": "Long-Term Efficacy and Discontinuation Dynamics of GLP-1 Receptor Agonists",
+    "markdown": "# Long-Term Efficacy and Discontinuation Dynamics of GLP-1 Receptor Agonists\n\nContinuous treatment with GLP-1 receptor agonists provides durable long-term weight reduction, maintaining a 15% loss after 2 years in STEP 5 and holding steady for up to four years in SELECT [S1][S14]. However, stopping medication triggers physiological shifts that promote weight regain [S4][S5][S6]. In the STEP 1 extension trial, participants regained roughly two-thirds of their lost weight within a year of stopping semaglutide, with similar changes in cardiometabolic variables [S2][S18].\n\n## Multi-Year Weight Maintenance Efficacy\n\nContinuous administration of GLP-1 receptor agonists yields sustained weight loss for up to four years [S14]. In the STEP 5 trial, semaglutide users maintained a 15% weight loss after 2 years of continuous treatment [S1]. Extended data from the SELECT trial demonstrated that an average weight loss of about 10 percent held steady for four years without requiring rising doses [S3].\n\n## Physiological Mechanisms Upon Discontinuation\n\nWhen GLP-1 treatment is discontinued, several physiological mechanisms, including hormonal shifts and changes in calorie burn, promote weight rebound [S4][S5]. Upon discontinuation, gastric transit returns to baseline within 1–2 weeks, removing a key mechanical satiety driver [S6]. Hormonally, ghrelin rebounds while leptin sensitivity remains blunted, resulting in stronger hunger signals and quieter fullness cues [S4]. Furthermore, lean muscle tissue lost during treatment lowers resting calorie burn, making fat regain more likely after stopping [S5].\n\n## Weight Regain and Cardiometabolic Reversal\n\nWithdrawal studies demonstrate substantial weight regain, with cardiometabolic markers tracking back toward baseline following treatment cessation [S7][S8][S9].\n\n- **STEP 1 Extension:** One year after semaglutide withdrawal, participants regained about two-thirds of prior weight loss, moving from a 17.3% peak loss to roughly 5.6% net loss [S7].\n- **SURMOUNT-4 Trial:** Switching from tirzepatide to placebo produced a regain of about 14 percentage points in a year, whereas continuous treatment yielded a further 5.5% loss [S2][S8].\n- **Cardiometabolic Reversal:** Key clinical markers—including blood pressure, lipids, HbA1c, and C-reactive protein (CRP)—tracked weight back toward baseline after withdrawal across trials [S9].\n\n## Limitations and open questions\n\n The evidence does not address whether gradual dose tapering or lifestyle interventions can effectively mitigate post-discontinuation metabolic shifts, ghrelin rebound, or lean muscle loss.\n",
+    "annotated_markdown": "# Long-Term Efficacy and Discontinuation Dynamics of GLP-1 Receptor Agonists\n\nContinuous treatment with GLP-1 receptor agonists provides durable long-term weight reduction, maintaining a 15% loss after 2 years in STEP 5 and holding steady for up to four years in SELECT [S1][S14]. However, stopping medication triggers physiological shifts that promote weight regain [S4][S5][S6]. In the STEP 1 extension trial, participants regained roughly two-thirds of their lost weight within a year of stopping semaglutide, with similar changes in cardiometabolic variables [S2][S18].\n\n## Multi-Year Weight Maintenance Efficacy\n\nContinuous administration of GLP-1 receptor agonists yields sustained weight loss for up to four years [S14]. In the STEP 5 trial, semaglutide users maintained a 15% weight loss after 2 years of continuous treatment [S1]. Extended data from the SELECT trial demonstrated that an average weight loss of about 10 percent held steady for four years without requiring rising doses [S3].\n\n## Physiological Mechanisms Upon Discontinuation\n\nWhen GLP-1 treatment is discontinued, several physiological mechanisms, including hormonal shifts and changes in calorie burn, promote weight rebound [S4][S5]. Upon discontinuation, gastric transit returns to baseline within 1–2 weeks, removing a key mechanical satiety driver [S6]. Hormonally, ghrelin rebounds while leptin sensitivity remains blunted, resulting in stronger hunger signals and quieter fullness cues [S4]. Furthermore, lean muscle tissue lost during treatment lowers resting calorie burn, making fat regain more likely after stopping [S5].\n\n## Weight Regain and Cardiometabolic Reversal\n\nWithdrawal studies demonstrate substantial weight regain, with cardiometabolic markers tracking back toward baseline following treatment cessation [S7][S8][S9].\n\n- **STEP 1 Extension:** One year after semaglutide withdrawal, participants regained about two-thirds of prior weight loss, moving from a 17.3% peak loss to roughly 5.6% net loss [S7].\n- **SURMOUNT-4 Trial:** Switching from tirzepatide to placebo produced a regain of about 14 percentage points in a year, whereas continuous treatment yielded a further 5.5% loss [S2][S8].\n- **Cardiometabolic Reversal:** Key clinical markers—including blood pressure, lipids, HbA1c, and C-reactive protein (CRP)—tracked weight back toward baseline after withdrawal across trials [S9].\n\n## Limitations and open questions\n\n The evidence does not address whether gradual dose tapering or lifestyle interventions can effectively mitigate post-discontinuation metabolic shifts, ghrelin rebound, or lean muscle loss.\n\n---\n\n## Citation audit\n\n22 atomic claims checked against verbatim source snippets: 22 verified, 0 need checking, 0 conflicting.\n\n\n## Sources\n\n- **[S1]** [Tirzepatide and Semaglutide: Long-Term Effects and Maintenance](https://trytrimi.com/blog/glp1-long-term-effects-maintenance): “STEP 5 Trial: Semaglutide users maintained 15% weight loss after 2 years of continuous treatment”\n- **[S2]** [GLP-1 Long Term Effects: What Multi-Year Studies Show](https://acibademinternational.com/blog/glp-1-long-term-effects-what-multi-year-studies-show-about-staying-on-these-medicines): “In the STEP 1 extension, participants regained about two-thirds of their lost weight within a year of stopping semaglutide, and in SURMOUNT-4 those switched from tirzepatide to placebo regained about 14 percentage points in a year.”\n- **[S3]** [GLP-1 Long Term Effects: What Multi-Year Studies Show](https://acibademinternational.com/blog/glp-1-long-term-effects-what-multi-year-studies-show-about-staying-on-these-medicines): “The longest randomized weight-management data, from the SELECT trial, show average weight loss of about 10 percent holding steady for four years without rising doses.”\n- **[S4]** [What Causes Weight Gain After Stopping GLP-1 (And How to Reduce It) | MeAgain](https://meagain.com/blog/weight-gain-after-stopping-glp-1): “When GLP-1 medications are discontinued, ghrelin (the hunger hormone) rebounds while leptin sensitivity remains blunted, creating a state in which hunger signals are louder and fullness signals are quieter.”\n- **[S5]** [Maintaining Results After Stopping GLP-1 Medications](https://getradiantresults.com/maintaining-results-after-stopping-glp-1): “A meaningful share of weight lost on GLP-1 medications can come from lean muscle tissue, lowering resting calorie burn and making fat regain more likely after stopping.”\n- **[S6]** [GLP-1 Drug Holidays and Tapering: Weight Regain Evidence](https://glp3weightloss.com/blog/glp1-drug-holidays-dose-tapering-weight-regain): “Upon discontinuation, gastric transit returns to baseline within 1–2 weeks, removing a key mechanical satiety driver.”\n- **[S7]** [Weight Regain After Stopping GLP-1s: What the Withdrawal Data Shows | Research Guide | Blackwell BioLabs](https://blackwellbiolabs.com/research/weight-regain-after-stopping-glp-1): “In the STEP 1 extension (Wilding 2022), participants regained about two-thirds of prior weight loss one year after semaglutide withdrawal: from a 17.3% peak loss back to roughly 5.6% net.”\n- **[S8]** [Weight Regain After Stopping GLP-1s: What the Withdrawal Data Shows | Research Guide | Blackwell BioLabs](https://blackwellbiolabs.com/research/weight-regain-after-stopping-glp-1): “In SURMOUNT-4 (Aronne 2024), a placebo switch after tirzepatide produced a mean 14.0% weight regain, versus a further 5.5% loss on continued treatment.”\n- **[S9]** [Weight Regain After Stopping GLP-1s: What the Withdrawal Data Shows | Research Guide | Blackwell BioLabs](https://blackwellbiolabs.com/research/weight-regain-after-stopping-glp-1): “Cardiometabolic markers (blood pressure, lipids, HbA1c, CRP) tracked weight back toward baseline after withdrawal in all three trials.”\n- **[S14]** [How to Manage Semaglutide's Long Term Effects Safely | InCare](https://www.incarenow.com/how-to-manage-semaglutides-long-term-effects-safely): “The SELECT trial found that weight loss remained steady for up to four years in adults with obesity who did not have diabetes.”\n- **[S18]** [Weight regain and cardiometabolic effects after withdrawal of semaglutide: The STEP 1 trial extension - University of Texas Southwestern Medical Center](https://utsouthwestern.elsevierpure.com/en/publications/weight-regain-and-cardiometabolic-effects-after-withdrawal-of-sem): “One year after withdrawal of once-weekly subcutaneous semaglutide 2.4 mg and lifestyle intervention, participants regained two-thirds of their prior weight loss, with similar changes in cardiometabolic variables.”\n",
+    "claims": [
+     {
+      "claim_id": "C41",
+      "text": "Continuous treatment with GLP-1 receptor agonists provides durable long-term weight reduction, maintaining a 15% loss after 2 years in STEP 5.",
+      "anchor": "Continuous treatment with GLP-1 receptor agonists provides durable long-term weight reduction, maintaining a 15% loss after 2 years in STEP 5 and holding steady for up to four years in SELECT [S1][S14].",
+      "cited_source_ids": [
+       "S1",
+       "S14"
+      ],
+      "verdict": "supported",
+      "status": "verified",
+      "reasoning": "S1 explicitly states that semaglutide users maintained 15% weight loss after 2 years of continuous treatment in the STEP 5 Trial.",
+      "supporting_quote": "STEP 5 Trial: Semaglutide users maintained 15% weight loss after 2 years of continuous treatment",
+      "supporting_source_id": "S1",
+      "suggested_source_id": null,
+      "audit_loop": 2,
+      "revised": true
+     },
+     {
+      "claim_id": "C42",
+      "text": "Continuous treatment with GLP-1 receptor agonists holds steady for up to four years in SELECT.",
+      "anchor": "Continuous treatment with GLP-1 receptor agonists provides durable long-term weight reduction, maintaining a 15% loss after 2 years in STEP 5 and holding steady for up to four years in SELECT [S1][S14].",
+      "cited_source_ids": [
+       "S1",
+       "S14"
+      ],
+      "verdict": "supported",
+      "status": "verified",
+      "reasoning": "S14 confirms that the SELECT trial found weight loss remained steady for up to four years.",
+      "supporting_quote": "The SELECT trial found that weight loss remained steady for up to four years in adults with obesity who did not have diabetes.",
+      "supporting_source_id": "S14",
+      "suggested_source_id": null,
+      "audit_loop": 2,
+      "revised": true
+     },
+     {
+      "claim_id": "C28",
+      "text": "Stopping GLP-1 receptor agonist medication triggers physiological shifts that promote weight regain.",
+      "anchor": "However, stopping medication triggers physiological shifts that promote weight regain [S4][S5][S6].",
+      "cited_source_ids": [
+       "S4",
+       "S5",
+       "S6"
+      ],
+      "verdict": "supported",
+      "status": "verified",
+      "reasoning": "The cited sources detailed physiological changes upon GLP-1 discontinuation such as ghrelin rebound, lowered resting calorie burn, and altered gastric transit that promote weight regain.",
+      "supporting_quote": "When GLP-1 medications are discontinued, ghrelin (the hunger hormone) rebounds while leptin sensitivity remains blunted, creating a state in which hunger signals are louder and fullness signals are quieter.",
+      "supporting_source_id": "S4",
+      "suggested_source_id": null,
+      "audit_loop": 1,
+      "revised": true
+     },
+     {
+      "claim_id": "C43",
+      "text": "In the STEP 1 extension trial, participants regained roughly two-thirds of their lost weight within a year of stopping semaglutide.",
+      "anchor": "In the STEP 1 extension trial, participants regained roughly two-thirds of their lost weight within a year of stopping semaglutide, with similar changes in cardiometabolic variables [S2][S18].",
+      "cited_source_ids": [
+       "S2",
+       "S18"
+      ],
+      "verdict": "supported",
+      "status": "verified",
+      "reasoning": "S2 directly states that in the STEP 1 extension, participants regained about two-thirds of their lost weight within a year of stopping semaglutide.",
+      "supporting_quote": "In the STEP 1 extension, participants regained about two-thirds of their lost weight within a year of stopping semaglutide",
+      "supporting_source_id": "S2",
+      "suggested_source_id": null,
+      "audit_loop": 2,
+      "revised": true
+     },
+     {
+      "claim_id": "C44",
+      "text": "In the STEP 1 extension trial, participants experienced similar changes in cardiometabolic variables within a year of stopping semaglutide.",
+      "anchor": "In the STEP 1 extension trial, participants regained roughly two-thirds of their lost weight within a year of stopping semaglutide, with similar changes in cardiometabolic variables [S2][S18].",
+      "cited_source_ids": [
+       "S2",
+       "S18"
+      ],
+      "verdict": "supported",
+      "status": "verified",
+      "reasoning": "S18 confirms that one year after withdrawal, participants experienced similar changes in cardiometabolic variables.",
+      "supporting_quote": "One year after withdrawal of once-weekly subcutaneous semaglutide 2.4 mg and lifestyle intervention, participants regained two-thirds of their prior weight loss, with similar changes in cardiometabolic variables.",
+      "supporting_source_id": "S18",
+      "suggested_source_id": null,
+      "audit_loop": 2,
+      "revised": true
+     },
+     {
+      "claim_id": "C45",
+      "text": "Continuous administration of GLP-1 receptor agonists yields sustained weight loss for up to four years.",
+      "anchor": "Continuous administration of GLP-1 receptor agonists yields sustained weight loss for up to four years [S14].",
+      "cited_source_ids": [
+       "S14"
+      ],
+      "verdict": "supported",
+      "status": "verified",
+      "reasoning": "S14 reports that the SELECT trial found weight loss remained steady for up to four years.",
+      "supporting_quote": "The SELECT trial found that weight loss remained steady for up to four years in adults with obesity who did not have diabetes.",
+      "supporting_source_id": "S14",
+      "suggested_source_id": null,
+      "audit_loop": 2,
+      "revised": true
+     },
+     {
+      "claim_id": "C8",
+      "text": "In the STEP 5 trial, semaglutide users maintained a 15% weight loss after 2 years of continuous treatment.",
+      "anchor": "In the STEP 5 trial, semaglutide users maintained a 15% weight loss after 2 years of continuous treatment [S1].",
+      "cited_source_ids": [
+       "S1"
+      ],
+      "verdict": "supported",
+      "status": "verified",
+      "reasoning": "S1 explicitly states that STEP 5 trial semaglutide users maintained 15% weight loss after 2 years of continuous treatment.",
+      "supporting_quote": "STEP 5 Trial: Semaglutide users maintained 15% weight loss after 2 years of continuous treatment",
+      "supporting_source_id": "S1",
+      "suggested_source_id": null,
+      "audit_loop": 0,
+      "revised": false
+     },
+     {
+      "claim_id": "C9",
+      "text": "Extended data from the SELECT trial demonstrated that an average weight loss of about 10 percent held steady for four years without requiring rising doses.",
+      "anchor": "Extended data from the SELECT trial demonstrated that an average weight loss of about 10 percent held steady for four years without requiring rising doses [S3].",
+      "cited_source_ids": [
+       "S3"
+      ],
+      "verdict": "supported",
+      "status": "verified",
+      "reasoning": "S3 explicitly states that data from the SELECT trial show average weight loss of about 10 percent holding steady for four years without rising doses.",
+      "supporting_quote": "from the SELECT trial, show average weight loss of about 10 percent holding steady for four years without rising doses.",
+      "supporting_source_id": "S3",
+      "suggested_source_id": null,
+      "audit_loop": 0,
+      "revised": false
+     },
+     {
+      "claim_id": "C32",
+      "text": "When GLP-1 treatment is discontinued, several physiological mechanisms promote weight rebound.",
+      "anchor": "When GLP-1 treatment is discontinued, several physiological mechanisms, including hormonal shifts and changes in calorie burn, promote weight rebound [S4][S5].",
+      "cited_source_ids": [
+       "S4",
+       "S5"
+      ],
+      "verdict": "supported",
+      "status": "verified",
+      "reasoning": "Cited sources S4 and S5 describe multiple physiological mechanisms triggered by discontinuation that promote weight rebound.",
+      "supporting_quote": "When GLP-1 medications are discontinued, ghrelin (the hunger hormone) rebounds while leptin sensitivity remains blunted, creating a state in which hunger signals are louder and fullness signals are quieter.",
+      "supporting_source_id": "S4",
+      "suggested_source_id": null,
+      "audit_loop": 1,
+      "revised": true
+     },
+     {
+      "claim_id": "C33",
+      "text": "Physiological mechanisms that promote weight rebound following GLP-1 treatment discontinuation include hormonal shifts.",
+      "anchor": "When GLP-1 treatment is discontinued, several physiological mechanisms, including hormonal shifts and changes in calorie burn, promote weight rebound [S4][S5].",
+      "cited_source_ids": [
+       "S4",
+       "S5"
+      ],
+      "verdict": "supported",
+      "status": "verified",
+      "reasoning": "Snippet S4 explicitly identifies hormonal shifts involving ghrelin rebound and blunted leptin sensitivity after discontinuation.",
+      "supporting_quote": "When GLP-1 medications are discontinued, ghrelin (the hunger hormone) rebounds while leptin sensitivity remains blunted, creating a state in which hunger signals are louder and fullness signals are quieter.",
+      "supporting_source_id": "S4",
+      "suggested_source_id": null,
+      "audit_loop": 1,
+      "revised": true
+     },
+     {
+      "claim_id": "C34",
+      "text": "Physiological mechanisms that promote weight rebound following GLP-1 treatment discontinuation include changes in calorie burn.",
+      "anchor": "When GLP-1 treatment is discontinued, several physiological mechanisms, including hormonal shifts and changes in calorie burn, promote weight rebound [S4][S5].",
+      "cited_source_ids": [
+       "S4",
+       "S5"
+      ],
+      "verdict": "supported",
+      "status": "verified",
+      "reasoning": "Snippet S5 explicitly states that loss of lean muscle tissue lowers resting calorie burn and promotes fat regain post-discontinuation.",
+      "supporting_quote": "A meaningful share of weight lost on GLP-1 medications can come from lean muscle tissue, lowering resting calorie burn and making fat regain more likely after stopping.",
+      "supporting_source_id": "S5",
+      "suggested_source_id": null,
+      "audit_loop": 1,
+      "revised": true
+     },
+     {
+      "claim_id": "C46",
+      "text": "Upon discontinuation of GLP-1 receptor agonists, gastric transit returns to baseline within 1–2 weeks, removing a key mechanical satiety driver.",
+      "anchor": "Upon discontinuation, gastric transit returns to baseline within 1–2 weeks, removing a key mechanical satiety driver [S6].",
+      "cited_source_ids": [
+       "S6"
+      ],
+      "verdict": "supported",
+      "status": "verified",
+      "reasoning": "S6 explicitly states the exact claim character-for-character regarding gastric transit returning to baseline within 1-2 weeks.",
+      "supporting_quote": "Upon discontinuation, gastric transit returns to baseline within 1–2 weeks, removing a key mechanical satiety driver.",
+      "supporting_source_id": "S6",
+      "suggested_source_id": null,
+      "audit_loop": 2,
+      "revised": true
+     },
+     {
+      "claim_id": "C13",
+      "text": "Hormonally, after GLP-1 treatment cessation, ghrelin rebounds while leptin sensitivity remains blunted.",
+      "anchor": "Hormonally, ghrelin rebounds while leptin sensitivity remains blunted, resulting in stronger hunger signals and quieter fullness cues [S4].",
+      "cited_source_ids": [
+       "S4"
+      ],
+      "verdict": "supported",
+      "status": "verified",
+      "reasoning": "S4 explicitly states that upon discontinuing GLP-1 medications, ghrelin rebounds while leptin sensitivity remains blunted.",
+      "supporting_quote": "When GLP-1 medications are discontinued, ghrelin (the hunger hormone) rebounds while leptin sensitivity remains blunted",
+      "supporting_source_id": "S4",
+      "suggested_source_id": null,
+      "audit_loop": 0,
+      "revised": false
+     },
+     {
+      "claim_id": "C14",
+      "text": "Hormonal shifts post-GLP-1 cessation result in stronger hunger signals and quieter fullness cues.",
+      "anchor": "Hormonally, ghrelin rebounds while leptin sensitivity remains blunted, resulting in stronger hunger signals and quieter fullness cues [S4].",
+      "cited_source_ids": [
+       "S4"
+      ],
+      "verdict": "supported",
+      "status": "verified",
+      "reasoning": "S4 explicitly supports that post-GLP-1 cessation hormonal shifts create a state where hunger signals are louder and fullness signals are quieter.",
+      "supporting_quote": "creating a state in which hunger signals are louder and fullness signals are quieter.",
+      "supporting_source_id": "S4",
+      "suggested_source_id": null,
+      "audit_loop": 0,
+      "revised": false
+     },
+     {
+      "claim_id": "C15",
+      "text": "Lean muscle tissue lost during GLP-1 treatment lowers resting calorie burn.",
+      "anchor": "Furthermore, lean muscle tissue lost during treatment lowers resting calorie burn, making fat regain more likely after stopping [S5].",
+      "cited_source_ids": [
+       "S5"
+      ],
+      "verdict": "supported",
+      "status": "verified",
+      "reasoning": "Snippet S5 directly states that weight lost from lean muscle tissue lowers resting calorie burn.",
+      "supporting_quote": "A meaningful share of weight lost on GLP-1 medications can come from lean muscle tissue, lowering resting calorie burn",
+      "supporting_source_id": "S5",
+      "suggested_source_id": null,
+      "audit_loop": 0,
+      "revised": false
+     },
+     {
+      "claim_id": "C16",
+      "text": "Lowered resting calorie burn from lean muscle tissue lost during GLP-1 treatment makes fat regain more likely after stopping.",
+      "anchor": "Furthermore, lean muscle tissue lost during treatment lowers resting calorie burn, making fat regain more likely after stopping [S5].",
+      "cited_source_ids": [
+       "S5"
+      ],
+      "verdict": "supported",
+      "status": "verified",
+      "reasoning": "Snippet S5 directly states that lowering resting calorie burn makes fat regain more likely after stopping.",
+      "supporting_quote": "lowering resting calorie burn and making fat regain more likely after stopping.",
+      "supporting_source_id": "S5",
+      "suggested_source_id": null,
+      "audit_loop": 0,
+      "revised": false
+     },
+     {
+      "claim_id": "C47",
+      "text": "Withdrawal studies demonstrate substantial weight regain, with cardiometabolic markers tracking back toward baseline following treatment cessation.",
+      "anchor": "Withdrawal studies demonstrate substantial weight regain, with cardiometabolic markers tracking back toward baseline following treatment cessation [S7][S8][S9].",
+      "cited_source_ids": [
+       "S7",
+       "S8",
+       "S9"
+      ],
+      "verdict": "supported",
+      "status": "verified",
+      "reasoning": "S9 corroborates that cardiometabolic markers tracked weight back toward baseline after withdrawal across trials showing weight regain.",
+      "supporting_quote": "Cardiometabolic markers (blood pressure, lipids, HbA1c, CRP) tracked weight back toward baseline after withdrawal in all three trials.",
+      "supporting_source_id": "S9",
+      "suggested_source_id": null,
+      "audit_loop": 2,
+      "revised": true
+     },
+     {
+      "claim_id": "C19",
+      "text": "In the STEP 1 Extension, one year after semaglutide withdrawal, participants regained about two-thirds of prior weight loss.",
+      "anchor": "**STEP 1 Extension:** One year after semaglutide withdrawal, participants regained about two-thirds of prior weight loss, moving from a 17.3% peak loss to roughly 5.6% net loss [S7].",
+      "cited_source_ids": [
+       "S7"
+      ],
+      "verdict": "supported",
+      "status": "verified",
+      "reasoning": "Snippet S7 explicitly states that STEP 1 extension participants regained about two-thirds of prior weight loss one year after semaglutide withdrawal.",
+      "supporting_quote": "In the STEP 1 extension (Wilding 2022), participants regained about two-thirds of prior weight loss one year after semaglutide withdrawal",
+      "supporting_source_id": "S7",
+      "suggested_source_id": null,
+      "audit_loop": 0,
+      "revised": false
+     },
+     {
+      "claim_id": "C20",
+      "text": "In the STEP 1 Extension, participants moved from a 17.3% peak weight loss to roughly 5.6% net loss one year after semaglutide withdrawal.",
+      "anchor": "**STEP 1 Extension:** One year after semaglutide withdrawal, participants regained about two-thirds of prior weight loss, moving from a 17.3% peak loss to roughly 5.6% net loss [S7].",
+      "cited_source_ids": [
+       "S7"
+      ],
+      "verdict": "supported",
+      "status": "verified",
+      "reasoning": "Snippet S7 explicitly states that participants moved from a 17.3% peak loss back to roughly 5.6% net weight loss one year after withdrawal.",
+      "supporting_quote": "from a 17.3% peak loss back to roughly 5.6% net.",
+      "supporting_source_id": "S7",
+      "suggested_source_id": null,
+      "audit_loop": 0,
+      "revised": false
+     },
+     {
+      "claim_id": "C48",
+      "text": "In the SURMOUNT-4 Trial, switching from tirzepatide to placebo produced a regain of about 14 percentage points in a year.",
+      "anchor": "**SURMOUNT-4 Trial:** Switching from tirzepatide to placebo produced a regain of about 14 percentage points in a year, whereas continuous treatment yielded a further 5.5% loss [S2][S8].",
+      "cited_source_ids": [
+       "S2",
+       "S8"
+      ],
+      "verdict": "supported",
+      "status": "verified",
+      "reasoning": "S2 directly states that in SURMOUNT-4 those switched from tirzepatide to placebo regained about 14 percentage points in a year.",
+      "supporting_quote": "and in SURMOUNT-4 those switched from tirzepatide to placebo regained about 14 percentage points in a year.",
+      "supporting_source_id": "S2",
+      "suggested_source_id": null,
+      "audit_loop": 2,
+      "revised": true
+     },
+     {
+      "claim_id": "C49",
+      "text": "In the SURMOUNT-4 Trial, continuous treatment with tirzepatide yielded a further 5.5% loss.",
+      "anchor": "**SURMOUNT-4 Trial:** Switching from tirzepatide to placebo produced a regain of about 14 percentage points in a year, whereas continuous treatment yielded a further 5.5% loss [S2][S8].",
+      "cited_source_ids": [
+       "S2",
+       "S8"
+      ],
+      "verdict": "supported",
+      "status": "verified",
+      "reasoning": "S8 explicitly verifies that in SURMOUNT-4 continued treatment yielded a further 5.5% loss.",
+      "supporting_quote": "In SURMOUNT-4 (Aronne 2024), a placebo switch after tirzepatide produced a mean 14.0% weight regain, versus a further 5.5% loss on continued treatment.",
+      "supporting_source_id": "S8",
+      "suggested_source_id": null,
+      "audit_loop": 2,
+      "revised": true
+     },
+     {
+      "claim_id": "C23",
+      "text": "Across trials, key clinical markers including blood pressure, lipids, HbA1c, and C-reactive protein (CRP) tracked weight back toward baseline after withdrawal.",
+      "anchor": "**Cardiometabolic Reversal:** Key clinical markers—including blood pressure, lipids, HbA1c, and C-reactive protein (CRP)—tracked weight back toward baseline after withdrawal across trials [S9].",
+      "cited_source_ids": [
+       "S9"
+      ],
+      "verdict": "supported",
+      "status": "verified",
+      "reasoning": "Snippet S9 explicitly states that cardiometabolic markers including blood pressure, lipids, HbA1c, and CRP tracked weight back toward baseline after withdrawal across trials.",
+      "supporting_quote": "Cardiometabolic markers (blood pressure, lipids, HbA1c, CRP) tracked weight back toward baseline after withdrawal in all three trials.",
+      "supporting_source_id": "S9",
+      "suggested_source_id": null,
+      "audit_loop": 0,
+      "revised": false
+     }
+    ],
+    "sources": [
+     {
+      "source_id": "S1",
+      "url": "https://trytrimi.com/blog/glp1-long-term-effects-maintenance",
+      "title": "Tirzepatide and Semaglutide: Long-Term Effects and Maintenance",
+      "verbatim_snippet": "STEP 5 Trial: Semaglutide users maintained 15% weight loss after 2 years of continuous treatment",
+      "sub_question": "What is the long-term effectiveness and weight maintenance efficacy of GLP-1 receptor agonists over multi-year clinical trials?",
+      "published_date": null,
+      "quote_verified": true,
+      "cited": true,
+      "citation_count": 2
+     },
+     {
+      "source_id": "S2",
+      "url": "https://acibademinternational.com/blog/glp-1-long-term-effects-what-multi-year-studies-show-about-staying-on-these-medicines",
+      "title": "GLP-1 Long Term Effects: What Multi-Year Studies Show",
+      "verbatim_snippet": "In the STEP 1 extension, participants regained about two-thirds of their lost weight within a year of stopping semaglutide, and in SURMOUNT-4 those switched from tirzepatide to placebo regained about 14 percentage points in a year.",
+      "sub_question": "What is the long-term effectiveness and weight maintenance efficacy of GLP-1 receptor agonists over multi-year clinical trials?",
+      "published_date": null,
+      "quote_verified": true,
+      "cited": true,
+      "citation_count": 2
+     },
+     {
+      "source_id": "S3",
+      "url": "https://acibademinternational.com/blog/glp-1-long-term-effects-what-multi-year-studies-show-about-staying-on-these-medicines",
+      "title": "GLP-1 Long Term Effects: What Multi-Year Studies Show",
+      "verbatim_snippet": "The longest randomized weight-management data, from the SELECT trial, show average weight loss of about 10 percent holding steady for four years without rising doses.",
+      "sub_question": "What is the long-term effectiveness and weight maintenance efficacy of GLP-1 receptor agonists over multi-year clinical trials?",
+      "published_date": null,
+      "quote_verified": true,
+      "cited": true,
+      "citation_count": 1
+     },
+     {
+      "source_id": "S4",
+      "url": "https://meagain.com/blog/weight-gain-after-stopping-glp-1",
+      "title": "What Causes Weight Gain After Stopping GLP-1 (And How to Reduce It) | MeAgain",
+      "verbatim_snippet": "When GLP-1 medications are discontinued, ghrelin (the hunger hormone) rebounds while leptin sensitivity remains blunted, creating a state in which hunger signals are louder and fullness signals are quieter.",
+      "sub_question": "What physiological mechanisms and body composition changes occur upon the cessation or withdrawal of GLP-1 medication?",
+      "published_date": null,
+      "quote_verified": true,
+      "cited": true,
+      "citation_count": 2
+     },
+     {
+      "source_id": "S5",
+      "url": "https://getradiantresults.com/maintaining-results-after-stopping-glp-1",
+      "title": "Maintaining Results After Stopping GLP-1 Medications",
+      "verbatim_snippet": "A meaningful share of weight lost on GLP-1 medications can come from lean muscle tissue, lowering resting calorie burn and making fat regain more likely after stopping.",
+      "sub_question": "What physiological mechanisms and body composition changes occur upon the cessation or withdrawal of GLP-1 medication?",
+      "published_date": null,
+      "quote_verified": true,
+      "cited": true,
+      "citation_count": 2
+     },
+     {
+      "source_id": "S6",
+      "url": "https://glp3weightloss.com/blog/glp1-drug-holidays-dose-tapering-weight-regain",
+      "title": "GLP-1 Drug Holidays and Tapering: Weight Regain Evidence",
+      "verbatim_snippet": "Upon discontinuation, gastric transit returns to baseline within 1–2 weeks, removing a key mechanical satiety driver.",
+      "sub_question": "What physiological mechanisms and body composition changes occur upon the cessation or withdrawal of GLP-1 medication?",
+      "published_date": null,
+      "quote_verified": true,
+      "cited": true,
+      "citation_count": 2
+     },
+     {
+      "source_id": "S7",
+      "url": "https://blackwellbiolabs.com/research/weight-regain-after-stopping-glp-1",
+      "title": "Weight Regain After Stopping GLP-1s: What the Withdrawal Data Shows | Research Guide | Blackwell BioLabs",
+      "verbatim_snippet": "In the STEP 1 extension (Wilding 2022), participants regained about two-thirds of prior weight loss one year after semaglutide withdrawal: from a 17.3% peak loss back to roughly 5.6% net.",
+      "sub_question": "What rate of weight regain and cardiometabolic reversal is documented in clinical studies following GLP-1 treatment discontinuation?",
+      "published_date": null,
+      "quote_verified": true,
+      "cited": true,
+      "citation_count": 2
+     },
+     {
+      "source_id": "S8",
+      "url": "https://blackwellbiolabs.com/research/weight-regain-after-stopping-glp-1",
+      "title": "Weight Regain After Stopping GLP-1s: What the Withdrawal Data Shows | Research Guide | Blackwell BioLabs",
+      "verbatim_snippet": "In SURMOUNT-4 (Aronne 2024), a placebo switch after tirzepatide produced a mean 14.0% weight regain, versus a further 5.5% loss on continued treatment.",
+      "sub_question": "What rate of weight regain and cardiometabolic reversal is documented in clinical studies following GLP-1 treatment discontinuation?",
+      "published_date": null,
+      "quote_verified": true,
+      "cited": true,
+      "citation_count": 2
+     },
+     {
+      "source_id": "S9",
+      "url": "https://blackwellbiolabs.com/research/weight-regain-after-stopping-glp-1",
+      "title": "Weight Regain After Stopping GLP-1s: What the Withdrawal Data Shows | Research Guide | Blackwell BioLabs",
+      "verbatim_snippet": "Cardiometabolic markers (blood pressure, lipids, HbA1c, CRP) tracked weight back toward baseline after withdrawal in all three trials.",
+      "sub_question": "What rate of weight regain and cardiometabolic reversal is documented in clinical studies following GLP-1 treatment discontinuation?",
+      "published_date": null,
+      "quote_verified": true,
+      "cited": true,
+      "citation_count": 2
+     },
+     {
+      "source_id": "S10",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11271387",
+      "title": "Long-term weight loss effects of semaglutide in obesity without diabetes in the SELECT trial",
+      "verbatim_snippet": "For those in the semaglutide group, the weight-loss trajectory continued to week 65 and then was sustained for the study period through week 208 (−10.2% for the semaglutide group, −1.5% for the placebo group; treatment difference −8.7%; 95% CI −9.42 to −7.88; P < 0.0001).",
+      "sub_question": "Continuous treatment with GLP-1 receptor agonists maintains weight losses between 10% and 15% for up to four years.",
+      "published_date": null,
+      "quote_verified": true,
+      "cited": false,
+      "citation_count": 0
+     },
+     {
+      "source_id": "S11",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11271387",
+      "title": "Long-term weight loss effects of semaglutide in obesity without diabetes in the SELECT trial",
+      "verbatim_snippet": "At 208 weeks, semaglutide was associated with mean reduction in weight (−10.2%), waist circumference (−7.7 cm) and waist-to-height ratio (−6.9%) versus placebo (−1.5%, −1.3 cm and −1.0%, respectively; P < 0.0001 for all comparisons versus placebo).",
+      "sub_question": "Continuous treatment with GLP-1 receptor agonists maintains weight losses between 10% and 15% for up to four years.",
+      "published_date": null,
+      "quote_verified": true,
+      "cited": false,
+      "citation_count": 0
+     },
+     {
+      "source_id": "S12",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11271387",
+      "title": "Long-term weight loss effects of semaglutide in obesity without diabetes in the SELECT trial",
+      "verbatim_snippet": "Indeed, in our first on-treatment analysis at week 208, weight loss was greater (−11.7% for semaglutide) compared with the in-trial analysis (−10.2% for semaglutide).",
+      "sub_question": "Continuous treatment with GLP-1 receptor agonists maintains weight losses between 10% and 15% for up to four years.",
+      "published_date": null,
+      "quote_verified": true,
+      "cited": false,
+      "citation_count": 0
+     },
+     {
+      "source_id": "S13",
+      "url": "https://www.epocrates.com/online/article/select-trial-new-data-shows-semaglutide-weight-loss-sustained-up-to-four",
+      "title": "SELECT trial: New data shows semaglutide weight loss sustained up to four years | epocrates",
+      "verbatim_snippet": "According to this latest analysis, at four years, the percentage of weight loss was roughly sustained and stood at a mean reduction of 10.2%.",
+      "sub_question": "Continuous treatment with GLP-1 receptor agonists holds a 10% weight loss steady for up to four years in SELECT.",
+      "published_date": null,
+      "quote_verified": true,
+      "cited": false,
+      "citation_count": 0
+     },
+     {
+      "source_id": "S14",
+      "url": "https://www.incarenow.com/how-to-manage-semaglutides-long-term-effects-safely",
+      "title": "How to Manage Semaglutide's Long Term Effects Safely | InCare",
+      "verbatim_snippet": "The SELECT trial found that weight loss remained steady for up to four years in adults with obesity who did not have diabetes.",
+      "sub_question": "Continuous treatment with GLP-1 receptor agonists holds a 10% weight loss steady for up to four years in SELECT.",
+      "published_date": null,
+      "quote_verified": true,
+      "cited": true,
+      "citation_count": 2
+     },
+     {
+      "source_id": "S15",
+      "url": "https://www.medchemexpress.com/at/de/publications/38740993.html",
+      "title": "Long-term weight loss effects of semaglutide in obesity without diabetes in the SELECT trial PMID: 38740993 | MedChemExpress",
+      "verbatim_snippet": "At 208 weeks, semaglutide was associated with mean reduction in weight (-10.2%), waist circumference (-7.7 cm) and waist-to-height ratio (-6.9%) versus placebo (-1.5%, -1.3 cm and -1.0%, respectively; P < 0.0001 for all comparisons versus placebo).",
+      "sub_question": "Continuous treatment with GLP-1 receptor agonists holds a 10% weight loss steady for up to four years in SELECT.",
+      "published_date": null,
+      "quote_verified": true,
+      "cited": false,
+      "citation_count": 0
+     },
+     {
+      "source_id": "S16",
+      "url": "https://utsouthwestern.elsevierpure.com/en/publications/weight-regain-and-cardiometabolic-effects-after-withdrawal-of-sem",
+      "title": "Weight regain and cardiometabolic effects after withdrawal of semaglutide: The STEP 1 trial extension - University of Texas Southwestern Medical Center",
+      "verbatim_snippet": "From week 0 to week 68, mean weight loss was 17.3% (SD: 9.3%) with semaglutide and 2.0% (SD: 6.1%) with placebo.",
+      "sub_question": "In the STEP 1 extension trial, participants regained roughly two-thirds of their lost weight within one year of semaglutide withdrawal.",
+      "published_date": null,
+      "quote_verified": true,
+      "cited": false,
+      "citation_count": 0
+     },
+     {
+      "source_id": "S17",
+      "url": "https://utsouthwestern.elsevierpure.com/en/publications/weight-regain-and-cardiometabolic-effects-after-withdrawal-of-sem",
+      "title": "Weight regain and cardiometabolic effects after withdrawal of semaglutide: The STEP 1 trial extension - University of Texas Southwestern Medical Center",
+      "verbatim_snippet": "Following treatment withdrawal, semaglutide and placebo participants regained 11.6 (SD: 7.7) and 1.9 (SD: 4.8) percentage points of lost weight, respectively, by week 120, resulting in net losses of 5.6% (SD: 8.9%) and 0.1% (SD: 5.8%), respectively, from week 0 to week 120.",
+      "sub_question": "In the STEP 1 extension trial, participants regained roughly two-thirds of their lost weight within one year of semaglutide withdrawal.",
+      "published_date": null,
+      "quote_verified": true,
+      "cited": false,
+      "citation_count": 0
+     },
+     {
+      "source_id": "S18",
+      "url": "https://utsouthwestern.elsevierpure.com/en/publications/weight-regain-and-cardiometabolic-effects-after-withdrawal-of-sem",
+      "title": "Weight regain and cardiometabolic effects after withdrawal of semaglutide: The STEP 1 trial extension - University of Texas Southwestern Medical Center",
+      "verbatim_snippet": "One year after withdrawal of once-weekly subcutaneous semaglutide 2.4 mg and lifestyle intervention, participants regained two-thirds of their prior weight loss, with similar changes in cardiometabolic variables.",
+      "sub_question": "In the STEP 1 extension trial, participants regained roughly two-thirds of their lost weight within one year of semaglutide withdrawal.",
+      "published_date": null,
+      "quote_verified": true,
+      "cited": true,
+      "citation_count": 1
+     }
+    ],
+    "audit_rounds": [
+     {
+      "loop": 0,
+      "total": 24,
+      "verified": 13,
+      "needs_check": 11,
+      "conflicting": 0,
+      "failed_claim_ids": [
+       "C2",
+       "C4",
+       "C5",
+       "C7",
+       "C10",
+       "C12",
+       "C17",
+       "C18",
+       "C21",
+       "C22",
+       "C24"
+      ],
+      "decision": "remediate",
+      "reason": "11 of 24 claims flagged; re-researching them."
+     },
+     {
+      "loop": 1,
+      "total": 25,
+      "verified": 18,
+      "needs_check": 7,
+      "conflicting": 0,
+      "failed_claim_ids": [
+       "C27",
+       "C29",
+       "C30",
+       "C31",
+       "C36",
+       "C38",
+       "C40"
+      ],
+      "decision": "remediate",
+      "reason": "7 of 25 claims flagged; re-researching them."
+     },
+     {
+      "loop": 2,
+      "total": 22,
+      "verified": 22,
+      "needs_check": 0,
+      "conflicting": 0,
+      "failed_claim_ids": [],
+      "decision": "finalize",
+      "reason": "All 22 claims passed the audit."
+     }
+    ],
+    "revisions": [
+     {
+      "loop": 1,
+      "edit_id": "E1",
+      "before": "Continuous treatment with GLP-1 receptor agonists provides durable long-term weight reduction, maintaining losses between 10% and 15% for up to four years [S1][S3].",
+      "after": "Continuous treatment with GLP-1 receptor agonists provides durable long-term weight reduction, maintaining a 15% loss after 2 years in STEP 5 and holding a 10% loss steady for up to four years in SELECT [S1][S3].",
+      "claim_ids": [
+       "C2"
+      ]
+     },
+     {
+      "loop": 1,
+      "edit_id": "E2",
+      "before": "However, stopping medication triggers physiological shifts and rapid weight regain [S4][S5][S6].",
+      "after": "However, stopping medication triggers physiological shifts that promote weight regain [S4][S5][S6].",
+      "claim_ids": [
+       "C4"
+      ]
+     },
+     {
+      "loop": 1,
+      "edit_id": "E3",
+      "before": "Clinical trials show patients typically regain roughly two-thirds of their lost weight within one year of withdrawal, accompanied by a reversal of cardiometabolic improvements [S7][S8][S9].",
+      "after": "In the STEP 1 extension trial, participants regained roughly two-thirds of their lost weight within one year of semaglutide withdrawal, while cardiometabolic improvements tracked back toward baseline across multiple trials [S7][S9].",
+      "claim_ids": [
+       "C5"
+      ]
+     },
+     {
+      "loop": 1,
+      "edit_id": "E4",
+      "before": "Continuous administration of GLP-1 receptor agonists yields sustained weight loss over extended periods.",
+      "after": "Continuous administration of GLP-1 receptor agonists yields sustained weight loss for up to four years [S1][S3].",
+      "claim_ids": [
+       "C7"
+      ]
+     },
+     {
+      "loop": 1,
+      "edit_id": "E5",
+      "before": "When GLP-1 treatment is discontinued, several physiological mechanisms promote weight rebound.",
+      "after": "When GLP-1 treatment is discontinued, several physiological mechanisms, including hormonal shifts and changes in calorie burn, promote weight rebound [S4][S5].",
+      "claim_ids": [
+       "C10"
+      ]
+     },
+     {
+      "loop": 1,
+      "edit_id": "E6",
+      "before": "Gastric transit returns to baseline within 1–2 weeks post-cessation, removing a primary mechanical satiety driver [S6].",
+      "after": "Gastric transit returns to baseline within 1–2 weeks post-cessation, removing a key mechanical satiety driver [S6].",
+      "claim_ids": [
+       "C12"
+      ]
+     },
+     {
+      "loop": 1,
+      "edit_id": "E7",
+      "before": "Withdrawal studies demonstrate substantial weight regain and physiological reversal following treatment cessation.",
+      "after": "Withdrawal studies demonstrate substantial weight regain and physiological reversal following treatment cessation [S7][S8][S9].",
+      "claim_ids": [
+       "C17",
+       "C18"
+      ]
+     },
+     {
+      "loop": 1,
+      "edit_id": "E8",
+      "before": "**SURMOUNT-4 Trial:** Switching from tirzepatide to placebo produced a mean 14.0% weight regain over one year, whereas continuous treatment yielded a further 5.5% loss [S8].",
+      "after": "**SURMOUNT-4 Trial:** Switching from tirzepatide to placebo produced a mean 14.0% weight regain in a year, whereas continuous treatment yielded a further 5.5% loss [S2][S8].",
+      "claim_ids": [
+       "C21",
+       "C22"
+      ]
+     },
+     {
+      "loop": 1,
+      "edit_id": "E9",
+      "before": "Existing trial data focus heavily on abrupt drug withdrawal or continuous usage.",
+      "after": "",
+      "claim_ids": [
+       "C24"
+      ]
+     },
+     {
+      "loop": 2,
+      "edit_id": "E1",
+      "before": "Continuous treatment with GLP-1 receptor agonists provides durable long-term weight reduction, maintaining a 15% loss after 2 years in STEP 5 and holding a 10% loss steady for up to four years in SELECT [S1][S3].",
+      "after": "Continuous treatment with GLP-1 receptor agonists provides durable long-term weight reduction, maintaining a 15% loss after 2 years in STEP 5 and holding steady for up to four years in SELECT [S1][S14].",
+      "claim_ids": [
+       "C27"
+      ]
+     },
+     {
+      "loop": 2,
+      "edit_id": "E2",
+      "before": "In the STEP 1 extension trial, participants regained roughly two-thirds of their lost weight within one year of semaglutide withdrawal, while cardiometabolic improvements tracked back toward baseline across multiple trials [S7][S9].",
+      "after": "In the STEP 1 extension trial, participants regained roughly two-thirds of their lost weight within a year of stopping semaglutide, with similar changes in cardiometabolic variables [S2][S18].",
+      "claim_ids": [
+       "C29",
+       "C30"
+      ]
+     },
+     {
+      "loop": 2,
+      "edit_id": "E3",
+      "before": "Continuous administration of GLP-1 receptor agonists yields sustained weight loss for up to four years [S1][S3].",
+      "after": "Continuous administration of GLP-1 receptor agonists yields sustained weight loss for up to four years [S14].",
+      "claim_ids": [
+       "C31"
+      ]
+     },
+     {
+      "loop": 2,
+      "edit_id": "E4",
+      "before": "Gastric transit returns to baseline within 1–2 weeks post-cessation, removing a key mechanical satiety driver [S6].",
+      "after": "Upon discontinuation, gastric transit returns to baseline within 1–2 weeks, removing a key mechanical satiety driver [S6].",
+      "claim_ids": [
+       "C36"
+      ]
+     },
+     {
+      "loop": 2,
+      "edit_id": "E5",
+      "before": "Withdrawal studies demonstrate substantial weight regain and physiological reversal following treatment cessation [S7][S8][S9].",
+      "after": "Withdrawal studies demonstrate substantial weight regain, with cardiometabolic markers tracking back toward baseline following treatment cessation [S7][S8][S9].",
+      "claim_ids": [
+       "C38"
+      ]
+     },
+     {
+      "loop": 2,
+      "edit_id": "E6",
+      "before": "**SURMOUNT-4 Trial:** Switching from tirzepatide to placebo produced a mean 14.0% weight regain in a year, whereas continuous treatment yielded a further 5.5% loss [S2][S8].",
+      "after": "**SURMOUNT-4 Trial:** Switching from tirzepatide to placebo produced a regain of about 14 percentage points in a year, whereas continuous treatment yielded a further 5.5% loss [S2][S8].",
+      "claim_ids": [
+       "C40"
+      ]
+     }
+    ],
+    "metrics": {
+     "faithfulness_score": 1.0,
+     "total_claims": 22,
+     "verified": 22,
+     "needs_check": 0,
+     "conflicting": 0,
+     "revised_claims": 13,
+     "audit_loops": 2,
+     "sources_found": 18,
+     "sources_cited": 11,
+     "spent_usd": 0.203849,
+     "budget_usd": 0.3,
+     "total_tokens": 109141,
+     "elapsed_s": 468.18,
+     "budget_exceeded": false,
+     "audited": true,
+     "halt_reason": "passed"
+    },
+    "models_used": {
+     "scope": "gemini-3.6-flash",
+     "compressor": "gemini-3.5-flash-lite",
+     "synthesizer": "gemini-3.8-flash",
+     "claim_extractor": "gemini-3.5-flash-lite",
+     "auditor": "gemini-3.8-flash",
+     "supervisor": "gemini-3.6-flash"
+    },
+    "notice": null
+   }
+  }
+ ]
+}
