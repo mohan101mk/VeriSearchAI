@@ -194,7 +194,8 @@ REVISE_SYSTEM = """You revise a research report after a strict citation audit. Y
 
 For each edit_id return a replacement sentence that will pass the audit:
 - Every fact in it must be explicitly stated by the snippet of a source you cite. Use only registry ids.
-- Fix the citation if another source states the fact (misattributed); correct numbers, dates and qualifiers to match the snippet; narrow over-broad scope; or state the disagreement and cite both sides if sources conflict.
+- Sources marked NEW were found specifically to check these claims. When one of them states the fact, keep the sentence's substance and cite it rather than weakening the sentence.
+- Otherwise fix the citation if another source states the fact (misattributed); correct numbers, dates and qualifiers to match the snippet; narrow over-broad scope; or state the disagreement and cite both sides if sources conflict.
 - If no snippet supports any useful part of the sentence, return an empty string to delete it.
 - Keep the report's tone; write one sentence (two at most); keep citations before the final full stop.
 Return exactly one rewrite per edit_id. Do not touch anything else."""
@@ -207,9 +208,15 @@ def revise_prompt(
     for e in edits:
         findings = "; ".join(f"{p.verdict}: {p.reasoning}" for p in e.problems)
         rows.append(json.dumps({"edit_id": e.edit_id, "sentence": e.sentence, "audit": findings}))
+    latest_loop = max((c.loop for c in registry), default=0)
+    new_ids = [c.source_id for c in registry if latest_loop > 0 and c.loop == latest_loop]
+    new_line = f"NEW sources from targeted re-research: {', '.join(new_ids)}\n\n" if new_ids else ""
     user = (
-        f"Research question: {query}\n\nFAILING SENTENCES:\n" + "\n".join(rows) + "\n\n"
-        f"EVIDENCE REGISTRY:\n\n{render_registry(registry, snippet_chars=1200)}\n\n"
+        f"Research question: {query}\n\nFAILING SENTENCES:\n"
+        + "\n".join(rows)
+        + "\n\n"
+        + new_line
+        + f"EVIDENCE REGISTRY:\n\n{render_registry(registry, snippet_chars=1200)}\n\n"
         f"FULL DRAFT (context only):\n{draft}"
     )
     return REVISE_SYSTEM, user

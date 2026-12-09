@@ -18,7 +18,7 @@ from app.graph.emit import emit, emit_usage
 from app.graph.utils.budget import AccountingUpdate, accounting, over_budget
 from app.graph.utils.text import CITATION_GROUP_RE, SOURCE_ID_RE, word_count
 from app.runtime import RunContext
-from app.schemas.domain import ClaimAudit, UsageEntry
+from app.schemas.domain import ClaimAudit, Revision, UsageEntry
 from app.schemas.events import DraftReady, PhaseChange
 from app.schemas.state import ResearchState
 
@@ -31,6 +31,7 @@ _REFERENCE_HEADING_RE = re.compile(
 class SynthesizerUpdate(AccountingUpdate):
     draft_markdown: str
     draft_revision: int
+    revisions: list[Revision]
 
 
 def normalise_citations(markdown: str) -> str:
@@ -48,7 +49,8 @@ def clean_draft(draft: ReportDraft) -> str:
     if not markdown.startswith("# "):
         markdown = f"# {draft.title.strip() or 'Research report'}\n\n{markdown}"
     markdown = _REFERENCE_HEADING_RE.sub("", markdown).strip()
-    return normalise_citations(markdown) + "\n"
+    # Tidy once up front so later surgical edits leave untouched sentences byte-identical.
+    return _tidy(normalise_citations(markdown))
 
 
 def no_evidence_report(query: str) -> str:
@@ -81,11 +83,15 @@ def _tidy(markdown: str) -> str:
 
 
 def apply_rewrites(
-    markdown: str, edits: list[EditRequest], revision: RevisionOutput
-) -> tuple[str, int]:
-    """Replace each failing sentence with its rewrite (empty rewrite deletes it)."""
+    markdown: str, edits: list[EditRequest], revision: RevisionOutput, *, loop: int
+) -> tuple[str, list[Revision]]:
+    """Replace each failing sentence with its rewrite (empty rewrite deletes it).
+
+    Returns the new markdown and a record of every change: the original sentence
+    is kept in the record so nothing silently disappears from the audit trail.
+    """
     replacement_for = {r.edit_id: r.replacement.strip() for r in revision.rewrites}
-    applied = 0
+    applied: list[Revision] = []
     for edit in edits:
         replacement = replacement_for.get(edit.edit_id)
         if replacement is None or edit.sentence not in markdown:
@@ -94,7 +100,15 @@ def apply_rewrites(
         if replacement == edit.sentence:
             continue
         markdown = markdown.replace(edit.sentence, replacement, 1)
-        applied += 1
+        applied.append(
+            Revision(
+                loop=loop,
+                edit_id=edit.edit_id,
+                before=edit.sentence,
+                after=replacement,
+                claim_ids=tuple(p.claim_id for p in edit.problems),
+            )
+        )
     return _tidy(markdown), applied
 
 
@@ -102,7 +116,7 @@ async def synthesizer_node(state: ResearchState, runtime: Runtime[RunContext]) -
     ctx = runtime.context
     registry = state["evidence"]
     usage: list[UsageEntry] = []
-    applied = 0
+    applied: list[Revision] = []
 
     if state["draft_revision"] == 0:
         emit(
@@ -142,7 +156,9 @@ async def synthesizer_node(state: ResearchState, runtime: Runtime[RunContext]) -
             )
             usage.extend(revision_result.usage)
             emit_usage(revision_result.usage)
-            markdown, applied = apply_rewrites(markdown, edits, revision_result.value)
+            markdown, applied = apply_rewrites(
+                markdown, edits, revision_result.value, loop=state["audit_loop_count"]
+            )
 
     revision = state["draft_revision"] + 1
     emit(
@@ -150,10 +166,16 @@ async def synthesizer_node(state: ResearchState, runtime: Runtime[RunContext]) -
             revision=revision,
             markdown=markdown,
             word_count=word_count(markdown),
-            edits_applied=applied,
+            edits_applied=len(applied),
+            revisions=applied,
         )
     )
-    return SynthesizerUpdate(draft_markdown=markdown, draft_revision=revision, **accounting(usage))
+    return SynthesizerUpdate(
+        draft_markdown=markdown,
+        draft_revision=revision,
+        revisions=applied,
+        **accounting(usage),
+    )
 
 
 def route_after_synthesis(state: ResearchState) -> Literal["auditor", "finalize"]:

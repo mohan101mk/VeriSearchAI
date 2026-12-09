@@ -5,7 +5,7 @@ from __future__ import annotations
 from pydantic import BaseModel, ConfigDict
 
 from app.config import Depth
-from app.schemas.domain import AuditRound, ClaimAudit, HaltReason
+from app.schemas.domain import AuditRound, ClaimAudit, HaltReason, Revision
 
 
 class SourceEntry(BaseModel):
@@ -55,6 +55,7 @@ class FinalReport(BaseModel):
     claims: tuple[ClaimAudit, ...]
     sources: tuple[SourceEntry, ...]
     audit_rounds: tuple[AuditRound, ...]
+    revisions: tuple[Revision, ...]
     metrics: ReportMetrics
     models_used: dict[str, str]  # role -> model that actually answered (last call)
     notice: str | None = None

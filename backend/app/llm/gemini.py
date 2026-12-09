@@ -21,6 +21,7 @@ import time
 from dataclasses import dataclass
 from typing import Final
 
+import httpx
 from google import genai
 from google.genai import errors as genai_errors
 from google.genai import types
@@ -55,6 +56,8 @@ _THINKING: Final[dict[ThinkingLevel, types.ThinkingLevel | None]] = {
     "medium": types.ThinkingLevel.MEDIUM,
     "high": types.ThinkingLevel.HIGH,
 }
+
+OVERLOAD_COOLDOWN_S = 120.0
 
 _RETRY_DELAY_RE = re.compile(r"retryDelay'?\"?\s*[:=]\s*'?\"?(\d+(?:\.\d+)?)s")
 
@@ -172,6 +175,7 @@ class GeminiClient:
         settings = self._settings
         use_thinking = thinking
         parse_failures = 0
+        overloaded = 0
         for attempt in range(settings.llm_max_attempts):
             config = types.GenerateContentConfig(
                 system_instruction=system,
@@ -205,13 +209,25 @@ class GeminiClient:
                     MODEL_HEALTH.disable(model, delay, summary)
                     failures.append(summary)
                     return None
+                if err.code == 503:
+                    # "Model is experiencing high demand": fail over fast instead of
+                    # queueing behind an overloaded model, and park it briefly.
+                    overloaded += 1
+                    if overloaded >= 2:
+                        MODEL_HEALTH.disable(model, OVERLOAD_COOLDOWN_S, summary)
+                        failures.append(summary)
+                        return None
                 wait = max(delay, min(2**attempt, 20)) + random.uniform(0, 0.5)
                 log.info("retrying %s in %.1fs (%s)", model, wait, summary)
                 await asyncio.sleep(wait)
                 continue
-            except (TimeoutError, OSError) as err:  # httpx network errors subclass OSError
-                await asyncio.sleep(min(2**attempt, 20))
+            except (TimeoutError, OSError, httpx.TransportError) as err:
                 failures.append(f"{model}: {type(err).__name__}")
+                if isinstance(err, TimeoutError | httpx.TimeoutException):
+                    # A model that times out once will likely do so again: move on.
+                    MODEL_HEALTH.disable(model, OVERLOAD_COOLDOWN_S, "timeout")
+                    return None
+                await asyncio.sleep(min(2**attempt, 20))
                 continue
 
             meta = response.usage_metadata

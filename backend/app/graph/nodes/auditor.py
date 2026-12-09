@@ -299,11 +299,13 @@ async def auditor_node(state: ResearchState, runtime: Runtime[RunContext]) -> Au
                 loop=loop,
                 claim_id=audit.claim_id,
                 claim_text=audit.text,
+                anchor=audit.anchor,
                 cited_source_ids=list(audit.cited_source_ids),
                 verdict=audit.verdict,
                 status=audit.status,
                 reasoning=audit.reasoning,
                 supporting_quote=audit.supporting_quote,
+                supporting_source_id=audit.supporting_source_id,
                 suggested_source_id=audit.suggested_source_id,
                 reused=audit.claim_id in reused_ids,
             )

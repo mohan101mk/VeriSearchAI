@@ -18,6 +18,7 @@ from app.schemas.domain import (
     ClaimAudit,
     EvidenceChunk,
     HaltReason,
+    Revision,
     SubQuestion,
     UsageEntry,
     WorkerResult,
@@ -44,6 +45,7 @@ class ResearchState(TypedDict):
     total_tokens: Annotated[int, operator.add]
     spent_usd: Annotated[float, operator.add]
     audit_rounds: Annotated[list[AuditRound], operator.add]
+    revisions: Annotated[list[Revision], operator.add]
 
     # Single writer each.
     evidence: list[EvidenceChunk]  # the Evidence Registry (synthesizer)
@@ -91,6 +93,7 @@ def initial_state(
         total_tokens=0,
         spent_usd=0.0,
         audit_rounds=[],
+        revisions=[],
         evidence=[],
         draft_markdown="",
         draft_revision=0,

@@ -164,6 +164,7 @@ def finalize_node(state: ResearchState) -> FinalizeUpdate:
         claims=tuple(audits),
         sources=tuple(sources),
         audit_rounds=tuple(state["audit_rounds"]),
+        revisions=tuple(state["revisions"]),
         metrics=metrics,
         models_used=models_used,
         notice=notice_for(halt, state, flagged),

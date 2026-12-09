@@ -148,6 +148,16 @@ class ClaimAudit(Frozen):
     revised: bool = False  # the claim's sentence was rewritten by remediation
 
 
+class Revision(Frozen):
+    """A sentence the remediation pass rewrote. Nothing disappears: the original is kept."""
+
+    loop: int
+    edit_id: str
+    before: str
+    after: str  # "" when the sentence was deleted
+    claim_ids: tuple[str, ...]
+
+
 AuditDecision = Literal["remediate", "finalize"]
 HaltReason = Literal["passed", "loop_cap", "budget", "auditor_disabled", "no_claims"]
 

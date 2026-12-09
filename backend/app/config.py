@@ -97,9 +97,9 @@ class Settings(BaseSettings):
 
     # Two-tier model routing. Each value is a comma-separated fallback chain:
     # the first model that is available and within quota answers.
-    model_strong_chain: str = "gemini-3.1-pro-preview,gemini-3.8-flash,gemini-3.6-flash"
-    # The auditor deliberately falls back in a different order from the
-    # synthesizer so the writer and the checker differ whenever Pro is absent.
+    # gemini-3.8-flash sits behind 3.6-flash: in testing (Dec 2026) it returned
+    # frequent 503 "high demand" errors and very slow responses.
+    model_strong_chain: str = "gemini-3.1-pro-preview,gemini-3.6-flash,gemini-3.8-flash"
     model_auditor_chain: str = "gemini-3.1-pro-preview,gemini-3.6-flash,gemini-3.8-flash"
     model_fast_chain: str = "gemini-3.6-flash,gemini-3.5-flash-lite"
     model_cheap_chain: str = "gemini-3.5-flash-lite,gemini-3.6-flash"
@@ -115,7 +115,7 @@ class Settings(BaseSettings):
 
     llm_max_concurrency: int = Field(default=4, ge=1)
     llm_max_attempts: int = Field(default=4, ge=1)
-    llm_timeout_s: float = Field(default=120.0, gt=0)
+    llm_timeout_s: float = Field(default=90.0, gt=0)
     llm_max_retry_delay_s: float = Field(default=45.0, ge=0)
 
     # Search

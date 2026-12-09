@@ -75,7 +75,14 @@ async def evidence_registry_node(state: ResearchState) -> RegistryUpdate:
             total=len(registry),
             added=[
                 RegisteredSource(
-                    source_id=c.source_id, url=c.url, title=c.title, worker_id=c.task_id
+                    source_id=c.source_id,
+                    url=c.url,
+                    title=c.title,
+                    worker_id=c.task_id,
+                    sub_question_id=c.sub_question_id,
+                    snippet=c.verbatim_snippet,
+                    published_date=c.published_date,
+                    quote_verified=c.quote_verified,
                 )
                 for c in added
             ],

@@ -64,6 +64,13 @@ async def test_full_graph_remediates_planted_misattribution(run_graph: Runner) -
     revised = [c for c in report.claims if c.revised]
     assert revised and fixed in revised[0].anchor
 
+    # Nothing disappears: the original wrong citation is kept in the revision trail.
+    (revision,) = report.revisions
+    assert revision.loop == 1
+    assert revision.claim_ids == (planted[0].claim_id,)
+    assert planted[0].anchor == revision.before
+    assert fixed in revision.after and revision.after == revised[0].anchor
+
 
 async def test_unchanged_sentences_reuse_verdicts_on_re_audit(run_graph: Runner) -> None:
     result = await run_graph()

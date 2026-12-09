@@ -12,7 +12,7 @@ from typing import Annotated, Literal
 from pydantic import BaseModel, ConfigDict, Field, TypeAdapter
 
 from app.config import Depth
-from app.schemas.domain import AuditDecision, ClaimStatus, Phase, Verdict, WorkerKind
+from app.schemas.domain import AuditDecision, ClaimStatus, Phase, Revision, Verdict, WorkerKind
 from app.schemas.report import FinalReport
 
 
@@ -92,6 +92,10 @@ class RegisteredSource(BaseModel):
     url: str
     title: str
     worker_id: str
+    sub_question_id: str
+    snippet: str
+    published_date: str | None
+    quote_verified: bool
 
 
 class EvidenceRegistered(_Event):
@@ -106,6 +110,7 @@ class DraftReady(_Event):
     markdown: str
     word_count: int
     edits_applied: int
+    revisions: list[Revision]
 
 
 class ClaimsExtracted(_Event):
@@ -120,11 +125,13 @@ class AuditVerdict(_Event):
     loop: int
     claim_id: str
     claim_text: str
+    anchor: str  # exact sentence in the current draft markdown
     cited_source_ids: list[str]
     verdict: Verdict
     status: ClaimStatus
     reasoning: str
     supporting_quote: str
+    supporting_source_id: str | None
     suggested_source_id: str | None
     reused: bool
 
