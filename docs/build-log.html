@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VeriSearch build log</title>
+<meta name="claude:search" content="A running build log for VeriSearch, a multi-agent deep research engine with an adversarial citation auditor. It lists build progress by step, every engineering decision with its reasoning and rejected alternatives, the model assigned to each agent, a timestamped work log, and open issues that need the owner. Plain black-on-white engineering notebook style with one yellow status marker.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1a1a19);--ink:light-dark(#111111,#ededeb);--mute:light-dark(#5c5c58,#a3a39e);--plane:light-dark(#d8d8d4,#2a2a28);--line:light-dark(#c9c9c4,#3a3a37);--hi:#ffe600;--hi-ink:#111}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+pre,.scroll{overflow-x:auto}code{font:14px/1.4 "JetBrains Mono",ui-monospace,monospace;overflow-wrap:anywhere}
+html{scroll-padding-top:72px}
+main{max-width:1240px;margin:0 auto;padding:0 20px 80px}
+header{padding:56px 0 28px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:40px;align-items:end}
+h1{font-weight:500;font-size:clamp(32px,5vw,52px);line-height:1.05;margin:0 0 14px;letter-spacing:-.01em}
+h2{font-weight:500;font-size:28px;line-height:1.1;margin:0 0 6px}
+h3{font-size:17px;margin:0 0 4px;font-weight:700}
+p{margin:0 0 10px;max-width:70ch}
+.lede{font-size:18px;color:var(--mute)}
+.status{background:var(--hi);color:var(--hi-ink);padding:18px 20px}
+.status b{display:block;font-size:20px;line-height:1.2;margin-bottom:6px}
+.status small{font-size:14px}
+nav{display:flex;gap:18px;flex-wrap:nowrap;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);padding:12px 0;margin-bottom:40px}
+nav a{color:var(--ink);text-decoration:none;font-weight:500;white-space:nowrap}
+nav a:hover{text-decoration:underline}
+@media(min-width:900px){nav{position:sticky;top:0;background:var(--bg);z-index:2}}
+section{margin:0 0 64px}
+.sub{color:var(--mute);margin-bottom:22px}
+.steps{display:grid;gap:6px}
+.step{display:grid;grid-template-columns:28px minmax(0,1fr) 110px;gap:12px;align-items:center;padding:10px 12px;background:var(--plane)}
+.step i{font-style:normal;width:14px;height:14px;border:2px solid var(--ink);display:block}
+.step.done i{background:var(--ink)}
+.step.now{background:var(--hi);color:var(--hi-ink)}.step.now i{border-color:var(--hi-ink);background:linear-gradient(90deg,var(--hi-ink) 50%,transparent 50%)}
+.step span:last-child{font-size:14px;text-align:right}
+.models{width:100%;border-collapse:collapse}
+.models th,.models td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.models th{font-weight:500;color:var(--mute);font-size:14px}
+.dec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;border-top:1px solid var(--ink)}
+.dec article{padding:20px 20px 22px 0;border-bottom:1px solid var(--line)}
+.dec article:nth-child(odd){padding-right:28px}
+.dec article:nth-child(even){padding-left:28px;border-left:1px solid var(--line)}
+.dec .why{margin-top:6px}
+.dec .alt{color:var(--mute);font-size:15px}
+.tag{display:inline-block;font-size:13px;padding:1px 8px;border:1px solid var(--ink);margin-bottom:8px}
+.log{border-left:2px solid var(--ink);margin-left:6px}
+.log div{padding:0 0 18px 20px;position:relative}
+.log div::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;background:var(--bg);border:2px solid var(--ink)}
+.log time{font-size:14px;color:var(--mute);display:block}
+.issues li{margin-bottom:10px}
+@media(max-width:760px){header{grid-template-columns:minmax(0,1fr)}.dec{grid-template-columns:minmax(0,1fr)}.dec article:nth-child(n){padding:18px 0;border-left:0}.step{grid-template-columns:24px minmax(0,1fr)}.step span:last-child{grid-column:2;text-align:left}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<main>
+<header>
+  <div>
+    <h1>VeriSearch build log</h1>
+    <p class="lede">A deep-research agent that audits its own citations against verbatim source text. This page records what was built, every decision taken while you were away, and why.</p>
+  </div>
+  <div class="status" id="status"></div>
+</header>
+<nav class="scroll"><a href="#progress">Progress</a><a href="#models">Models</a><a href="#decisions">Decisions</a><a href="#log">Work log</a><a href="#issues">Needs you</a></nav>
+
+<section id="progress">
+  <h2>Progress</h2>
+  <p class="sub">Eight build steps, in order. Spec: verisearch_autonomous_build_spec.md.</p>
+  <div class="steps" id="steps"></div>
+</section>
+
+<section id="models">
+  <h2>Which model runs each agent</h2>
+  <p class="sub">Each role tries its chain left to right. A model that answers "quota limit 0" or "not found" is skipped for the rest of the process; a busy model (503) or rate limit (429) is retried with backoff first.</p>
+  <div class="scroll"><table class="models stack" id="modeltable"><thead><tr><th>Agent role</th><th>Chain (first = preferred)</th><th>Why</th></tr></thead><tbody></tbody></table></div>
+</section>
+
+<section id="decisions">
+  <h2>Decisions and the reasons for them</h2>
+  <p class="sub">Newest first. Grey text is what I considered and rejected.</p>
+  <div class="dec" id="decs"></div>
+</section>
+
+<section id="log">
+  <h2>Work log</h2>
+  <p class="sub">Newest first. Times are local (IST).</p>
+  <div class="log" id="logs"></div>
+</section>
+
+<section id="issues">
+  <h2>Needs you when you're back</h2>
+  <ul class="issues" id="issues-list"></ul>
+</section>
+</main>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const status={title:"Step 2 of 8: backend config, schemas and providers",note:"Updated 15 Dec 2026. Toolchain, keys and model access verified; writing the backend core now."};
+
+const steps=[
+ ["Install uv, git init, scaffold repo","done"],
+ ["Backend: config, schemas, search + mock providers","now"],
+ ["Backend: graph nodes, builder, SSE API","todo"],
+ ["Backend tests (planted citation, budget cap)","todo"],
+ ["Frontend: types, stream client, demo replays","todo"],
+ ["Frontend: editorial split-screen UI","todo"],
+ ["Evals harness + 5-query live smoke run","todo"],
+ ["Docker, README, end-to-end browser check","todo"]
+];
+
+const models=[
+ ["Scope (query decomposition)","gemini-3.1-pro-preview → gemini-3.8-flash → gemini-3.6-flash","Planning quality matters most here; one call per run, so the strong tier is affordable."],
+ ["Supervisor (remediation query planning)","gemini-3.1-pro-preview → gemini-3.8-flash → gemini-3.6-flash","Turns failed claims into targeted searches; strong-tier reasoning."],
+ ["Researcher worker: compression","gemini-3.5-flash-lite","Runs once per search in parallel; cheapest tier ($0.30 in / $2.50 out per 1M). Only selects verbatim spans, which are then string-checked."],
+ ["Synthesizer (report writer)","gemini-3.1-pro-preview → gemini-3.8-flash → gemini-3.6-flash","Long-form writing with strict citation rules."],
+ ["Claim extractor","gemini-3.6-flash → gemini-3.5-flash-lite","Mechanical splitting of the draft into atomic claims; fast tier is enough."],
+ ["Adversarial auditor (verdicts)","gemini-3.1-pro-preview → gemini-3.6-flash → gemini-3.8-flash","Strong tier. Its fallback order is deliberately different from the synthesizer's, so on the free tier the writer and the checker are different models."],
+ ["Eval judge","gemini-3.6-flash","Independent of the pipeline's auditor prompt; cheap enough to score every claim."]
+];
+
+const decisions=[
+ {tag:"Models",t:"Pro stays first in every strong-tier chain, with Flash fallbacks",w:"Your Google key is on the free tier, and Google's free tier gives gemini-3.1-pro a limit of 0 requests per day. Pro can't run until billing is on. With a fallback chain the system runs today on Flash. As soon as billing is enabled, Pro is used automatically, with no code change.",a:"Considered: making Flash the default and dropping Pro (ignores your 'Balanced' choice); failing loudly when Pro is unavailable (nothing would run)."},
+ {tag:"Models",t:"gemini-3.6-flash replaces gemini-3.5-flash",w:"3.5 Flash isn't on Google's pricing page any more. 3.6 Flash is listed at $0.75 in / $3.75 out per 1M until 31 Dec 2026 ($1.50 / $7.50 after), cheaper than 3.5 Flash's reported $1.50 / $9.00.",a:"Considered: keeping 3.5 Flash. Its price couldn't be verified, so the cost meter would have been wrong."},
+ {tag:"Cost",t:"The cost meter charges list prices even on the free tier",w:"The budget cap has to mean the same thing whether or not you pay. The meter prices tokens from the official table (thinking tokens at the output rate) plus Tavily at $0.008 per credit. Your real bill on the free tier is $0, so the meter overstates it.",a:"Considered: metering $0 on the free tier. The budget cap would then never trigger, and the spec's $0.01 test would be meaningless."},
+ {tag:"SDK",t:"Gemini is called directly through google-genai on API v1beta",w:"The SDK's default API version returned 404 for the preview models; v1beta serves them. Calling the SDK directly gives exact token counts (including thinking tokens) for the meter and native Pydantic structured output.",a:"Considered: langchain-google-genai. It's an extra layer, and its usage reporting is less exact."},
+ {tag:"Backend",t:"FastAPI's built-in EventSourceResponse for SSE",w:"FastAPI 0.168 ships native SSE (fastapi.sse) that works with POST, which matches the spec's 'native FastAPI SSE' literally and saves a dependency.",a:"Considered: sse-starlette."},
+ {tag:"Setup",t:"Code lives at the repo root, managed with uv; .env is never committed",w:"Your kickoff answers. uv was installed through Homebrew (0.13.15). The project pins Python 3.12.",a:""}
+];
+
+const logs=[
+ ["15 Dec · 01:55","Gemini access probe: 3.6-flash and 3.5-flash-lite answer, 3.8-flash works but intermittently returns 503 (busy), 3.1-pro returns 429 with a free-tier limit of 0. Tavily basic search with raw page text works (3 results in 0.6 s)."],
+ ["15 Dec · 01:45","Backend project created with uv: langgraph 1.3.3, google-genai 3.9, fastapi 0.168, tavily-python 0.8, pytest, ruff, mypy. Checked the LangGraph 1.3 API: Send, RetryPolicy, input_schema, get_stream_writer."],
+ ["15 Dec · 01:40","Checked official prices: Gemini 3.1 Pro $2 / $12 per 1M (≤200k prompt), 3.5 Flash-Lite $0.30 / $2.50, 3.6 and 3.8 Flash $0.75 / $3.75. Tavily basic search is 1 credit, advanced is 2, at $0.008 per credit."],
+ ["15 Dec · 01:30","Kickoff questions answered: Balanced model assignment, uv via Homebrew, 5-query live eval smoke run, build at the repo root with git."]
+];
+
+const issues=[
+ "Gemini Pro needs billing on the Google AI Studio project. Until then every strong-tier role falls back to Flash. Once billing is on, no change is needed: Pro is first in the chain.",
+ "Free-tier rate limits are low. If the live eval smoke run hits the daily quota, I'll record what finished and leave the remaining queries for one command."
+];
+
+document.getElementById('status').innerHTML=`<b>${esc(status.title)}</b><small>${esc(status.note)}</small>`;
+document.getElementById('steps').innerHTML=steps.map(([t,s])=>`<div class="step ${s}"><i></i><span>${esc(t)}</span><span>${s==='done'?'Done':s==='now'?'In progress':'Not started'}</span></div>`).join('');
+document.querySelector('#modeltable tbody').innerHTML=models.map(r=>`<tr>${r.map((c,i)=>`<td>${i===1?`<code>${esc(c)}</code>`:esc(c)}</td>`).join('')}</tr>`).join('');
+document.getElementById('decs').innerHTML=decisions.map(d=>`<article><span class="tag">${esc(d.tag)}</span><h3>${esc(d.t)}</h3><p class="why">${esc(d.w)}</p>${d.a?`<p class="alt">${esc(d.a)}</p>`:''}</article>`).join('');
+document.getElementById('logs').innerHTML=logs.map(([t,x])=>`<div><time>${esc(t)}</time>${esc(x)}</div>`).join('');
+document.getElementById('issues-list').innerHTML=issues.map(x=>`<li>${esc(x)}</li>`).join('');
+}
+</script>
+</body>
+</html>
