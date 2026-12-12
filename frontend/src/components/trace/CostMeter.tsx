@@ -3,10 +3,13 @@ import type { Meter } from '../../state/run'
 
 export function CostMeter({
   meter,
+  phase,
   elapsedMs,
   live,
 }: {
   readonly meter: Meter
+  /** What the run is doing now ("Citation audit"), or how it ended. */
+  readonly phase: string
   readonly elapsedMs: number
   readonly live: boolean
 }) {
@@ -23,8 +26,8 @@ export function CostMeter({
             of {meter.budgetUsd > 0 ? formatCap(meter.budgetUsd) : 'n/a'} cap
           </span>
         </p>
-        <p className="tnum text-sm text-fog">
-          {formatDuration(elapsedMs)}
+        <p className="tnum text-sm whitespace-nowrap text-fog">
+          <span className="font-semibold text-bone">{phase}</span> · {formatDuration(elapsedMs)}
           {live && <span className="sr-only"> elapsed</span>}
         </p>
       </div>

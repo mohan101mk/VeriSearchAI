@@ -1,6 +1,6 @@
 import { FastForward } from 'lucide-react'
 
-import { formatDate } from '../../lib/format'
+import { formatDate, PHASE_LABEL } from '../../lib/format'
 import type { RunState } from '../../state/run'
 import { CostMeter } from './CostMeter'
 import { Timeline } from './Timeline'
@@ -22,6 +22,17 @@ export function TracePane({
 }) {
   const replay = state.source.kind === 'replay' ? state.source : null
   const running = state.status === 'running'
+  const current = state.stages.at(-1)
+  const phase =
+    state.status === 'running'
+      ? current
+        ? PHASE_LABEL[current.phase]
+        : 'Starting'
+      : state.status === 'done'
+        ? 'Filed'
+        : state.status === 'cancelled'
+          ? 'Stopped'
+          : 'Failed'
 
   return (
     <div className="on-box min-h-full bg-box text-bone">
@@ -31,8 +42,9 @@ export function TracePane({
         </div>
       ) : (
         <>
-          <div className="border-b border-box-line px-5 pt-4 pb-4">
-            <div className="flex items-center justify-between gap-3 text-xs text-fog">
+          <div className="border-b border-box-line px-5 pt-4 pb-3.5">
+            <h2 className="text-base leading-snug font-semibold text-bone [text-wrap:balance]">{state.query}</h2>
+            <div className="mt-1.5 flex min-h-6 items-center justify-between gap-3 text-xs text-fog">
               <p>
                 {replay ? `Recorded run, ${formatDate(replay.recordedAt)}` : 'Live run'} · {DEPTH_LABEL[state.depth]}{' '}
                 depth
@@ -42,16 +54,15 @@ export function TracePane({
                 <button
                   type="button"
                   onClick={onSkip}
-                  className="inline-flex items-center gap-1 rounded-[3px] px-1.5 py-0.5 font-medium text-bone transition-colors hover:bg-box-raise"
+                  className="-mr-1.5 inline-flex shrink-0 items-center gap-1 rounded-[3px] px-1.5 py-0.5 font-medium text-bone transition-colors hover:bg-box-raise"
                 >
                   <FastForward className="size-3.5" aria-hidden="true" />
                   Skip to report
                 </button>
               )}
             </div>
-            <h2 className="mt-1.5 text-base leading-snug font-semibold text-bone [text-wrap:balance]">{state.query}</h2>
           </div>
-          <CostMeter meter={state.meter} elapsedMs={clockMs} live={running && !replay} />
+          <CostMeter meter={state.meter} phase={phase} elapsedMs={clockMs} live={running && !replay} />
         </>
       )}
       <Timeline state={state} activeSourceId={activeSourceId} onOpenSource={onOpenSource} />

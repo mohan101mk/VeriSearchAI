@@ -7,7 +7,7 @@ import { parseInline, plainText } from '../../report/markdown'
 import { type ClaimMark, worstStatus } from '../../state/run'
 import type { Revision } from '../../types/events'
 import type { Selection } from '../report/ReportBody'
-import { StatusLine, Tag } from '../ui/marks'
+import { AccessionNo, StatusLine, Tag } from '../ui/marks'
 
 export function EvidenceDrawer({
   selection,
@@ -70,10 +70,17 @@ export function EvidenceDrawer({
       aria-labelledby={titleId}
       className="fixed inset-y-0 right-0 z-30 flex w-[min(32rem,100vw)] animate-drawer flex-col border-l border-rule bg-paper shadow-[-24px_0_48px_-24px_rgb(23_33_43/0.28)]"
     >
-      <header className="flex items-center justify-between gap-3 border-b border-rule px-6 py-3.5">
-        <h2 id={titleId} className="text-sm font-semibold text-ink">
-          {selection.anchor === null ? 'Source passage' : 'Claim and evidence'}
-        </h2>
+      <header className="flex min-h-14 items-center justify-between gap-3 border-b border-rule px-6 py-3">
+        {selection.anchor === null && source ? (
+          <h2 id={titleId} className="flex items-center gap-2.5">
+            <AccessionNo>{source.id}</AccessionNo>
+            <span className="text-sm font-semibold text-ink-soft">in the evidence register</span>
+          </h2>
+        ) : (
+          <h2 id={titleId} className="text-sm font-semibold text-ink">
+            {selection.anchor === null ? 'Unfiled citation' : 'Claim and evidence'}
+          </h2>
+        )}
         <button
           ref={closeRef}
           type="button"
@@ -108,7 +115,7 @@ export function EvidenceDrawer({
         )}
 
         {source ? (
-          <SourceBlock source={source} quotes={quotes} />
+          <SourceBlock source={source} quotes={quotes} headline={selection.anchor !== null} />
         ) : (
           selection.sourceId !== null && (
             <p className="mt-6 rounded-[4px] border border-dashed border-conflict px-3 py-2.5 text-sm text-conflict">
@@ -181,14 +188,27 @@ function SentenceBlock({
   )
 }
 
-function SourceBlock({ source, quotes }: { readonly source: SourceView; readonly quotes: readonly string[] }) {
+function SourceBlock({
+  source,
+  quotes,
+  headline,
+}: {
+  readonly source: SourceView
+  readonly quotes: readonly string[]
+  /** Lead with the accession number (when the drawer's own heading is the claim). */
+  readonly headline: boolean
+}) {
   const ranges = mergeRanges(
     quotes.map((q) => locateQuote(source.snippet, q)).filter((r): r is readonly [number, number] => r !== null),
   )
   return (
-    <section className="mt-7" aria-label={`Source ${source.id}`}>
-      <div className="flex items-start gap-3">
-        <Tag className="mt-0.5 h-6 px-2 text-xs">{source.id}</Tag>
+    <section className={headline ? 'mt-8 border-t border-rule pt-6' : ''} aria-label={`Source ${source.id}`}>
+      {headline && (
+        <h3 className="mb-3">
+          <AccessionNo>{source.id}</AccessionNo>
+        </h3>
+      )}
+      <div>
         <div className="min-w-0">
           <a
             href={source.url}

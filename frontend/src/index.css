@@ -48,19 +48,33 @@
 
   --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
 
-  --animate-stamp: stamp 260ms var(--ease-out-quint) both;
+  --animate-stamp: stamp 380ms var(--ease-out-quint) both;
+  --animate-file: file-in 1600ms var(--ease-out-quint) both;
   --animate-drawer: drawer-in 220ms var(--ease-out-quint) both;
 
+  /* An accession number lands like a rubber stamp: pressed in, slightly askew, then settled. */
   @keyframes stamp {
-    from {
+    0% {
       opacity: 0;
-      transform: translateY(-3px) scale(1.04);
-      filter: blur(1.5px);
+      transform: scale(1.75) rotate(-5deg);
     }
-    to {
+    55% {
+      opacity: 1;
+      transform: scale(0.92) rotate(0.6deg);
+    }
+    100% {
       opacity: 1;
       transform: none;
-      filter: none;
+    }
+  }
+
+  /* The freshly filed line keeps a trace of label stock, then dries to the slate. */
+  @keyframes file-in {
+    from {
+      background-color: color-mix(in oklab, var(--color-buff) 20%, transparent);
+    }
+    to {
+      background-color: transparent;
     }
   }
 

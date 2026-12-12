@@ -205,54 +205,146 @@ function ClaimSentence({
   const firstSource = claims.flatMap((c) => c.citedSourceIds).find((id) => ctx.knownSources.has(id)) ?? null
   const open = (): void => ctx.onSelect({ anchor, sourceId: firstSource })
 
+  const badge = (status !== 'verified' || revised) && (
+    <button
+      type="button"
+      onClick={(event) => {
+    event.stopPropagation()
+    open()
+      }}
+      className={`claim-badge ml-1 inline-flex translate-y-[-0.12em] items-center gap-1 rounded-[3px] px-1 align-middle font-sans text-2xs font-semibold tracking-[0.01em] transition-colors ${
+        status === 'conflicting'
+          ? 'border-[3px] border-double border-conflict text-conflict hover:bg-conflict/8'
+          : status === 'needs_check'
+            ? 'border border-dashed border-check text-check hover:bg-check/8'
+            : 'px-0.5 text-ink-faint underline decoration-rule decoration-dotted underline-offset-2 hover:text-ink'
+      }`}
+    >
+      {status === 'verified' ? 'revised' : STATUS_LABEL[status]}
+      {status !== 'verified' && revised && <span className="font-normal">· revised</span>}
+    </button>
+  )
+
   return (
-    <>
-      {/* The sentence is mouse-clickable; keyboard users reach the same drawer through its citations or badge. */}
-      <span className="claim" data-status={status} data-active={active} onClick={open}>
-        <InlineList nodes={parseInline(anchor)} ctx={ctx} anchor={anchor} />
-      </span>
-      {(status !== 'verified' || revised) && (
-        <button
-          type="button"
-          onClick={open}
-          className={`claim-badge ml-1 inline-flex translate-y-[-0.12em] items-center gap-1 rounded-[3px] px-1 align-middle font-sans text-2xs font-semibold tracking-[0.01em] transition-colors ${
-            status === 'conflicting'
-              ? 'border-[3px] border-double border-conflict text-conflict hover:bg-conflict/8'
-              : status === 'needs_check'
-                ? 'border border-dashed border-check text-check hover:bg-check/8'
-                : 'px-0.5 text-ink-faint underline decoration-rule decoration-dotted underline-offset-2 hover:text-ink'
-          }`}
-        >
-          {status === 'verified' ? 'revised' : STATUS_LABEL[status]}
-          {status !== 'verified' && revised && <span className="font-normal">· revised</span>}
-        </button>
-      )}
-    </>
+    // The sentence is mouse-clickable; keyboard users reach the same drawer through its citations or badge.
+    <span className="claim" data-status={status} data-active={active} onClick={open}>
+      <InlineList nodes={parseInline(anchor)} ctx={ctx} anchor={anchor} trailing={badge || null} />
+    </span>
   )
 }
 
+/** The last word of a run of text, with the space after it. */
+const LAST_WORD = /\S+\s*$/
+/** Punctuation that closes a citation group: "[S2]." keeps its full stop. */
+const CLOSING = /^[.,;:!?)\]\u2019\u201d]+/
+
+/**
+ * Inline nodes, with each run of citations kept on one line together with the
+ * word before it and the punctuation after it, so a tag never starts a line on
+ * its own. `trailing` (a sentence's audit badge) joins the last group or word.
+ */
 function InlineList({
   nodes,
   ctx,
   anchor = null,
+  trailing = null,
 }: {
   readonly nodes: readonly Inline[]
   readonly ctx: Context
   readonly anchor?: string | null
+  readonly trailing?: ReactNode
 }) {
-  return (
-    <>
-      {nodes.map((node, i) => (
-        <Fragment key={i}>{renderInline(node, ctx, anchor)}</Fragment>
+  const out: ReactNode[] = []
+  const emit = (content: ReactNode): void => {
+    out.push(<Fragment key={out.length}>{content}</Fragment>)
+  }
+  const bound = (parts: readonly ReactNode[]): ReactNode => (
+    <span className="whitespace-nowrap">
+      {parts.map((part, k) => (
+        <Fragment key={k}>{part}</Fragment>
       ))}
-    </>
+    </span>
   )
+  let pending = trailing
+  // The latest word, held back in case citations follow it.
+  let carry = ''
+  const takeText = (text: string): void => {
+    const whole = carry + text
+    const word = LAST_WORD.exec(whole)?.[0] ?? ''
+    if (whole.length > word.length) emit(keepCodesWhole(whole.slice(0, whole.length - word.length)))
+    carry = word
+  }
+
+  let i = 0
+  while (i < nodes.length) {
+    const node = nodes[i]
+    if (node === undefined) break
+    if (node.kind === 'text') {
+      takeText(node.text)
+      i += 1
+      continue
+    }
+    if (node.kind !== 'cite') {
+      if (carry !== '') emit(keepCodesWhole(carry))
+      carry = ''
+      emit(renderInline(node, ctx, anchor))
+      i += 1
+      continue
+    }
+    const group: ReactNode[] = carry === '' ? [] : [keepCodesWhole(carry)]
+    carry = ''
+    let j = i
+    for (let n = nodes[j]; n !== undefined; n = nodes[j]) {
+      if (n.kind === 'cite') group.push(renderInline(n, ctx, anchor))
+      else if (n.kind === 'text' && n.text.trim() === '' && nodes[j + 1]?.kind === 'cite') group.push(n.text)
+      else break
+      j += 1
+    }
+    let rest = ''
+    const after = nodes[j]
+    if (after?.kind === 'text') {
+      const closing = CLOSING.exec(after.text)?.[0] ?? ''
+      if (closing !== '') group.push(closing)
+      rest = after.text.slice(closing.length)
+      j += 1
+    }
+    if (pending !== null && j >= nodes.length && rest.trim() === '') {
+      group.push(pending)
+      pending = null
+    }
+    emit(bound(group))
+    if (rest !== '') takeText(rest)
+    i = j
+  }
+  if (pending !== null) emit(bound([keepCodesWhole(carry), pending]))
+  else if (carry !== '') emit(keepCodesWhole(carry))
+  return <>{out}</>
+}
+
+/** Product and drug codes ("GLP-1", "COVID-19") never break at their hyphen. */
+const CODE_WORD = /\p{L}+-\d[\p{L}\p{N}]*/gu
+
+function keepCodesWhole(text: string): ReactNode {
+  const parts: ReactNode[] = []
+  let cursor = 0
+  for (const match of text.matchAll(CODE_WORD)) {
+    if (match.index > cursor) parts.push(text.slice(cursor, match.index))
+    parts.push(
+      <span key={match.index} className="whitespace-nowrap">
+        {match[0]}
+      </span>,
+    )
+    cursor = match.index + match[0].length
+  }
+  if (parts.length === 0) return text
+  if (cursor < text.length) parts.push(text.slice(cursor))
+  return <>{parts}</>
 }
 
 function renderInline(node: Inline, ctx: Context, anchor: string | null): ReactNode {
   switch (node.kind) {
     case 'text':
-      return node.text
+      return keepCodesWhole(node.text)
     case 'strong':
       return (
         <strong className="font-semibold">

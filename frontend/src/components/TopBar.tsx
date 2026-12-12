@@ -1,11 +1,12 @@
-import { ArrowRight, History, Square } from 'lucide-react'
-import { type FormEvent, useId, useRef, useState } from 'react'
+import { ArrowRight, History, PenLine, Square } from 'lucide-react'
+import { type FormEvent, useEffect, useId, useRef, useState } from 'react'
 
 import type { ResearchRequest } from '../api/client'
 import { REPLAYS } from '../data/replays'
 import { formatCap, formatDuration, formatUsd } from '../lib/format'
 import type { BackendStatus } from '../state/useHealth'
 import { DEPTHS, type Depth } from '../types/events'
+import { Tag } from './ui/marks'
 
 const BUDGETS = [0.1, 0.3, 0.5, 1] as const
 const DEPTH_LABEL: Readonly<Record<Depth, string>> = { quick: 'Quick', standard: 'Standard', deep: 'Deep' }
@@ -18,6 +19,7 @@ const DEPTH_HINT: Readonly<Record<Depth, string>> = {
 export function TopBar({
   running,
   replaying,
+  hasRun,
   backend,
   onRun,
   onStop,
@@ -25,6 +27,8 @@ export function TopBar({
 }: {
   readonly running: boolean
   readonly replaying: boolean
+  /** A run is on screen: on small screens the question controls fold away behind "New question". */
+  readonly hasRun: boolean
   readonly backend: BackendStatus
   readonly onRun: (request: ResearchRequest) => void
   readonly onStop: () => void
@@ -35,10 +39,16 @@ export function TopBar({
   const [budget, setBudget] = useState<number>(0.3)
   // Why Research did nothing, said out loud instead of a silently disabled button.
   const [hint, setHint] = useState<string | null>(null)
+  const [composing, setComposing] = useState(false)
+  const folded = hasRun && !composing
   const queryRef = useRef<HTMLInputElement>(null)
   const queryId = useId()
   const budgetId = useId()
   const hintId = useId()
+
+  useEffect(() => {
+    if (composing) queryRef.current?.focus()
+  }, [composing])
 
   const offline = backend.kind === 'offline'
   const ready = !offline && query.trim().length >= 3
@@ -56,6 +66,7 @@ export function TopBar({
       return
     }
     setHint(null)
+    setComposing(false)
     onRun({ query: query.trim(), depth, budget_usd: budget, max_audit_loops: 2, enable_auditor: true })
   }
 
@@ -74,7 +85,25 @@ export function TopBar({
           )}
         </div>
 
-        <form onSubmit={submit} className="relative order-3 flex w-full min-w-0 flex-wrap items-center gap-2 lg:order-none lg:flex-1 lg:flex-nowrap">
+        {folded && (
+          <button
+            type="button"
+            onClick={running ? onStop : () => setComposing(true)}
+            className="order-2 ml-auto inline-flex h-9 items-center gap-1.5 rounded-[4px] border border-fog/40 px-3 text-sm font-semibold text-bone transition-colors hover:border-bone hover:bg-box-raise lg:hidden"
+          >
+            {running ? (
+              <Square className="size-3.5" aria-hidden="true" fill="currentColor" />
+            ) : (
+              <PenLine className="size-4" aria-hidden="true" />
+            )}
+            {running ? 'Stop' : 'New question'}
+          </button>
+        )}
+
+        <form
+          onSubmit={submit}
+          className={`relative order-3 flex w-full min-w-0 flex-wrap items-center gap-2 lg:order-none lg:flex-1 lg:flex-nowrap ${folded ? 'max-lg:hidden' : ''}`}
+        >
           <label htmlFor={queryId} className="sr-only">
             Research question
           </label>
@@ -184,7 +213,7 @@ function ReplayMenu({ onReplay, offline }: { readonly onReplay: (slug: string) =
       <div
         id={menuId}
         popover="auto"
-        className="on-box fixed inset-auto top-14 right-4 m-0 w-[min(26rem,calc(100vw-2rem))] rounded-[6px] border border-box-line bg-box-deep p-1.5 text-bone shadow-[0_18px_40px_-12px_rgb(0_0_0/0.55)]"
+        className="on-box fixed inset-auto top-14 right-4 m-0 w-[min(26rem,calc(100vw-2rem))] rounded-[6px] border border-fog/45 bg-box-deep p-1.5 text-bone"
       >
         <p className="px-2.5 pt-1.5 pb-2 text-xs text-fog">Real runs, recorded with live models and search. No API keys needed.</p>
         <ul>
@@ -198,9 +227,12 @@ function ReplayMenu({ onReplay, offline }: { readonly onReplay: (slug: string) =
                 className="w-full rounded-[4px] px-2.5 py-2 text-left transition-colors hover:bg-box-raise"
               >
                 <span className="block text-sm leading-snug font-medium text-bone">{r.question}</span>
-                <span className="tnum mt-0.5 block text-xs text-fog">
-                  {r.verified}/{r.claims} claims verified · {r.revised} revised · {formatUsd(r.spent_usd)} ·{' '}
-                  {formatDuration(r.elapsed_s * 1000)}
+                <span className="tnum mt-1 flex flex-wrap items-center gap-x-1.5 text-xs text-fog">
+                  <Tag>S1–S{r.sources}</Tag>
+                  <span>
+                    filed · {r.verified}/{r.claims} claims verified · {r.revised} revised · {formatUsd(r.spent_usd)} ·{' '}
+                    {formatDuration(r.elapsed_s * 1000)}
+                  </span>
                 </span>
               </button>
             </li>

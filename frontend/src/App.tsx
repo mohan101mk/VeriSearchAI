@@ -1,3 +1,4 @@
+import { ArrowDown } from 'lucide-react'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 
 import { EvidenceDrawer } from './components/drawer/EvidenceDrawer'
@@ -8,6 +9,7 @@ import { TracePane } from './components/trace/TracePane'
 import { readDeepLink, syncAddressBar } from './lib/deepLink'
 import { buildSources } from './lib/sources'
 import { REPLAYS } from './data/replays'
+import { useFollowTail } from './state/useFollowTail'
 import { useBackendStatus } from './state/useHealth'
 import { useResearchRun } from './state/useResearchRun'
 
@@ -63,12 +65,15 @@ export default function App() {
   }, [resetRun])
 
   const running = state.status === 'running'
+  // The trace follows the newest stage while a run streams in, until the reader scrolls away.
+  const tail = useFollowTail(running, state.source)
 
   return (
     <div className="grid h-dvh grid-rows-[auto_auto_minmax(0,1fr)] lg:grid-rows-[auto_minmax(0,1fr)]">
       <TopBar
         running={running}
         replaying={state.source.kind === 'replay' && state.status !== 'idle'}
+        hasRun={state.status !== 'idle'}
         backend={backend}
         onRun={(request) => {
           setSelection(null)
@@ -98,8 +103,9 @@ export default function App() {
 
       <main className="grid min-h-0 lg:grid-cols-[minmax(22rem,38fr)_62fr]">
         <section
+          ref={tail.ref}
           aria-label="Execution trace"
-          className={`min-h-0 overflow-y-auto bg-box lg:block lg:border-r lg:border-box-line ${mobileView === 'trace' ? 'block' : 'hidden'}`}
+          className={`on-box min-h-0 overflow-y-auto bg-box lg:block lg:border-r lg:border-box-line ${mobileView === 'trace' ? 'block' : 'hidden'}`}
         >
           <TracePane
             state={state}
@@ -108,6 +114,18 @@ export default function App() {
             onOpenSource={openSource}
             onSkip={run.skipToEnd}
           />
+          {running && !tail.following && (
+            <div className="pointer-events-none sticky bottom-0 h-0">
+              <button
+                type="button"
+                onClick={tail.resume}
+                className="pointer-events-auto absolute bottom-4 left-1/2 inline-flex h-8 -translate-x-1/2 items-center gap-1.5 rounded-[4px] border border-fog/50 bg-box-deep px-3 text-xs font-semibold text-bone transition-colors hover:border-bone hover:bg-box-raise"
+              >
+                <ArrowDown className="size-3.5" aria-hidden="true" />
+                Follow run
+              </button>
+            </div>
+          )}
         </section>
         <section
           aria-label="Report"

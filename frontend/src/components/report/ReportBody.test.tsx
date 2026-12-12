@@ -51,10 +51,11 @@ describe('ReportBody', () => {
         onSelect={() => {}}
       />,
     )
-    const marked = [...container.querySelectorAll('.claim')].map((el) => [
-      el.getAttribute('data-status'),
-      el.textContent,
-    ])
+    const marked = [...container.querySelectorAll('.claim')].map((el) => {
+      const sentence = el.cloneNode(true) as HTMLElement
+      for (const badge of sentence.querySelectorAll('.claim-badge')) badge.remove()
+      return [el.getAttribute('data-status'), sentence.textContent]
+    })
     expect(marked).toEqual([
       ['verified', 'Modern units keep working at -25 °C S1.'],
       ['conflicting', 'Efficiency halves below -15 °C S2.'],
@@ -79,5 +80,20 @@ describe('ReportBody', () => {
       <ReportBody markdown={markdown} claims={claims} knownSources={new Set(['S1'])} selection={null} onSelect={() => {}} />,
     )
     expect(screen.getByRole('button', { name: 'S2 is not in the evidence register' })).toBeTruthy()
+  })
+
+  it('keeps a citation group on one line with the word before it, its full stop and its badge', () => {
+    render(
+      <ReportBody markdown={markdown} claims={claims} knownSources={new Set(['S1', 'S2'])} selection={null} onSelect={() => {}} />,
+    )
+    const group = (name: RegExp | string): string | null | undefined =>
+      screen.getByRole('button', { name }).closest('.whitespace-nowrap')?.textContent
+    expect(group(/^Source S1/)).toBe('°C S1.')
+    expect(group('Conflicting')).toBe('°C S2.Conflicting')
+  })
+
+  it('never breaks a product code at its hyphen', () => {
+    render(<ReportBody markdown={'# GLP-1 drugs over time'} claims={[]} knownSources={new Set()} selection={null} onSelect={() => {}} />)
+    expect(screen.getByText('GLP-1').className).toContain('whitespace-nowrap')
   })
 })

@@ -59,21 +59,24 @@ export function EmptyState({ onReplay }: { readonly onReplay: (slug: string) => 
               <button
                 type="button"
                 onClick={() => onReplay(r.slug)}
-                className="group grid w-full grid-cols-[1fr_auto] items-center gap-4 py-4 text-left transition-colors hover:bg-paper-shade focus-visible:bg-paper-shade"
+                className="group grid w-full grid-cols-[4.75rem_minmax(0,1fr)_auto] items-baseline gap-x-3 py-4 text-left transition-colors hover:bg-paper-shade focus-visible:bg-paper-shade"
               >
-                <span className="min-w-0 pl-1">
+                <span className="pl-1">
+                  <Tag className="translate-y-[-0.1em]">S1–S{r.sources}</Tag>
+                </span>
+                <span className="min-w-0">
                   <span className="block font-serif text-[1.0625rem] leading-snug text-ink group-hover:underline group-hover:decoration-ink-faint">
                     {r.question}
                   </span>
                   <span className="tnum mt-1 block font-sans text-xs text-ink-faint">
                     {r.verified} of {r.claims} claims verified
                     {r.revised > 0 && ` · ${r.revised} revised by re-research`}
-                    {r.flagged > 0 && ` · ${r.flagged} still flagged`} · {r.sources} sources ·{' '}
+                    {r.flagged > 0 && ` · ${r.flagged} still flagged`} · {r.sources} sources filed ·{' '}
                     {formatUsd(r.spent_usd)} · {formatDuration(r.elapsed_s * 1000)} live
                   </span>
                 </span>
                 <ArrowRight
-                  className="mr-1 size-4 text-ink-faint transition-transform group-hover:translate-x-0.5 group-hover:text-ink"
+                  className="mr-1 size-4 self-center text-ink-faint transition-transform group-hover:translate-x-0.5 group-hover:text-ink"
                   aria-hidden="true"
                 />
               </button>

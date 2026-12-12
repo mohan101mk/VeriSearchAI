@@ -191,10 +191,15 @@ def summarise_config(config: ConfigName, outcomes: list[RunOutcome]) -> dict[str
         "faithfulness": _mean([j.faithfulness for j in judged if j.faithfulness is not None]),
         "faithfulness_micro": _ratio(sum(j.supported for j in judged), claims),
         "partially_supported_rate": _ratio(sum(j.partial for j in judged), claims),
+        "citation_support": _mean(
+            [j.citation_support for j in judged if j.citation_support is not None]
+        ),
+        "citation_support_micro": _ratio(sum(j.cited_support for j in judged), claims),
         "citation_precision": _mean(
             [j.citation_precision for j in judged if j.citation_precision is not None]
         ),
-        "citation_precision_micro": _ratio(sum(j.correct_citations for j in judged), citations),
+        "citation_precision_micro": _ratio(sum(j.relevant_citations for j in judged), citations),
+        "figure_guard_downgrades": sum(j.guarded for j in judged),
         "cited_claim_rate": _ratio(sum(1 for j in judged for s in j.claims if s.cited), claims),
         "claims_judged": claims,
         "p50_latency_s": statistics.median([o.latency_s for o in done]) if done else None,
@@ -278,15 +283,16 @@ def _pct(value: object) -> str:
 def render_table(summary: dict[str, Any]) -> str:
     configs = cast(dict[str, dict[str, Any]], summary["configs"])
     lines = [
-        "| Configuration | Claim faithfulness | Citation precision | Catch rate (planted errors) | p50 latency | Avg cost / run | Complete runs |",
-        "|---|---:|---:|---:|---:|---:|---:|",
+        "| Configuration | Claim faithfulness | Citation support | Citation precision | Catch rate (planted errors) | p50 latency | Avg cost / run | Complete runs |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|",
     ]
     for entry in configs.values():
         catch = _pct(entry["catch_rate"]) + ("" if entry["checker"] else " (no checker)")
         latency = entry["p50_latency_s"]
         cost = entry["avg_cost_usd"]
         lines.append(
-            f"| {entry['label']} | {_pct(entry['faithfulness'])} | {_pct(entry['citation_precision'])} "
+            f"| {entry['label']} | {_pct(entry['faithfulness'])} | {_pct(entry['citation_support'])} "
+            f"| {_pct(entry['citation_precision'])} "
             f"| {catch} | {f'{latency:.0f} s' if latency is not None else '–'} "
             f"| {f'${cost:.3f}' if cost is not None else '–'} | {entry['complete']}/{entry['runs']} |"
         )
@@ -321,7 +327,9 @@ def render_markdown(summary: dict[str, Any]) -> str:
             if judge["kind"] == "llm"
             else "Scored by lexical overlap in mock mode."
         ),
-        "- **Citation precision**: share of `[S#]` citations on factual sentences whose cited source itself states the sentence.",
+        "- **Citation support** (ALCE citation recall): share of factual sentences whose own cited sources, read together, fully state them. An uncited claim has none.",
+        "- **Citation precision** (ALCE): share of `[S#]` citations that state at least part of the sentence they are attached to.",
+        "- **Figure guard**: after the judge, every figure in a sentence (other than those in the question) must appear in the evidence credited for it, or the verdict is lowered; it errs strict on unit conversions.",
         "- **Catch rate**: errors planted into each audited final report (a citation swapped for a source that does not state the sentence, or a figure changed to one the source does not contain), then audited once. Caught means the auditor did not mark that sentence verified. Baseline and no-auditor runs have no checker, so planted errors pass through them by construction.",
         "- **Cost**: list-price metering of the run itself (judge and probe excluded); on a free-tier key the real bill is $0. **Latency**: wall clock per run, runs executed one at a time.",
     ]
@@ -414,6 +422,11 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--resume", action="store_true", help="reuse finished runs saved earlier")
     parser.add_argument("--no-probe", action="store_true", help="skip the planted-error probe")
     parser.add_argument(
+        "--rejudge",
+        action="store_true",
+        help="with --resume: score saved runs again with the current judge (runs are not repeated)",
+    )
+    parser.add_argument(
         "--stop-after-degraded",
         type=int,
         default=2,
@@ -456,7 +469,9 @@ async def main(argv: list[str] | None = None) -> dict[str, Any]:
         for config in configs:
             done += 1
             path = runs_dir / config / f"{query.id}.json"
-            saved = load_run(path) if args.resume else None
+            saved = load_run(path) if args.resume or args.rejudge else None
+            if saved is not None and args.rejudge and _has_report(saved):
+                saved.judgement = None
             if saved is not None and saved.complete and not _needs_probe(saved, args):
                 outcomes.append(saved)
                 print(f"[{done}/{total}] {query.id} {config:<10} reused")
@@ -475,7 +490,8 @@ async def main(argv: list[str] | None = None) -> dict[str, Any]:
             j = outcome.judgement
             status = "ok" if outcome.complete else f"incomplete ({_why_incomplete(outcome)[:80]})"
             scores = (
-                f" faith={_pct(j.faithfulness)} cite={_pct(j.citation_precision)}"
+                f" faith={_pct(j.faithfulness)} support={_pct(j.citation_support)}"
+                f" precision={_pct(j.citation_precision)}"
                 if j is not None and j.error is None
                 else ""
             )

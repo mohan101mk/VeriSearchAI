@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import type { CSSProperties, ReactNode } from 'react'
 
 import type { ClaimStatus } from '../../types/events'
 
@@ -54,15 +54,27 @@ export function Tag({
   children,
   tone = 'source',
   className = '',
+  style,
 }: {
   readonly children: ReactNode
   readonly tone?: TagTone
   readonly className?: string
+  readonly style?: CSSProperties
 }) {
   return (
     <span
+      style={style}
       className={`tnum inline-flex h-[1.125rem] shrink-0 items-center rounded-[3px] px-1.5 text-2xs font-semibold tracking-[0.02em] ${TAG_TONE[tone]} ${className}`}
     >
+      {children}
+    </span>
+  )
+}
+
+/** An accession number set as a headline: the source's name in the register. */
+export function AccessionNo({ children }: { readonly children: ReactNode }) {
+  return (
+    <span className="tnum inline-flex h-7 shrink-0 items-center rounded-[3px] bg-buff px-2 text-[1.0625rem] leading-none font-semibold tracking-[0.01em] text-buff-ink">
       {children}
     </span>
   )

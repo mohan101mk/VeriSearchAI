@@ -51,6 +51,7 @@ export function Timeline({
           key={stage.index}
           stage={stage}
           active={running && stage.index === lastIndex}
+          figure={filedRange(state.registry.filter((e) => e.stageIndex === stage.index))}
           elapsedMs={state.elapsedMs}
           last={stage.index === lastIndex && state.status !== 'error' && state.status !== 'cancelled'}
         >
@@ -99,15 +100,25 @@ function PipelineGuide() {
   )
 }
 
+/** "S1–S13 filed": the accession numbers a research stage added to the register. */
+function filedRange(entries: readonly RegistryEntry[]): string | null {
+  const first = entries[0]
+  const last = entries.at(-1)
+  if (!first || !last) return null
+  return first === last ? `${first.source_id} filed` : `${first.source_id}–${last.source_id} filed`
+}
+
 function StageItem({
   stage,
   active,
+  figure,
   last,
   elapsedMs,
   children,
 }: {
   readonly stage: Stage
   readonly active: boolean
+  readonly figure: string | null
   readonly last: boolean
   readonly elapsedMs: number
   readonly children: ReactNode
@@ -116,17 +127,23 @@ function StageItem({
   return (
     <li className="relative pb-6 pl-7 last:pb-0">
       {!last && <span aria-hidden="true" className="absolute top-4 bottom-0 left-[7px] w-px bg-box-line" />}
+      {/* An open box while the stage works; it fills when the stage closes. */}
       <span
         aria-hidden="true"
-        className={`absolute top-[0.3rem] left-[3px] size-[9px] ${active ? 'animate-pulse bg-buff' : 'bg-bone'}`}
-      />
+        className={`absolute top-[0.3rem] left-[3px] size-[9px] overflow-hidden border ${active ? 'border-buff' : 'border-bone'}`}
+      >
+        <span
+          className={`absolute inset-0 origin-bottom bg-bone transition-transform duration-300 ease-out-quint ${active ? 'scale-y-0' : 'scale-y-100'}`}
+        />
+      </span>
       <div className="flex items-baseline justify-between gap-3">
         <h3 className="text-sm font-semibold text-bone">
           {PHASE_LABEL[stage.phase]}
           {stage.loop > 0 && <span className="ml-1.5 font-normal text-fog">loop {stage.loop}</span>}
         </h3>
-        <span className="tnum text-xs text-fog">
+        <span className="tnum shrink-0 text-xs text-fog">
           {active && <span className="sr-only">running, </span>}
+          {figure !== null && <span className="font-semibold text-buff">{figure} · </span>}
           {formatDuration(duration)}
         </span>
       </div>
@@ -171,7 +188,7 @@ function StageBody({
         <RemediationTargets key={plan.loop} plan={plan} />
       ))}
       {workers.length > 0 && (
-        <ul className="space-y-2">
+        <ul aria-label="Search workers">
           {workers.map((w) => (
             <WorkerRow key={w.id} worker={w} />
           ))}
@@ -208,35 +225,42 @@ function StageBody({
 }
 
 function WorkerRow({ worker }: { readonly worker: WorkerView }) {
+  const line = (
+    <>
+      <Tag tone="record">{worker.id}</Tag>
+      <span className="min-w-0 truncate text-sm text-bone" title={worker.question}>
+        {worker.question}
+      </span>
+      <span className="tnum text-xs whitespace-nowrap text-fog">
+        {worker.hits.length > 0 && `${worker.hits.length} read`}
+        {worker.findings !== null && ` · ${worker.findings} kept`}
+      </span>
+      <WorkerStatus worker={worker} />
+    </>
+  )
+  const grid = 'grid grid-cols-[auto_minmax(0,1fr)_auto_1rem] items-center gap-x-2 py-1'
   return (
-    <li className="rounded-[4px] border border-box-line bg-box-deep/40 px-3 py-2.5">
-      <div className="flex items-start gap-2">
-        <Tag tone="record" className="mt-px">
-          {worker.id}
-        </Tag>
-        <p className="min-w-0 flex-1 text-sm leading-snug text-bone">{worker.question}</p>
-        <WorkerStatus worker={worker} />
-      </div>
-      {worker.hits.length > 0 && (
-        <details className="group mt-1.5 pl-[3.25rem]">
-          <summary className="tnum cursor-pointer list-none text-xs text-fog transition-colors marker:hidden hover:text-bone [&::-webkit-details-marker]:hidden">
-            <span className="underline decoration-box-line underline-offset-2 group-open:decoration-fog">
-              {worker.hits.length} results read
-            </span>
-            {worker.findings !== null && <span> · {worker.findings} passages kept</span>}
+    <li>
+      {worker.hits.length > 0 ? (
+        <details className="group">
+          <summary
+            className={`${grid} cursor-pointer list-none rounded-[3px] transition-colors marker:hidden hover:bg-box-raise [&::-webkit-details-marker]:hidden`}
+          >
+            {line}
           </summary>
-          <ul className="mt-1.5 space-y-1">
+          <ul className="mt-0.5 mb-2 space-y-1 border-l border-box-line pl-3">
             {worker.hits.map((hit) => (
               <li key={hit.url} className="text-xs leading-snug">
-                <span className="text-fog">{domainOf(hit.url)}</span>{' '}
-                <span className="text-bone">{hit.title}</span>
+                <span className="text-fog">{domainOf(hit.url)}</span> <span className="text-bone">{hit.title}</span>
               </li>
             ))}
           </ul>
         </details>
+      ) : (
+        <div className={grid}>{line}</div>
       )}
       {worker.status === 'failed' && worker.error && (
-        <p className="mt-1.5 pl-[3.25rem] text-xs text-conflict-lift">{worker.error}</p>
+        <p className="mb-1 text-xs text-conflict-lift">{worker.error}</p>
       )}
     </li>
   )
@@ -246,15 +270,15 @@ function WorkerStatus({ worker }: { readonly worker: WorkerView }) {
   switch (worker.status) {
     case 'running':
       return (
-        <span className="flex shrink-0 items-center gap-1 text-xs text-fog">
+        <span className="flex shrink-0 items-center text-fog">
           <LoaderCircle className="size-3.5 animate-spin" aria-hidden="true" />
           <span className="sr-only">searching</span>
         </span>
       )
     case 'ok':
-      return <Check className="size-4 shrink-0 text-verified-lift" aria-label="done" />
+      return <Check className="size-3.5 shrink-0 text-verified-lift" aria-label="done" />
     case 'failed':
-      return <X className="size-4 shrink-0 text-conflict-lift" aria-label="failed" />
+      return <X className="size-3.5 shrink-0 text-conflict-lift" aria-label="failed" />
   }
 }
 
@@ -268,29 +292,40 @@ function RegisterLedger({
   readonly activeSourceId: string | null
   readonly onOpenSource: (sourceId: string) => void
 }) {
+  const columns = 'grid grid-cols-[3rem_minmax(0,1fr)_auto] items-baseline gap-x-2'
   return (
     <div>
-      <p className="mb-1.5 text-xs font-semibold text-fog">Filed to the evidence register</p>
-      <ul className="divide-y divide-box-line/70 border-y border-box-line/70">
-        {entries.map((entry, i) => (
-          <li key={entry.source_id} className="animate-stamp" style={{ animationDelay: `${Math.min(i, 8) * 60}ms` }}>
-            <button
-              type="button"
-              onClick={() => onOpenSource(entry.source_id)}
-              aria-current={activeSourceId === entry.source_id ? 'true' : undefined}
-              className="grid w-full grid-cols-[2.75rem_minmax(0,1fr)] items-baseline gap-x-2 py-1.5 text-left transition-colors hover:bg-box-raise aria-[current=true]:bg-box-raise"
-            >
-              <Tag className="justify-self-start">{entry.source_id}</Tag>
-              <span className="min-w-0 text-xs leading-snug">
-                <span className="block truncate text-bone">{entry.title}</span>
-                <span className="text-fog">
-                  {domainOf(entry.url)}
-                  {!entry.quote_verified && ' · provider extract'}
+      <p aria-hidden="true" className={`${columns} border-b border-fog/40 pb-1 text-2xs font-semibold text-fog`}>
+        <span>No.</span>
+        <span>Filed to the evidence register</span>
+        <span>By</span>
+      </p>
+      <ul aria-label="Filed to the evidence register" className="divide-y divide-box-line/70 border-b border-box-line/70">
+        {entries.map((entry, i) => {
+          const delay = { animationDelay: `${Math.min(i, 8) * 70}ms` }
+          return (
+            <li key={entry.source_id} className="animate-file" style={delay}>
+              <button
+                type="button"
+                onClick={() => onOpenSource(entry.source_id)}
+                aria-current={activeSourceId === entry.source_id ? 'true' : undefined}
+                className={`${columns} w-full py-1.5 text-left transition-colors hover:bg-box-raise aria-[current=true]:bg-box-raise`}
+              >
+                <Tag className="animate-stamp justify-self-start" style={delay}>
+                  {entry.source_id}
+                </Tag>
+                <span className="min-w-0 text-xs leading-snug">
+                  <span className="block truncate text-bone">{entry.title}</span>
+                  <span className="text-fog">
+                    {domainOf(entry.url)}
+                    {!entry.quote_verified && ' · provider extract'}
+                  </span>
                 </span>
-              </span>
-            </button>
-          </li>
-        ))}
+                <span className="tnum text-2xs text-fog">{entry.worker_id}</span>
+              </button>
+            </li>
+          )
+        })}
       </ul>
     </div>
   )

@@ -47,6 +47,7 @@ class Source(BaseModel):
 # --------------------------------------------------------------------------- judging
 
 JudgeVerdict = Literal["supported", "partially_supported", "unsupported"]
+CitationLabel = Literal["states", "partial", "irrelevant"]
 
 
 class SentenceScore(BaseModel):
@@ -54,9 +55,15 @@ class SentenceScore(BaseModel):
     text: str
     cited: list[str]
     is_claim: bool
+    # Against every source the run had (faithfulness).
     verdict: JudgeVerdict
-    supporting_citations: list[str]
+    # Against only the sources the sentence cites, read together (citation support).
+    cited_together: JudgeVerdict = "unsupported"
+    # Per cited source: does it state the sentence, part of it, or none of it?
+    citation_labels: dict[str, CitationLabel] = Field(default_factory=dict)
     note: str = ""
+    # What the deterministic figure guard changed, if anything.
+    guard: str = ""
 
 
 class Judgement(BaseModel):
@@ -86,23 +93,42 @@ class Judgement(BaseModel):
         return self.supported / len(claims) if claims else None
 
     @property
+    def cited_support(self) -> int:
+        return sum(1 for s in self.claims if s.cited and s.cited_together == "supported")
+
+    @property
+    def citation_support(self) -> float | None:
+        """Share of claims whose own citations, read together, fully state them (ALCE recall)."""
+        claims = self.claims
+        return self.cited_support / len(claims) if claims else None
+
+    @property
     def citations(self) -> int:
         return sum(len(set(s.cited)) for s in self.claims)
 
     @property
-    def correct_citations(self) -> int:
-        return sum(len(set(s.supporting_citations) & set(s.cited)) for s in self.claims)
+    def relevant_citations(self) -> int:
+        return sum(
+            1
+            for s in self.claims
+            for sid in set(s.cited)
+            if s.citation_labels.get(sid, "irrelevant") != "irrelevant"
+        )
 
     @property
     def citation_precision(self) -> float | None:
-        """Share of [S#] citations on claims whose source actually states the claim."""
+        """Share of [S#] citations that state at least part of their claim (ALCE precision)."""
         total = self.citations
-        return self.correct_citations / total if total else None
+        return self.relevant_citations / total if total else None
 
     @property
     def cited_claim_rate(self) -> float | None:
         claims = self.claims
         return sum(1 for s in claims if s.cited) / len(claims) if claims else None
+
+    @property
+    def guarded(self) -> int:
+        return sum(1 for s in self.claims if s.guard)
 
 
 # --------------------------------------------------------------------------- probe

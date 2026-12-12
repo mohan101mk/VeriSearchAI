@@ -95,3 +95,35 @@ async def test_resume_rescores_a_finished_run_without_rerunning_it(tmp_path: Pat
     assert rescored.judgement is not None and rescored.judgement.error is None
     assert rescored.probe is not None and rescored.probe.plants
     assert summary["configs"]["audited"]["complete"] == 1
+
+
+def test_figure_guard_lowers_credit_for_figures_the_source_lacks() -> None:
+    from evals.judge import apply_figure_guard, figures
+    from evals.outcome import SentenceScore
+
+    # From the first smoke run: the judge credited S3 for figures it does not contain.
+    sources = {
+        "S3": "IRENA statistics put global solar capacity at 2,380 GW in 2025.",
+        "S4": "Other trackers report 2.9 to 2.96 TW of cumulative solar capacity in 2025.",
+    }
+    score = SentenceScore(
+        sentence_id=6,
+        text="Capacity reached 2.38 TW (IRENA) and 2.9–2.96 TW elsewhere in 2025 [S3][S4].",
+        cited=["S3", "S4"],
+        is_claim=True,
+        verdict="supported",
+        cited_together="supported",
+        citation_labels={"S3": "states", "S4": "states"},
+    )
+    guarded = apply_figure_guard(
+        score, {k: figures(v) for k, v in sources.items()}, ignore={"2025"}
+    )
+    assert figures("7,000 cases and 2.5.") == {"7000", "2.5"}
+    # Each pair below once made the guard flag a figure the source did contain.
+    assert figures("0.12 degrees C (0.22 degrees F)") == figures("0.12°C (.22°F)")
+    assert figures("5.0% of body weight") == figures("5 percent")
+    assert figures("the 2023-24 El Nino") == {"2023", "2024"}
+    assert guarded.verdict == "partially_supported"  # 2.38 is nowhere (2,380 GW is a unit change)
+    assert guarded.cited_together == "partially_supported"
+    assert guarded.citation_labels == {"S3": "partial", "S4": "partial"}
+    assert "2.38" in guarded.guard

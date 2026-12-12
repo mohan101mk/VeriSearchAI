@@ -1,0 +1,121 @@
+{
+  "generated_at": "2026-12-15T02:50:32+05:30",
+  "mode": "live",
+  "dataset": "evals/dataset.json",
+  "queries": [
+    "q02",
+    "q08",
+    "q11",
+    "q15",
+    "q19"
+  ],
+  "categories": [
+    "conflicting",
+    "multi_hop",
+    "temporal"
+  ],
+  "depth": "quick",
+  "budget_usd": 0.3,
+  "max_audit_loops": 2,
+  "judge": {
+    "kind": "llm",
+    "models": [
+      "gemini-3.5-flash-lite"
+    ],
+    "cost_usd": 0.058667
+  },
+  "probe_cost_usd": 0.05472,
+  "stopped_early": null,
+  "configs": {
+    "baseline": {
+      "label": "Baseline (single search + summarise)",
+      "runs": 5,
+      "complete": 5,
+      "incomplete": [],
+      "faithfulness": 0.9636363636363636,
+      "faithfulness_micro": 0.9523809523809523,
+      "partially_supported_rate": 0.047619047619047616,
+      "citation_support": 0.9454545454545455,
+      "citation_support_micro": 0.9285714285714286,
+      "citation_precision": 1.0,
+      "citation_precision_micro": 1.0,
+      "figure_guard_downgrades": 3,
+      "cited_claim_rate": 1.0,
+      "claims_judged": 42,
+      "p50_latency_s": 6.834360459004529,
+      "avg_cost_usd": 0.01099382,
+      "avg_sources": 8.0,
+      "models": [
+        "gemini-3.5-flash-lite"
+      ],
+      "checker": false,
+      "catch_rate": 0.0
+    },
+    "no_auditor": {
+      "label": "VeriSearch, no auditor",
+      "runs": 5,
+      "complete": 5,
+      "incomplete": [],
+      "faithfulness": 0.9264705882352942,
+      "faithfulness_micro": 0.9242424242424242,
+      "partially_supported_rate": 0.045454545454545456,
+      "citation_support": 0.8978991596638656,
+      "citation_support_micro": 0.8939393939393939,
+      "citation_precision": 1.0,
+      "citation_precision_micro": 1.0,
+      "figure_guard_downgrades": 2,
+      "cited_claim_rate": 0.9393939393939394,
+      "claims_judged": 66,
+      "p50_latency_s": 16.582190499990247,
+      "avg_cost_usd": 0.0356116,
+      "avg_sources": 8.0,
+      "models": [
+        "gemini-3.5-flash-lite"
+      ],
+      "checker": false,
+      "catch_rate": 0.0
+    },
+    "audited": {
+      "label": "VeriSearch, audited",
+      "runs": 5,
+      "complete": 5,
+      "incomplete": [],
+      "faithfulness": 0.9692307692307691,
+      "faithfulness_micro": 0.9692307692307692,
+      "partially_supported_rate": 0.03076923076923077,
+      "citation_support": 0.9538461538461538,
+      "citation_support_micro": 0.9538461538461539,
+      "citation_precision": 1.0,
+      "citation_precision_micro": 1.0,
+      "figure_guard_downgrades": 3,
+      "cited_claim_rate": 1.0,
+      "claims_judged": 65,
+      "p50_latency_s": 102.11236683302559,
+      "avg_cost_usd": 0.0711428,
+      "avg_sources": 12.8,
+      "models": [
+        "gemini-3.5-flash-lite"
+      ],
+      "checker": true,
+      "catch_rate": 1.0,
+      "planted": 19,
+      "catch_rate_by_kind": {
+        "misattribution": {
+          "planted": 10,
+          "caught": 10,
+          "catch_rate": 1.0
+        },
+        "fabricated_number": {
+          "planted": 9,
+          "caught": 9,
+          "catch_rate": 1.0
+        }
+      },
+      "false_alarm_rate": 0.061224489795918366,
+      "probe_errors": [],
+      "pipeline_self_reported_faithfulness": 0.9875,
+      "avg_revised_claims": 3.2,
+      "avg_audit_loops": 1.2
+    }
+  }
+}
