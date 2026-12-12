@@ -1,0 +1,231 @@
+# VeriSearch
+
+VeriSearch is a multi-agent research engine that checks its own citations. You ask a question. It splits the question into sub-questions and sends parallel workers to search. Every passage it keeps is filed, verbatim, in an evidence register. A synthesizer then writes a cited report, and an **adversarial citation auditor** breaks that report into atomic claims and checks each one against the exact passage it cites. Claims that fail go back for targeted re-research and a sentence-level rewrite. Anything that still fails is marked in the report, never hidden.
+
+The whole run streams to a split-screen workspace. On the left is the live execution trace, with a cost meter and the evidence register filling up. On the right is the audited report, with claim marks, clickable `[S#]` citations and an evidence drawer that shows the verbatim passage beside the auditor's verdict.
+
+- **Backend:** Python 3.12, LangGraph 1.3, FastAPI with native server-sent events, Gemini through `google-genai`, Tavily search. Managed with uv.
+- **Frontend:** React 19, Vite, TypeScript (strict, `noUncheckedIndexedAccess`, zero `any`), Tailwind v4, zod-validated event stream.
+- **Works without keys.** Deterministic mock providers drive the full pipeline, and three recorded real runs replay in the browser.
+
+## Architecture
+
+```mermaid
+flowchart TD
+    Q(["Question · depth · budget cap"]) --> Scope["Scope planner<br/>sub-questions"]
+    Scope --> Sup{{"Supervisor<br/>Send() fan-out"}}
+    Sup -->|"one task per sub-question"| W["Researcher workers ×N, in parallel<br/>search → keep verbatim passages only"]
+    W --> Reg[("Evidence register<br/>S1 … Sn")]
+    Reg --> Syn["Synthesizer<br/>cited draft, or a rewrite of flagged sentences only"]
+    Syn --> Aud["Adversarial citation auditor<br/>atomic claims · cited-passage check · quote guard"]
+    Aud -->|"claims flagged, loops and budget left"| Sup
+    Sup -.->|"targeted re-research for flagged claims"| W
+    Aud -->|"all verified, or loop / budget cap"| Fin["Finalize<br/>badges · metrics · annotated export"]
+    Fin --> SSE[/"Typed SSE events"/]
+    SSE --> UI["React workspace<br/>trace · audited report · evidence drawer"]
+```
+
+Every conditional edge checks the budget cap. The auditor's edge also enforces the remediation-loop cap. When the cap is reached the run finalizes cleanly with the unverified claims marked, instead of erroring.
+
+### The audit, step by step
+
+1. **Claim extraction.** Each cited sentence is split into atomic claims, and each claim keeps the exact substring (its *anchor*) it came from, so the UI can mark it.
+2. **Deterministic precheck.** Claims with no citation are marked `uncited`, and citations to sources that aren't in the register are marked `fabricated_citation`. Neither needs a model.
+3. **Adversarial verification.** The auditor model sees each claim beside the full text of the passages it cites. Its verdict is one of `supported`, `partially_supported`, `unsupported`, `misattributed` (a different register source states it) or `contradicted`.
+4. **Quote guard.** A `supported` verdict must quote the passage verbatim. If the quote can't be found in the cited passage, the verdict is downgraded.
+5. **Remediation.** The supervisor turns flagged claims into targeted searches (capped per depth). Workers file new passages, and the synthesizer rewrites only the flagged sentences. Each rewrite keeps its original, and the drawer shows it struck through. Then the auditor runs again.
+6. **Halt.** The run stops when every claim passes, or when it hits the loop cap, the budget cap, or a model outage. The report says which.
+
+### Model routing
+
+Every role has a fallback chain. The first model that is available and within quota answers. A 429 benches a model for the run; two 503s or a timeout bench it briefly. If every model in a chain is benched and the shortest wait is a short overload, the client waits it out once before giving up.
+
+| Role | Chain (first available answers) | Why |
+|---|---|---|
+| Scope, supervisor, synthesizer | `gemini-3.1-pro-preview → 3.6-flash → 3.8-flash → 3.5-flash-lite` | Planning and long-form writing under strict citation rules. |
+| Auditor | same strong chain | The checker has to be at least as capable as the writer. |
+| Claim extractor | `3.6-flash → 3.5-flash-lite` | Mechanical splitting. |
+| Worker compression | `3.5-flash-lite → 3.6-flash` | Runs once per worker in parallel. It only picks verbatim spans, and each one is string-checked against the page. |
+| Eval judge | `3.6-flash → 3.5-flash-lite` | Scores every claim in the benchmark. |
+
+**Free-tier note.** A free Google AI Studio key allows 0 requests to Pro and about 20 requests per day per Flash model. A quick run makes 10–25 model calls. On a free key the strong roles therefore fall back to Flash and then Flash-Lite. Turning on billing removes the cap, and no code change is needed because Pro is already first in every chain. The cost meter always charges list prices, so the budget cap means the same thing on any key.
+
+**Graceful degradation.** A model outage never crashes a run:
+
+- Scope falls back to researching the question as a single sub-question.
+- Remediation falls back to searching the claim's key terms.
+- If no writer model is available, the run files the verbatim evidence digest, unaudited and labelled as such.
+- If revision fails, the audited draft stands.
+- Claims the auditor can't reach are marked `not_checked` and the run halts as `models_unavailable`.
+
+Each fallback also emits a visible notice.
+
+## Run it
+
+Requirements: Python 3.12 and [uv](https://docs.astral.sh/uv/), plus Node 22 or newer.
+
+```bash
+cp .env.example .env
+```
+
+Add `GOOGLE_API_KEY` and `TAVILY_API_KEY` to `.env`. Leave them blank to run everything on the mock providers.
+
+**Backend** (http://localhost:8000):
+
+```bash
+cd backend && uv sync && uv run uvicorn app.main:app --reload
+```
+
+**Frontend** (http://localhost:5173; it proxies `/api` to the backend):
+
+```bash
+cd frontend && npm install && npm run dev
+```
+
+**Docker** (http://localhost:8080; nginx serves the build and proxies the event stream unbuffered):
+
+```bash
+docker compose up --build
+```
+
+**No keys and no backend?** Open the frontend and choose a recorded run under *Recorded runs*. These are real event logs from live runs, replayed through the same reducer and components as a live stream:
+
+- GLP-1 long-term outcomes: 24 claims, 11 flagged, 2 re-research loops, 22 of 22 verified
+- Sodium-ion vs LFP for grid storage: 23 of 23 verified after 1 loop
+- Four-day work week trials: 17 of 17 verified after 2 loops
+
+### API
+
+`POST /api/research/stream` returns `text/event-stream`. The request body:
+
+```json
+{ "query": "How safe are home heat pumps in very cold climates?",
+  "depth": "quick | standard | deep",
+  "budget_usd": 0.30,
+  "max_audit_loops": 2,
+  "enable_auditor": true }
+```
+
+Events form a discriminated union on `type`. The backend defines them in `backend/app/schemas/events.py` and the frontend mirrors them in `frontend/src/types/events.ts` with zod:
+
+| Group | Event types |
+|---|---|
+| Run lifecycle | `run_started`, `phase_change`, `scope_planned` |
+| Research | `worker_started`, `source_found`, `worker_completed`, `evidence_registered` |
+| Writing and audit | `draft_ready`, `claims_extracted`, `audit_verdict`, `audit_summary`, `remediation_planned` |
+| Status and result | `budget_update`, `notice`, `final_report`, `error` |
+
+`GET /health` reports status, mock mode and the primary models. `GET /api/config` reports budget limits and depth profiles.
+
+| Depth | Sub-questions | Searches each | Results per search | Target words | Max claims re-researched per loop |
+|---|---|---|---|---|---|
+| quick | 3 | 1 | 4 | 350 | 2 |
+| standard | 4 | 1 | 5 | 600 | 3 |
+| deep | 5 | 2 | 5 | 900 | 4 |
+
+## Faithfulness benchmark
+
+`evals/` compares three configurations on 20 questions (`evals/dataset.json`: multi-hop, temporal and conflicting-evidence questions):
+
+1. **Baseline**: one search and one model call that writes a cited summary. It uses the same writer model chain and the same search provider.
+2. **VeriSearch, no auditor**: the parallel research pipeline without the audit loop.
+3. **VeriSearch, audited**: the full pipeline.
+
+```bash
+uv run --project backend python -m evals.run_benchmark --smoke
+```
+
+That command runs 5 queries live. For other runs:
+
+```bash
+uv run --project backend python -m evals.run_benchmark
+```
+
+That runs all 20 queries, which needs a billed key or several days of free quota.
+
+```bash
+uv run --project backend python -m evals.run_benchmark --resume
+```
+
+That finishes a run that a quota cut short.
+
+```bash
+uv run --project backend python -m evals.run_benchmark --mock --limit 3
+```
+
+That is an offline dry run of the harness itself.
+
+The metrics:
+
+- **Claim faithfulness.** The share of factual sentences that the run's own evidence fully states. An LLM judge scores it (the spec's fallback, used because DeepEval's default judge needs an OpenAI key this project doesn't use). The judge's prompt was written independently of the auditor's, and it sees every source the run had, not just the cited ones.
+- **Citation precision.** The share of `[S#]` citations on factual sentences whose cited source itself states the sentence.
+- **Catch rate.** Two kinds of error are planted into each audited final report: a citation swapped for a register source that doesn't state the sentence, and a figure changed to one the source doesn't contain. The report is then audited once, and the catch rate is the share of planted errors flagged. The probe also reports how often already-verified claims get flagged on re-audit (false alarms). The backend test suite plants the same misattribution and checks that the full graph catches, re-researches and repairs it.
+- **p50 latency and average cost per run.** Wall clock per run, with runs executed one at a time. Cost is the list-price metering of the run itself; judge and probe costs are reported separately.
+
+Results land in `evals/results/benchmark_summary.json` and `evals/results/benchmark_table.md`.
+
+<!-- benchmark:start -->
+_Results of the live smoke run are filled in below by the build; see `evals/results/benchmark_table.md` for the full notes._
+<!-- benchmark:end -->
+
+## Development
+
+```bash
+cd backend && uv run ruff check . && uv run mypy && uv run pytest
+```
+
+```bash
+cd frontend && npm run typecheck && npm run lint && npm test && npm run build
+```
+
+To record a new demo replay (needs keys), run:
+
+```bash
+cd backend && uv run python scripts/record_replay.py <slug> "<question>" --depth quick
+```
+
+Then rebuild the replay menu:
+
+```bash
+cd backend && uv run python scripts/build_replay_manifest.py
+```
+
+The backend tests that matter most:
+
+- `tests/test_auditor.py`: a planted misattributed citation is caught. The full graph re-researches it, rewrites only that sentence, records the revision and ends verified.
+- `tests/test_budget.py`: a $0.01 budget halts cleanly with a report and a notice, not an error.
+- `tests/test_degraded.py`: model outages at every stage degrade the run instead of crashing it.
+
+The frontend tests replay every recorded run through the reducer. They assert that every audited claim's anchor lands on a visible, clickable sentence in the rendered report.
+
+## Layout
+
+```
+backend/
+  app/
+    main.py              FastAPI app: /api/research/stream, /health, /api/config
+    streaming.py         graph run → typed SSE events, cost meter, fallback notices
+    config.py            settings, model chains, price table, depth profiles
+    graph/builder.py     StateGraph wiring, Send() fan-out, RetryPolicy
+    graph/nodes/         scope, supervisor, worker, registry, synthesizer, auditor, finalize
+    agents/              prompts, Gemini agents, deterministic mock agents
+    llm/gemini.py        structured calls, fallback chains, quota and overload breaker
+    tools/search.py      Tavily client, URL dedup, mock search
+  scripts/               replay recording and manifest
+  tests/
+frontend/src/
+  api/                   SSE parser, streaming client
+  types/events.ts        zod mirror of the event union
+  state/run.ts           one reducer for live and replayed runs
+  components/            top bar, trace pane, report, evidence drawer
+  report/markdown.ts     Markdown reader that maps claim anchors onto rendered sentences
+  data/replays/          three recorded runs
+evals/                   dataset, baseline, judge, planted-error probe, runner, results
+docs/build-log.html      decisions made during the build, and why
+```
+
+## Limitations
+
+- On a free Gemini key, live runs are rate-limited to a handful per day, and the strong roles run on Flash or Flash-Lite. Recorded runs and the benchmark list the models that actually answered.
+- The auditor checks claims against the passages the workers kept, not the whole web. A claim can be faithful to a source that is itself wrong.
+- The judge and the pipeline share a model family. The judge's prompt and inputs are independent, but self-preference bias can't be ruled out without a judge from another provider.

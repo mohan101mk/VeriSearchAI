@@ -1,0 +1,26 @@
+# VeriSearch: API (FastAPI + LangGraph) and web (nginx serving the React build).
+#
+#   cp .env.example .env      # add GOOGLE_API_KEY and TAVILY_API_KEY, or leave
+#                             # them blank to run on the built-in mock providers
+#   docker compose up --build
+#   open http://localhost:8080
+name: verisearch
+
+services:
+  api:
+    build: ./backend
+    env_file:
+      - path: .env
+        required: false
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+
+  web:
+    build: ./frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped

@@ -73,3 +73,25 @@ async def test_mock_benchmark_runs_all_three_configs_and_probes_the_auditor(
     assert (tmp_path / "benchmark_summary.json").exists()
     assert "| VeriSearch, audited |" in (tmp_path / "benchmark_table.md").read_text()
     assert len(list((tmp_path / "runs").rglob("*.json"))) == 6
+
+
+async def test_resume_rescores_a_finished_run_without_rerunning_it(tmp_path: Path) -> None:
+    from evals.outcome import RunOutcome
+
+    await main(["--mock", "--ids", "q01", "--configs", "audited", "--out", str(tmp_path)])
+    path = tmp_path / "runs" / "audited" / "q01.json"
+    saved = RunOutcome.model_validate_json(path.read_text())
+    assert saved.judgement is not None
+    saved.judgement.error = "judge unavailable: quota"
+    saved.probe = None
+    saved.latency_s = 123.0  # a re-run would overwrite this
+    path.write_text(saved.model_dump_json())
+
+    summary = await main(
+        ["--mock", "--ids", "q01", "--configs", "audited", "--out", str(tmp_path), "--resume"]
+    )
+    rescored = RunOutcome.model_validate_json(path.read_text())
+    assert rescored.latency_s == 123.0
+    assert rescored.judgement is not None and rescored.judgement.error is None
+    assert rescored.probe is not None and rescored.probe.plants
+    assert summary["configs"]["audited"]["complete"] == 1

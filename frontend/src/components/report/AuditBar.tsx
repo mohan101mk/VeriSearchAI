@@ -2,7 +2,7 @@ import { Download } from 'lucide-react'
 import { useId } from 'react'
 
 import { formatPercent, HALT_LABEL } from '../../lib/format'
-import { type RunState, tallyClaims } from '../../state/run'
+import { draftAwaitingAudit, type RunState, tallyClaims } from '../../state/run'
 import { StatusLine } from '../ui/marks'
 
 /** The audit ledger line above the report: what was checked and how it came out. */
@@ -21,10 +21,14 @@ export function AuditBar({
   const tally = tallyClaims(state.claims)
   const auditing = audit !== null && audit.summary === null && state.status === 'running'
   const draft = state.drafts.at(-1)
+  const awaiting = report ? null : draftAwaitingAudit(state)
 
   let headline: string
   if (report) {
     headline = report.metrics.audited ? `${formatPercent(report.metrics.faithfulness_score)} of claims verified` : 'Not audited'
+  } else if (awaiting) {
+    const n = awaiting.rewritten
+    headline = `Draft ${awaiting.revision}: ${n} flagged ${n === 1 ? 'sentence' : 'sentences'} rewritten, re-audit next`
   } else if (auditing) {
     headline = `Auditing draft ${draft?.revision ?? 1}: ${state.claims.length} of ${audit.total} checked`
   } else if (audit?.summary) {
@@ -48,7 +52,7 @@ export function AuditBar({
     <div className="sticky top-0 z-10 border-b border-rule bg-paper">
       <div className="flex flex-wrap items-center gap-x-6 gap-y-2 px-6 py-3 lg:px-10">
         <p className="text-sm font-semibold text-ink">{headline}</p>
-        {tally.total > 0 && (
+        {tally.total > 0 && awaiting === null && (
           <ul className="tnum flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-ink-soft" aria-label="Claim tally">
             <li className="flex items-center gap-1.5">
               <StatusLine status="verified" />

@@ -450,6 +450,21 @@ export interface ClaimTally {
   readonly conflicting: number
 }
 
+/**
+ * The newest draft when it is a rewrite the auditor has not started on yet.
+ * Audit pass `loop` checks draft `loop + 1`, so a newer draft means the claim
+ * marks on screen still describe the previous one.
+ */
+export function draftAwaitingAudit(state: RunState): { readonly revision: number; readonly rewritten: number } | null {
+  const draft = state.drafts.at(-1)
+  const audit = state.audits.at(-1)
+  if (draft === undefined || audit === undefined || draft.revision <= audit.loop + 1) return null
+  return {
+    revision: draft.revision,
+    rewritten: state.revisions.filter((r) => r.loop === draft.revision - 1).length,
+  }
+}
+
 export function tallyClaims(claims: readonly ClaimMark[]): ClaimTally {
   let verified = 0
   let needsCheck = 0

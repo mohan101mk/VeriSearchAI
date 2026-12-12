@@ -118,10 +118,37 @@ async def run_one(
         outcome = await run_pipeline(
             query, ctx, config=config, depth=args.depth, budget=args.budget, loops=args.loops
         )
-    if outcome.error is None and not outcome.degraded and outcome.markdown.strip():
+    return await score(outcome, ctx, llm, args)
+
+
+def _has_report(outcome: RunOutcome) -> bool:
+    return outcome.error is None and not outcome.degraded and bool(outcome.markdown.strip())
+
+
+def _needs_judge(outcome: RunOutcome) -> bool:
+    return outcome.judgement is None or outcome.judgement.error is not None
+
+
+def _needs_probe(outcome: RunOutcome, args: argparse.Namespace) -> bool:
+    if outcome.config != "audited" or args.no_probe:
+        return False
+    probe = outcome.probe
+    # "no plantable sentences" is a property of the report; only model outages are retried.
+    return probe is None or (
+        probe.error is not None and ("unavailable" in probe.error or "capacity" in probe.error)
+    )
+
+
+async def score(
+    outcome: RunOutcome, ctx: RunContext, llm: GeminiClient | None, args: argparse.Namespace
+) -> RunOutcome:
+    """Judge a finished run (and probe an audited one), skipping what is already done."""
+    if not _has_report(outcome):
+        return outcome
+    if _needs_judge(outcome):
         outcome.judgement = await judge_run(outcome, llm)
-        if config == "audited" and not args.no_probe:
-            outcome.probe = await run_probe(outcome, ctx)
+    if _needs_probe(outcome, args):
+        outcome.probe = await run_probe(outcome, ctx)
     return outcome
 
 
@@ -430,13 +457,19 @@ async def main(argv: list[str] | None = None) -> dict[str, Any]:
             done += 1
             path = runs_dir / config / f"{query.id}.json"
             saved = load_run(path) if args.resume else None
-            if saved is not None and saved.complete:
+            if saved is not None and saved.complete and not _needs_probe(saved, args):
                 outcomes.append(saved)
                 print(f"[{done}/{total}] {query.id} {config:<10} reused")
                 continue
             if stopped_early:
+                if saved is not None:
+                    outcomes.append(saved)
                 continue
-            outcome = await run_one(query, config, ctx, llm, args)
+            if saved is not None and _has_report(saved):
+                # The run itself finished earlier; only its scoring is missing.
+                outcome = await score(saved, ctx, llm, args)
+            else:
+                outcome = await run_one(query, config, ctx, llm, args)
             save_run(path, outcome)
             outcomes.append(outcome)
             j = outcome.judgement

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 
 import { recordedRuns } from '../testing/replayFixtures'
 import type { EventOf, ResearchEvent } from '../types/events'
-import { initialRunState, type RunState, runReducer, tallyClaims, worstStatus } from './run'
+import { draftAwaitingAudit, initialRunState, type RunState, runReducer, tallyClaims, worstStatus } from './run'
 
 const runs = recordedRuns()
 
@@ -67,6 +67,30 @@ describe('run reducer over recorded runs', () => {
       it('keeps every rewrite, before and after', () => {
         expect(state.revisions).toEqual(final?.report.revisions)
       })
+    })
+  }
+})
+
+describe('draftAwaitingAudit', () => {
+  const remediated = runs.filter((r) => r.events.filter((e) => e.type === 'draft_ready').length > 1)
+
+  it('has a recorded run with a rewrite to check against', () => {
+    expect(remediated.length).toBeGreaterThan(0)
+  })
+
+  for (const run of remediated) {
+    it(`${run.slug}: flags a rewrite between its arrival and its re-audit, and nothing else`, () => {
+      const drafts = run.events.flatMap((e, i) => (e.type === 'draft_ready' ? [i] : []))
+      const second = drafts[1] ?? -1
+      const nextExtraction = run.events.findIndex((e, i) => i > second && e.type === 'claims_extracted')
+
+      const justRewritten = fold(run.events.slice(0, second + 1))
+      const awaiting = draftAwaitingAudit(justRewritten)
+      expect(awaiting?.revision).toBe(2)
+      expect(awaiting?.rewritten).toBeGreaterThan(0)
+
+      expect(draftAwaitingAudit(fold(run.events.slice(0, nextExtraction + 1)))).toBeNull()
+      expect(draftAwaitingAudit(fold(run.events.slice(0, second)))).toBeNull()
     })
   }
 })

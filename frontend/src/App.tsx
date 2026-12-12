@@ -5,7 +5,9 @@ import type { Selection } from './components/report/ReportBody'
 import { ReportPane } from './components/report/ReportPane'
 import { TopBar } from './components/TopBar'
 import { TracePane } from './components/trace/TracePane'
+import { readDeepLink, syncAddressBar } from './lib/deepLink'
 import { buildSources } from './lib/sources'
+import { REPLAYS } from './data/replays'
 import { useBackendStatus } from './state/useHealth'
 import { useResearchRun } from './state/useResearchRun'
 
@@ -14,10 +16,18 @@ type MobileView = 'trace' | 'report'
 export default function App() {
   const run = useResearchRun()
   const backend = useBackendStatus()
-  const { state } = run
-  const [selection, setSelection] = useState<Selection | null>(null)
+  const { state, startReplay: beginReplay, reset: resetRun } = run
+  // A shared link (?replay=…) opens that recorded run; read once, on first render.
+  const [deepLink] = useState(() => readDeepLink(window.location.search, new Set(REPLAYS.map((r) => r.slug))))
+  const [selection, setSelection] = useState<Selection | null>(() =>
+    deepLink !== null && deepLink.sourceId !== null ? { sourceId: deepLink.sourceId, anchor: null } : null,
+  )
   const [marksOn, setMarksOn] = useState(true)
-  const [mobileView, setMobileView] = useState<MobileView>('report')
+  const [mobileView, setMobileView] = useState<MobileView>(deepLink !== null && !deepLink.atEnd ? 'trace' : 'report')
+
+  useEffect(() => {
+    if (deepLink !== null) beginReplay(deepLink.slug, { atEnd: deepLink.atEnd })
+  }, [deepLink, beginReplay])
   // Live runs tick a local clock between events; replays show the recorded run's own clock.
   const [liveStartedAt, setLiveStartedAt] = useState<number | null>(null)
   const liveTicking = state.status === 'running' && state.source.kind === 'live'
@@ -42,10 +52,15 @@ export default function App() {
     (slug: string) => {
       setSelection(null)
       setMobileView('trace')
-      run.startReplay(slug)
+      syncAddressBar(slug)
+      beginReplay(slug)
     },
-    [run],
+    [beginReplay],
   )
+  const reset = useCallback(() => {
+    syncAddressBar(null)
+    resetRun()
+  }, [resetRun])
 
   const running = state.status === 'running'
 
@@ -59,6 +74,7 @@ export default function App() {
           setSelection(null)
           setMobileView('trace')
           setLiveStartedAt(Date.now())
+          syncAddressBar(null)
           run.startLive(request)
         }}
         onStop={run.stop}
@@ -105,12 +121,12 @@ export default function App() {
             onToggleMarks={setMarksOn}
             onSelect={select}
             onReplay={startReplay}
-            onReset={run.reset}
+            onReset={reset}
           />
         </section>
       </main>
 
-      {selection !== null && (
+      {selection !== null && (selection.sourceId === null || sources.has(selection.sourceId)) && (
         <EvidenceDrawer
           key={selection.anchor ?? `source:${selection.sourceId ?? ''}`}
           selection={selection}

@@ -7,7 +7,8 @@ import { initialRunState, type RunState, runReducer } from './run'
 export interface ResearchRun {
   readonly state: RunState
   readonly startLive: (request: ResearchRequest) => void
-  readonly startReplay: (slug: string) => void
+  /** `atEnd` opens the recorded run already finished. */
+  readonly startReplay: (slug: string, options?: { readonly atEnd?: boolean }) => void
   readonly stop: () => void
   /** Replays only: jump to the finished report. */
   readonly skipToEnd: () => void
@@ -18,8 +19,12 @@ export function useResearchRun(): ResearchRun {
   const [state, dispatch] = useReducer(runReducer, initialRunState)
   const abortRef = useRef<AbortController | null>(null)
   const playbackRef = useRef<Playback | null>(null)
+  // Bumped by every start or stop, so a replay still loading when a newer
+  // action arrives never begins playing over it.
+  const generationRef = useRef(0)
 
   const halt = useCallback(() => {
+    generationRef.current += 1
     abortRef.current?.abort()
     abortRef.current = null
     playbackRef.current?.stop()
@@ -63,11 +68,13 @@ export function useResearchRun(): ResearchRun {
   )
 
   const startReplay = useCallback(
-    (slug: string) => {
+    (slug: string, options?: { readonly atEnd?: boolean }) => {
       halt()
+      const generation = generationRef.current
       void (async () => {
         try {
           const replay = await loadReplay(slug)
+          if (generation !== generationRef.current) return
           dispatch({
             type: 'start',
             source: { kind: 'replay', slug, recordedAt: replay.summary.recorded_at },
@@ -82,7 +89,9 @@ export function useResearchRun(): ResearchRun {
               playbackRef.current = null
             },
           )
+          if (options?.atEnd === true) playbackRef.current.skip()
         } catch (error) {
+          if (generation !== generationRef.current) return
           dispatch({ type: 'start', source: { kind: 'replay', slug, recordedAt: '' }, query: slug, depth: 'quick', budgetUsd: 0 })
           dispatch({ type: 'failed', message: error instanceof Error ? error.message : 'The recorded run could not be loaded.' })
         }

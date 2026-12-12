@@ -1,5 +1,5 @@
 import { ArrowRight, History, Square } from 'lucide-react'
-import { type FormEvent, useId, useState } from 'react'
+import { type FormEvent, useId, useRef, useState } from 'react'
 
 import type { ResearchRequest } from '../api/client'
 import { REPLAYS } from '../data/replays'
@@ -33,15 +33,29 @@ export function TopBar({
   const [query, setQuery] = useState('')
   const [depth, setDepth] = useState<Depth>('quick')
   const [budget, setBudget] = useState<number>(0.3)
+  // Why Research did nothing, said out loud instead of a silently disabled button.
+  const [hint, setHint] = useState<string | null>(null)
+  const queryRef = useRef<HTMLInputElement>(null)
   const queryId = useId()
   const budgetId = useId()
+  const hintId = useId()
 
   const offline = backend.kind === 'offline'
-  const canRun = !running && !offline && query.trim().length >= 3
+  const ready = !offline && query.trim().length >= 3
 
   const submit = (event: FormEvent<HTMLFormElement>): void => {
     event.preventDefault()
-    if (!canRun) return
+    if (running) return
+    if (offline) {
+      setHint('The research backend is offline. Recorded runs still work.')
+      return
+    }
+    if (query.trim().length < 3) {
+      setHint('Type a research question first.')
+      queryRef.current?.focus()
+      return
+    }
+    setHint(null)
     onRun({ query: query.trim(), depth, budget_usd: budget, max_audit_loops: 2, enable_auditor: true })
   }
 
@@ -60,15 +74,21 @@ export function TopBar({
           )}
         </div>
 
-        <form onSubmit={submit} className="order-3 flex w-full min-w-0 flex-wrap items-center gap-2 lg:order-none lg:flex-1 lg:flex-nowrap">
+        <form onSubmit={submit} className="relative order-3 flex w-full min-w-0 flex-wrap items-center gap-2 lg:order-none lg:flex-1 lg:flex-nowrap">
           <label htmlFor={queryId} className="sr-only">
             Research question
           </label>
           <input
             id={queryId}
+            ref={queryRef}
             type="text"
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
+            onChange={(e) => {
+              setQuery(e.target.value)
+              setHint(null)
+            }}
+            aria-invalid={hint !== null && !offline}
+            aria-describedby={hintId}
             placeholder="Ask a research question, e.g. How safe are home heat pumps in very cold climates?"
             minLength={3}
             maxLength={500}
@@ -127,14 +147,19 @@ export function TopBar({
           ) : (
             <button
               type="submit"
-              disabled={!canRun}
-              title={offline ? 'The research backend is offline. Recorded runs still work.' : undefined}
-              className="inline-flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-[4px] bg-buff px-3.5 max-sm:flex-1 text-sm font-semibold text-buff-ink transition-colors hover:bg-buff-deep active:translate-y-px disabled:cursor-not-allowed disabled:bg-box-raise disabled:text-fog"
+              aria-disabled={!ready}
+              aria-describedby={hintId}
+              className="inline-flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-[4px] bg-buff px-3.5 max-sm:flex-1 text-sm font-semibold text-buff-ink transition-colors hover:bg-buff-deep active:translate-y-px aria-disabled:bg-box-raise aria-disabled:text-fog aria-disabled:hover:bg-box-raise"
             >
               Research
               <ArrowRight className="size-4" aria-hidden="true" />
             </button>
           )}
+          <div id={hintId} role="status" className="pointer-events-none absolute top-full left-0 z-20 mt-1.5">
+            {hint !== null && (
+              <p className="rounded-[3px] border border-check-lift/50 bg-box-deep px-2 py-1 text-xs text-check-lift">{hint}</p>
+            )}
+          </div>
         </form>
 
         <ReplayMenu onReplay={onReplay} offline={offline} />

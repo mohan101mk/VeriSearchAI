@@ -12,7 +12,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Literal
 
-from pydantic import Field, SecretStr
+from pydantic import Field, SecretStr, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
@@ -136,6 +136,12 @@ class Settings(BaseSettings):
     audit_batch_size: int = 12
 
     cors_origins: str = "http://localhost:5173,http://127.0.0.1:5173,http://localhost:8080"
+
+    @field_validator("google_api_key", "tavily_api_key", mode="before")
+    @classmethod
+    def _blank_key_is_missing(cls, value: object) -> object:
+        # "GOOGLE_API_KEY=" copied from .env.example means "no key", not an empty key.
+        return None if isinstance(value, str) and not value.strip() else value
 
     @property
     def mock_mode(self) -> bool:
