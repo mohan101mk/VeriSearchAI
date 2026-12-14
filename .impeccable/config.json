@@ -1,0 +1,35 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "design-system-font",
+        "value": "grotesk\",system-ui,sans-serif",
+        "files": [
+          "docs/build-log.html"
+        ],
+        "createdAt": "2026-12-15T08:01:06.372Z",
+        "reason": "Claude decided: docs/build-log.html is a standalone internal progress page with its own type, not part of the VeriSearch app that DESIGN.md governs"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "hanken grotesk",
+        "files": [
+          "docs/build-log.html"
+        ],
+        "createdAt": "2026-12-15T08:01:06.387Z",
+        "reason": "Claude decided: docs/build-log.html is a standalone internal progress page with its own type, not part of the VeriSearch app that DESIGN.md governs"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "jetbrains mono",
+        "files": [
+          "docs/build-log.html"
+        ],
+        "createdAt": "2026-12-15T08:01:06.400Z",
+        "reason": "Claude decided: docs/build-log.html is a standalone internal progress page with its own type, not part of the VeriSearch app that DESIGN.md governs"
+      }
+    ]
+  }
+}
