@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T02:58:10+05:30",
+  "generated_at": "2026-12-15T13:23:52+05:30",
   "mode": "live",
   "dataset": "evals/dataset.json",
   "queries": [
@@ -22,7 +22,7 @@
     "models": [
       "gemini-3.5-flash-lite"
     ],
-    "cost_usd": 0.04944
+    "cost_usd": 0.057597
   },
   "probe_cost_usd": 0.05472,
   "stopped_early": null,
@@ -30,25 +30,20 @@
     "baseline": {
       "label": "Baseline (single search + summarise)",
       "runs": 5,
-      "complete": 4,
-      "incomplete": [
-        {
-          "query_id": "q19",
-          "reason": "judge unavailable: all models failed for judge: gemini-3.6-flash: disabled; gemini-3.5-flash-lite: 503 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporar; gemini-3.5-flash-lite: 503 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporar"
-        }
-      ],
-      "faithfulness": 0.9545454545454546,
-      "faithfulness_micro": 0.9393939393939394,
-      "partially_supported_rate": 0.06060606060606061,
-      "citation_support": 0.9318181818181819,
-      "citation_support_micro": 0.9090909090909091,
+      "complete": 5,
+      "incomplete": [],
+      "faithfulness": 0.9636363636363636,
+      "faithfulness_micro": 0.9523809523809523,
+      "partially_supported_rate": 0.047619047619047616,
+      "citation_support": 0.9454545454545455,
+      "citation_support_micro": 0.9285714285714286,
       "citation_precision": 1.0,
       "citation_precision_micro": 1.0,
       "figure_guard_downgrades": 3,
       "cited_claim_rate": 1.0,
-      "claims_judged": 33,
-      "p50_latency_s": 7.05453129200032,
-      "avg_cost_usd": 0.01108245,
+      "claims_judged": 42,
+      "p50_latency_s": 6.834360459004529,
+      "avg_cost_usd": 0.01099382,
       "avg_sources": 8.0,
       "models": [
         "gemini-3.5-flash-lite"
@@ -59,26 +54,21 @@
     "no_auditor": {
       "label": "VeriSearch, no auditor",
       "runs": 5,
-      "complete": 4,
-      "incomplete": [
-        {
-          "query_id": "q19",
-          "reason": "judge unavailable: all models failed for judge: gemini-3.6-flash: disabled; gemini-3.5-flash-lite: disabled; gemini-3.5-flash-lite: 503 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporar"
-        }
-      ],
-      "faithfulness": 0.8961834733893557,
-      "faithfulness_micro": 0.8888888888888888,
-      "partially_supported_rate": 0.037037037037037035,
-      "citation_support": 0.8961834733893557,
-      "citation_support_micro": 0.8888888888888888,
+      "complete": 5,
+      "incomplete": [],
+      "faithfulness": 0.8883753501400561,
+      "faithfulness_micro": 0.8823529411764706,
+      "partially_supported_rate": 0.029411764705882353,
+      "citation_support": 0.8883753501400561,
+      "citation_support_micro": 0.8823529411764706,
       "citation_precision": 1.0,
       "citation_precision_micro": 1.0,
       "figure_guard_downgrades": 1,
-      "cited_claim_rate": 0.9259259259259259,
-      "claims_judged": 54,
-      "p50_latency_s": 19.384821957995882,
-      "avg_cost_usd": 0.035798,
-      "avg_sources": 7.75,
+      "cited_claim_rate": 0.9117647058823529,
+      "claims_judged": 68,
+      "p50_latency_s": 16.582190499990247,
+      "avg_cost_usd": 0.0356116,
+      "avg_sources": 8.0,
       "models": [
         "gemini-3.5-flash-lite"
       ],

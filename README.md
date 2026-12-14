@@ -158,14 +158,27 @@ That is an offline dry run of the harness itself.
 The metrics:
 
 - **Claim faithfulness.** The share of factual sentences that the run's own evidence fully states. An LLM judge scores it (the spec's fallback, used because DeepEval's default judge needs an OpenAI key this project doesn't use). The judge's prompt was written independently of the auditor's, and it sees every source the run had, not just the cited ones.
-- **Citation precision.** The share of `[S#]` citations on factual sentences whose cited source itself states the sentence.
+- **Citation support.** The share of factual sentences whose own cited sources, read together, fully state them; an uncited claim has none. This is ALCE's citation recall.
+- **Citation precision.** The share of `[S#]` citations that state at least part of the sentence they are attached to (ALCE's citation precision).
+- **Figure guard.** A small judge grading its own model family is lenient: in the first smoke run it credited sources for figures they don't contain. So after the judge, a deterministic check requires every figure in a sentence (other than those in the question) to appear in the evidence credited for it, or the verdict is lowered. It normalises "7,000"/"7000", ".22"/"0.22", "5.0"/"5" and "2023-24", and errs strict on unit conversions.
 - **Catch rate.** Two kinds of error are planted into each audited final report: a citation swapped for a register source that doesn't state the sentence, and a figure changed to one the source doesn't contain. The report is then audited once, and the catch rate is the share of planted errors flagged. The probe also reports how often already-verified claims get flagged on re-audit (false alarms). The backend test suite plants the same misattribution and checks that the full graph catches, re-researches and repairs it.
 - **p50 latency and average cost per run.** Wall clock per run, with runs executed one at a time. Cost is the list-price metering of the run itself; judge and probe costs are reported separately.
 
 Results land in `evals/results/benchmark_summary.json` and `evals/results/benchmark_table.md`.
 
 <!-- benchmark:start -->
-_Results of the live smoke run are filled in below by the build; see `evals/results/benchmark_table.md` for the full notes._
+**Smoke run, 15 Dec 2026:** 5 queries (q02, q08, q11, q15, q19, covering all three categories) × 3 configurations, `quick` depth, $0.30 cap, up to 2 audit loops. All 15 runs complete.
+
+| Configuration | Claim faithfulness | Citation support | Citation precision | Planted errors caught | p50 latency | Avg cost / run |
+|---|---:|---:|---:|---:|---:|---:|
+| Baseline (single search + summarise) | 96% | 95% | 100% | none (no checker) | 7 s | $0.011 |
+| VeriSearch, no auditor | 89% | 89% | 100% | none (no checker) | 17 s | $0.036 |
+| VeriSearch, audited | 100% | 98% | 100% | 19/19 (10 misattributions, 9 altered figures) | 102 s | $0.071 |
+
+- The audited pipeline is the only configuration with no unsupported claims, and the only one that catches planted errors. On re-audit it also flagged 6% of claims that had been verified and were not planted (false alarms).
+- The multi-worker pipeline without the auditor scores *below* the single-search baseline: it writes longer reports from more sources, so it has more room to overreach. That gap is what the audit loop closes.
+- **Read these as a smoke test, not a result.** Five queries is a small sample. The free-tier key had exhausted the Flash models' daily quota, so every configuration, *and the judge*, ran on `gemini-3.5-flash-lite`, and the judge is grading its own model family (the figure guard above exists because of that). The full 20-query run with the configured model chains is still to do.
+- Judge cost for the 15 runs was $0.058 and the planted-error probe $0.055, on top of the run costs above. Cost is list-price metering; on a free-tier key the real bill is $0.
 <!-- benchmark:end -->
 
 ## Development

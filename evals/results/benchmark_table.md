@@ -4,8 +4,8 @@ Mode: **live** · 5 queries (q02, q08, q11, q15, q19) · depth `quick` · budget
 
 | Configuration | Claim faithfulness | Citation support | Citation precision | Catch rate (planted errors) | p50 latency | Avg cost / run | Complete runs |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Baseline (single search + summarise) | 95% | 93% | 100% | 0% (no checker) | 7 s | $0.011 | 4/5 |
-| VeriSearch, no auditor | 90% | 90% | 100% | 0% (no checker) | 19 s | $0.036 | 4/5 |
+| Baseline (single search + summarise) | 96% | 95% | 100% | 0% (no checker) | 7 s | $0.011 | 5/5 |
+| VeriSearch, no auditor | 89% | 89% | 100% | 0% (no checker) | 17 s | $0.036 | 5/5 |
 | VeriSearch, audited | 100% | 98% | 100% | 100% | 102 s | $0.071 | 5/5 |
 
 ## How to read it
@@ -28,8 +28,3 @@ Mode: **live** · 5 queries (q02, q08, q11, q15, q19) · depth `quick` · budget
 - Baseline (single search + summarise): gemini-3.5-flash-lite
 - VeriSearch, no auditor: gemini-3.5-flash-lite
 - VeriSearch, audited: gemini-3.5-flash-lite
-
-## Incomplete runs
-
-- Baseline (single search + summarise), q19: judge unavailable: all models failed for judge: gemini-3.6-flash: disabled; gemini-3.5-flash-lite: 503 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporar; gemini-3.5-flash-lite: 503 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporar
-- VeriSearch, no auditor, q19: judge unavailable: all models failed for judge: gemini-3.6-flash: disabled; gemini-3.5-flash-lite: disabled; gemini-3.5-flash-lite: 503 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporar
