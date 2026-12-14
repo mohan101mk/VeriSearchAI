@@ -175,7 +175,7 @@ Results land in `evals/results/benchmark_summary.json` and `evals/results/benchm
 | VeriSearch, no auditor | 89% | 89% | 100% | none (no checker) | 17 s | $0.036 |
 | VeriSearch, audited | 100% | 98% | 100% | 19/19 (10 misattributions, 9 altered figures) | 102 s | $0.071 |
 
-- The audited pipeline is the only configuration with no unsupported claims, and the only one that catches planted errors. On re-audit it also flagged 6% of claims that had been verified and were not planted (false alarms).
+- The audited pipeline is the only configuration in which every claim was judged fully supported, and the only one that catches planted errors. On re-audit it also flagged 6% of claims that had been verified and were not planted (false alarms).
 - The multi-worker pipeline without the auditor scores *below* the single-search baseline: it writes longer reports from more sources, so it has more room to overreach. That gap is what the audit loop closes.
 - **Read these as a smoke test, not a result.** Five queries is a small sample. The free-tier key had exhausted the Flash models' daily quota, so every configuration, *and the judge*, ran on `gemini-3.5-flash-lite`, and the judge is grading its own model family (the figure guard above exists because of that). The full 20-query run with the configured model chains is still to do.
 - Judge cost for the 15 runs was $0.058 and the planted-error probe $0.055, on top of the run costs above. Cost is list-price metering; on a free-tier key the real bill is $0.

@@ -89,7 +89,7 @@ export function TopBar({
           <button
             type="button"
             onClick={running ? onStop : () => setComposing(true)}
-            className="order-2 ml-auto inline-flex h-9 items-center gap-1.5 rounded-[4px] border border-fog/40 px-3 text-sm font-semibold text-bone transition-colors hover:border-bone hover:bg-box-raise lg:hidden"
+            className="ml-auto inline-flex h-9 items-center gap-1.5 rounded-[4px] border border-fog/40 px-3 text-sm font-semibold text-bone transition-colors hover:border-bone hover:bg-box-raise lg:hidden"
           >
             {running ? (
               <Square className="size-3.5" aria-hidden="true" fill="currentColor" />
@@ -191,16 +191,25 @@ export function TopBar({
           </div>
         </form>
 
-        <ReplayMenu onReplay={onReplay} offline={offline} />
+        <ReplayMenu onReplay={onReplay} offline={offline} compact={folded} />
       </div>
     </header>
   )
 }
 
-function ReplayMenu({ onReplay, offline }: { readonly onReplay: (slug: string) => void; readonly offline: boolean }) {
+function ReplayMenu({
+  onReplay,
+  offline,
+  compact,
+}: {
+  readonly onReplay: (slug: string) => void
+  readonly offline: boolean
+  /** Icon only on small screens, to share the row with "New question". */
+  readonly compact: boolean
+}) {
   const menuId = useId()
   return (
-    <div className="ml-auto flex shrink-0 items-center gap-3 lg:ml-0">
+    <div className={`flex shrink-0 items-center gap-3 lg:ml-0 ${compact ? '' : 'ml-auto'}`}>
       {offline && <span className="hidden text-xs text-fog xl:inline">Backend offline</span>}
       <button
         type="button"
@@ -208,7 +217,7 @@ function ReplayMenu({ onReplay, offline }: { readonly onReplay: (slug: string) =
         className="inline-flex h-9 items-center gap-1.5 rounded-[4px] px-2.5 text-sm font-medium text-fog transition-colors hover:bg-box-raise hover:text-bone"
       >
         <History className="size-4" aria-hidden="true" />
-        Recorded runs
+        <span className={compact ? 'max-sm:sr-only' : ''}>Recorded runs</span>
       </button>
       <div
         id={menuId}

@@ -156,6 +156,15 @@ export function EvidenceDrawer({
   )
 }
 
+function lastWord(text: string): string {
+  return /\S+$/.exec(text.trimEnd())?.[0] ?? ''
+}
+
+function leadingWords(text: string): string {
+  const trimmed = text.trimEnd()
+  return trimmed.slice(0, trimmed.length - lastWord(trimmed).length)
+}
+
 function citedInAnchor(anchor: string): string[] {
   return parseInline(anchor).flatMap((node) => (node.kind === 'cite' ? [node.sourceId] : []))
 }
@@ -216,11 +225,15 @@ function SourceBlock({
             rel="noreferrer"
             className="group text-[0.9375rem] leading-snug font-semibold text-ink hover:underline"
           >
-            {source.title}
-            <ArrowUpRight
-              className="ml-0.5 inline size-3.5 align-[-0.1em] text-ink-faint group-hover:text-ink"
-              aria-label="(opens in a new tab)"
-            />
+            {leadingWords(source.title)}
+            {/* The arrow stays with the title's last word instead of wrapping to a line of its own. */}
+            <span className="whitespace-nowrap">
+              {lastWord(source.title)}
+              <ArrowUpRight
+                className="ml-0.5 inline size-3.5 align-[-0.1em] text-ink-faint group-hover:text-ink"
+                aria-label="(opens in a new tab)"
+              />
+            </span>
           </a>
           <p className="mt-0.5 text-xs text-ink-faint">
             {domainOf(source.url)}
