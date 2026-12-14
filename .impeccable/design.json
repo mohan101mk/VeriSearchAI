@@ -1,0 +1,638 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-15T08:00:20+00:00",
+  "title": "Design System: VeriSearch",
+  "extensions": {
+    "colorMeta": {
+      "box": {
+        "role": "neutral",
+        "displayName": "Document Box Slate",
+        "canonical": "#2e3f4c",
+        "oklch": "oklch(35.9% 0.032 242)",
+        "purpose": "Trace pane ground; field fill on slate.",
+        "tonalRamp": [
+          "#070c0f",
+          "#1e2830",
+          "#374753",
+          "#566977",
+          "#798c9b",
+          "#a0b0bd",
+          "#c7d3dc",
+          "#e8f0f5"
+        ]
+      },
+      "box-deep": {
+        "role": "neutral",
+        "displayName": "Box Deep",
+        "canonical": "#24323d",
+        "oklch": "oklch(30.9% 0.027 242)",
+        "purpose": "Top bar, mobile tabs, page ground, popovers on slate.",
+        "tonalRamp": [
+          "#080c0f",
+          "#1f282e",
+          "#394752",
+          "#596875",
+          "#7b8c99",
+          "#a2b0bb",
+          "#c9d2da",
+          "#e9eff5"
+        ]
+      },
+      "box-raise": {
+        "role": "neutral",
+        "displayName": "Box Raise",
+        "canonical": "#364957",
+        "oklch": "oklch(39.5% 0.034 241)",
+        "purpose": "Hover and selected states on slate; unready primary button.",
+        "tonalRamp": [
+          "#070c10",
+          "#1d2830",
+          "#364754",
+          "#556978",
+          "#778c9c",
+          "#9fb1be",
+          "#c6d3dd",
+          "#e8f0f6"
+        ]
+      },
+      "box-line": {
+        "role": "neutral",
+        "displayName": "Box Line",
+        "canonical": "#455866",
+        "oklch": "oklch(45.0% 0.033 240)",
+        "purpose": "Hairlines, timeline spine and field borders on slate.",
+        "tonalRamp": [
+          "#070c10",
+          "#1d2830",
+          "#364754",
+          "#556977",
+          "#788c9b",
+          "#9fb1be",
+          "#c7d3dc",
+          "#e8f0f6"
+        ]
+      },
+      "bone": {
+        "role": "neutral",
+        "displayName": "Bone",
+        "canonical": "#eef1f2",
+        "oklch": "oklch(95.6% 0.003 220)",
+        "purpose": "Primary text on slate.",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252727",
+          "#434546",
+          "#646667",
+          "#878a8a",
+          "#acaeaf",
+          "#cfd1d2",
+          "#edefef"
+        ]
+      },
+      "fog": {
+        "role": "neutral",
+        "displayName": "Fog",
+        "canonical": "#aebcc6",
+        "oklch": "oklch(78.7% 0.021 239)",
+        "purpose": "Secondary text on slate.",
+        "tonalRamp": [
+          "#080c0e",
+          "#21272c",
+          "#3c474e",
+          "#5b6871",
+          "#7e8b95",
+          "#a4b0b8",
+          "#cad2d8",
+          "#eaeff3"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Bond Paper",
+        "canonical": "#fcfcfa",
+        "oklch": "oklch(99.1% 0.003 106)",
+        "purpose": "Report pane, audit bar, drawer.",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#262625",
+          "#454544",
+          "#666664",
+          "#898987",
+          "#aeaeac",
+          "#d1d1d0",
+          "#eeeeee"
+        ]
+      },
+      "paper-shade": {
+        "role": "neutral",
+        "displayName": "Paper Shade",
+        "canonical": "#f3f4f2",
+        "oklch": "oklch(96.6% 0.003 128)",
+        "purpose": "Hover rows, quoted passages, code on paper.",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#262726",
+          "#444544",
+          "#656665",
+          "#888988",
+          "#adaead",
+          "#d0d1d0",
+          "#eeeeee"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Archival Ink",
+        "canonical": "#17212b",
+        "oklch": "oklch(24.3% 0.024 249)",
+        "purpose": "Primary text on paper; pressed citation tag.",
+        "tonalRamp": [
+          "#080b0f",
+          "#21272e",
+          "#3c4651",
+          "#5c6874",
+          "#7e8b97",
+          "#a5afba",
+          "#cad2da",
+          "#eaeff4"
+        ]
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "Ink Soft",
+        "canonical": "#4a5662",
+        "oklch": "oklch(44.7% 0.025 248)",
+        "purpose": "Secondary text on paper.",
+        "tonalRamp": [
+          "#080c0f",
+          "#20272e",
+          "#3c4651",
+          "#5b6874",
+          "#7e8b98",
+          "#a4afbb",
+          "#cad2da",
+          "#eaeff4"
+        ]
+      },
+      "ink-faint": {
+        "role": "neutral",
+        "displayName": "Ink Faint",
+        "canonical": "#636f7a",
+        "oklch": "oklch(53.6% 0.023 246)",
+        "purpose": "Metadata on paper.",
+        "tonalRamp": [
+          "#080c0e",
+          "#21272d",
+          "#3c4650",
+          "#5c6873",
+          "#7e8b96",
+          "#a5afb9",
+          "#cad2d9",
+          "#eaeff4"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Rule",
+        "canonical": "#dadfe3",
+        "oklch": "oklch(90.1% 0.008 242)",
+        "purpose": "Hairlines and borders on paper.",
+        "tonalRamp": [
+          "#0a0b0c",
+          "#242729",
+          "#424649",
+          "#62676a",
+          "#858a8d",
+          "#aaaeb2",
+          "#ced1d4",
+          "#edeff0"
+        ]
+      },
+      "buff": {
+        "role": "primary",
+        "displayName": "Buff Label Stock",
+        "canonical": "#e9dcbc",
+        "oklch": "oklch(89.7% 0.045 89)",
+        "purpose": "Accession tags, primary action, selection, active claim wash.",
+        "tonalRamp": [
+          "#0e0b05",
+          "#2c2616",
+          "#4e442b",
+          "#716548",
+          "#94886a",
+          "#b7ad94",
+          "#d8d0bf",
+          "#f3eee3"
+        ]
+      },
+      "buff-deep": {
+        "role": "primary",
+        "displayName": "Buff Deep",
+        "canonical": "#dccb9f",
+        "oklch": "oklch(84.5% 0.061 89)",
+        "purpose": "Hover on buff; rule beside auditor quotes.",
+        "tonalRamp": [
+          "#0f0b03",
+          "#2e250e",
+          "#51431f",
+          "#74653c",
+          "#98885e",
+          "#bbad8a",
+          "#dad0b8",
+          "#f4eedf"
+        ]
+      },
+      "buff-ink": {
+        "role": "primary",
+        "displayName": "Label Ink",
+        "canonical": "#3b2f17",
+        "oklch": "oklch(31.2% 0.042 83)",
+        "purpose": "Text on buff.",
+        "tonalRamp": [
+          "#0e0b05",
+          "#2d2517",
+          "#4f432d",
+          "#72644b",
+          "#95876d",
+          "#b8ad96",
+          "#d8d0c0",
+          "#f3eee4"
+        ]
+      },
+      "verified": {
+        "role": "secondary",
+        "displayName": "Verified Green",
+        "canonical": "#2c7a4b",
+        "oklch": "oklch(51.9% 0.107 154)",
+        "purpose": "Verified line form on paper.",
+        "tonalRamp": [
+          "#001005",
+          "#003016",
+          "#01542b",
+          "#297749",
+          "#509c6b",
+          "#81bf94",
+          "#b3ddbf",
+          "#dcf6e3"
+        ]
+      },
+      "check": {
+        "role": "secondary",
+        "displayName": "Pencil Ochre",
+        "canonical": "#9a5b07",
+        "oklch": "oklch(53.1% 0.117 64)",
+        "purpose": "Needs-check line form on paper.",
+        "tonalRamp": [
+          "#170700",
+          "#3f1c00",
+          "#6b3500",
+          "#935500",
+          "#ba7832",
+          "#d9a16b",
+          "#f1c9a4",
+          "#ffe9d2"
+        ]
+      },
+      "conflict": {
+        "role": "secondary",
+        "displayName": "Stamp Red",
+        "canonical": "#b42318",
+        "oklch": "oklch(50.0% 0.182 30)",
+        "purpose": "Conflicting line form and unknown citations on paper.",
+        "tonalRamp": [
+          "#200000",
+          "#510000",
+          "#890000",
+          "#b7271c",
+          "#e25242",
+          "#ff8674",
+          "#ffb7a9",
+          "#ffdfd6"
+        ]
+      },
+      "verified-lift": {
+        "role": "secondary",
+        "displayName": "Verified Green, lifted",
+        "canonical": "#7cc79a",
+        "oklch": "oklch(76.8% 0.099 157)",
+        "purpose": "Verified state on slate.",
+        "tonalRamp": [
+          "#000f06",
+          "#012f19",
+          "#035330",
+          "#2a774e",
+          "#519b70",
+          "#82be99",
+          "#b4ddc2",
+          "#dcf6e5"
+        ]
+      },
+      "check-lift": {
+        "role": "secondary",
+        "displayName": "Pencil Ochre, lifted",
+        "canonical": "#e3b35a",
+        "oklch": "oklch(79.3% 0.120 81)",
+        "purpose": "Needs-check and warnings on slate; meter at 75% of cap.",
+        "tonalRamp": [
+          "#140800",
+          "#392100",
+          "#633c00",
+          "#895d00",
+          "#ae801f",
+          "#cea761",
+          "#e8cd9e",
+          "#fdeccf"
+        ]
+      },
+      "conflict-lift": {
+        "role": "secondary",
+        "displayName": "Stamp Red, lifted",
+        "canonical": "#f2958b",
+        "oklch": "oklch(76.3% 0.114 27)",
+        "purpose": "Failures on slate; meter at 95% of cap.",
+        "tonalRamp": [
+          "#190403",
+          "#431512",
+          "#732925",
+          "#9d4942",
+          "#c56c63",
+          "#e4978e",
+          "#f9c1bb",
+          "#ffe5e0"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Idle-state promise headline only."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Report title."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Report section headings."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Report prose at a 68ch maximum measure."
+      },
+      "quote": {
+        "displayName": "Quote",
+        "purpose": "Verbatim source passages in the evidence drawer."
+      },
+      "figure": {
+        "displayName": "Figure",
+        "purpose": "Spent amount in the cost meter."
+      },
+      "wordmark": {
+        "displayName": "Wordmark",
+        "purpose": "VeriSearch in the top bar."
+      },
+      "ui": {
+        "displayName": "UI",
+        "purpose": "Trace text, buttons, register rows, section labels in sentence case."
+      },
+      "ui-small": {
+        "displayName": "UI Small",
+        "purpose": "Metadata, tallies, segmented control, secondary buttons."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Accession tags, worker IDs, ledger heads, shoulder tallies."
+      }
+    },
+    "shadows": [
+      {
+        "name": "drawer-lift",
+        "value": "-24px 0 48px -24px rgb(23 33 43 / 0.28)",
+        "purpose": "Evidence drawer only; the one shadow in the system."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out-quint",
+        "value": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "The single easing curve for every animation and most transitions."
+      },
+      {
+        "name": "stamp",
+        "value": "stamp 380ms ease-out-quint both; 0% opacity 0 scale(1.75) rotate(-5deg), 55% scale(0.92) rotate(0.6deg), 100% none",
+        "purpose": "An accession tag pressed into the ledger as its source is filed."
+      },
+      {
+        "name": "file-in",
+        "value": "file-in 1600ms ease-out-quint both; background buff 20% to transparent",
+        "purpose": "A freshly filed ledger row keeps a trace of label stock, then dries to slate."
+      },
+      {
+        "name": "drawer-in",
+        "value": "drawer-in 220ms ease-out-quint both; translateX(24px) opacity 0 to none",
+        "purpose": "Evidence drawer entrance."
+      },
+      {
+        "name": "claim-transition",
+        "value": "background-color, text-decoration-color 160ms ease-out-quint",
+        "purpose": "Claim hover and active wash."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "all animation and transition durations 1ms, delays 0",
+        "purpose": "prefers-reduced-motion: reduce."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px",
+        "purpose": "Recorded runs label collapses to icon below this when a run is on screen; Research and Stop stretch to fill."
+      },
+      {
+        "name": "lg",
+        "value": "1024px",
+        "purpose": "Two-pane split (38/62, trace min 22rem); below it, Trace / Report tabs and folded question controls."
+      },
+      {
+        "name": "xl",
+        "value": "1280px",
+        "purpose": "Report shoulder column (9.5rem) for per-paragraph claim tallies."
+      }
+    ],
+    "status": {
+      "recordedFrom": "frontend/src (index.css @theme, App.tsx, TopBar, trace/*, report/*, drawer/EvidenceDrawer, ui/marks, state/useFollowTail) and .impeccable/review/v2 captures",
+      "finishReview": "fix (8 material fixes); all 8 applied; verdict pass: ship, scoped to those fixes",
+      "directionConfirmed": false,
+      "directionNote": "Unattended run: the direction decision page was never served to the owner. Direction (accession register, seed:bd415e8eacd39b33) is unconfirmed.",
+      "uncaptured": [
+        "conflicting claim state (doubled underline, double-bordered badge, doubled StatusLine): implemented, no recorded run contains a conflicting claim"
+      ]
+    }
+  },
+  "components": [
+    {
+      "name": "Research Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one primary action: buff label stock in the top bar. Unready state stays clickable and explains itself.",
+      "html": "<button class=\"ds-btn-primary\">Research <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></button> <button class=\"ds-btn-primary\" aria-disabled=\"true\">Research</button>",
+      "css": ".ds-btn-primary{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border:0;border-radius:4px;background:var(--color-buff,#e9dcbc);color:var(--color-buff-ink,#3b2f17);font:600 0.875rem/1 'Public Sans Variable',system-ui,sans-serif;cursor:pointer;transition:background-color 150ms cubic-bezier(0.22,1,0.36,1)}.ds-btn-primary:hover{background:var(--color-buff-deep,#dccb9f)}.ds-btn-primary:active{transform:translateY(1px)}.ds-btn-primary:focus-visible{outline:2px solid var(--color-buff,#e9dcbc);outline-offset:2px}.ds-btn-primary[aria-disabled=true],.ds-btn-primary[aria-disabled=true]:hover{background:var(--color-box-raise,#364957);color:var(--color-fog,#aebcc6)}"
+    },
+    {
+      "name": "Outline Button on Slate",
+      "kind": "button",
+      "refersTo": "button-outline-box",
+      "description": "Stop, New question, Follow run: hairline fog border on the slate box.",
+      "html": "<div class=\"ds-slate\"><button class=\"ds-btn-outline-box\">Stop</button></div>",
+      "css": ".ds-slate{background:var(--color-box-deep,#24323d);padding:16px}.ds-btn-outline-box{height:36px;padding:0 12px;border:1px solid rgb(174 188 198/0.4);border-radius:4px;background:transparent;color:var(--color-bone,#eef1f2);font:600 0.875rem/1 'Public Sans Variable',system-ui,sans-serif;cursor:pointer;transition:background-color 150ms,border-color 150ms}.ds-btn-outline-box:hover{border-color:var(--color-bone,#eef1f2);background:var(--color-box-raise,#364957)}.ds-btn-outline-box:focus-visible{outline:2px solid var(--color-buff,#e9dcbc);outline-offset:2px}"
+    },
+    {
+      "name": "Outline Button on Paper",
+      "kind": "button",
+      "refersTo": "button-outline-paper",
+      "description": "Export .md and Start over on the report.",
+      "html": "<button class=\"ds-btn-outline-paper\">Export .md</button>",
+      "css": ".ds-btn-outline-paper{height:32px;padding:0 10px;border:1px solid var(--color-rule,#dadfe3);border-radius:4px;background:transparent;color:var(--color-ink,#17212b);font:600 0.75rem/1 'Public Sans Variable',system-ui,sans-serif;cursor:pointer;transition:background-color 150ms,border-color 150ms}.ds-btn-outline-paper:hover{border-color:var(--color-ink-faint,#636f7a);background:var(--color-paper-shade,#f3f4f2)}.ds-btn-outline-paper:focus-visible{outline:2px solid var(--color-ink,#17212b);outline-offset:2px}.ds-btn-outline-paper:disabled{color:var(--color-ink-faint,#636f7a);cursor:not-allowed}"
+    },
+    {
+      "name": "Query Field and Depth Control",
+      "kind": "input",
+      "refersTo": "input-query",
+      "description": "The dominant query field and the Quick / Standard / Deep segmented control in the top bar.",
+      "html": "<div class=\"ds-slate ds-row\"><input class=\"ds-input-query\" placeholder=\"Ask a research question\"><div class=\"ds-seg\" role=\"radiogroup\"><span class=\"ds-seg-opt\" aria-checked=\"true\">Quick</span><span class=\"ds-seg-opt\">Standard</span><span class=\"ds-seg-opt\">Deep</span></div></div>",
+      "css": ".ds-slate{background:var(--color-box-deep,#24323d);padding:16px}.ds-row{display:flex;gap:8px;align-items:center}.ds-input-query{flex:1;height:36px;padding:0 12px;border:1px solid var(--color-box-line,#455866);border-radius:4px;background:var(--color-box,#2e3f4c);color:var(--color-bone,#eef1f2);caret-color:var(--color-buff,#e9dcbc);font:400 0.875rem 'Public Sans Variable',system-ui,sans-serif}.ds-input-query::placeholder{color:rgb(174 188 198/0.8)}.ds-input-query:hover{border-color:rgb(174 188 198/0.5)}.ds-input-query:focus{outline:none;border-color:var(--color-buff,#e9dcbc)}.ds-seg{display:flex;height:36px;padding:2px;border:1px solid var(--color-box-line,#455866);border-radius:4px}.ds-seg-opt{display:flex;align-items:center;padding:0 10px;border-radius:3px;color:var(--color-fog,#aebcc6);font:500 0.75rem 'Public Sans Variable',system-ui,sans-serif;cursor:pointer}.ds-seg-opt:hover{color:var(--color-bone,#eef1f2)}.ds-seg-opt[aria-checked=true]{background:var(--color-box-raise,#364957);color:var(--color-bone,#eef1f2)}"
+    },
+    {
+      "name": "Accession Tags",
+      "kind": "chip",
+      "refersTo": "tag-source",
+      "description": "S# on buff label stock for every accessioned source; record and paper tones for other identifiers.",
+      "html": "<div class=\"ds-slate\"><span class=\"ds-tag ds-tag-source\">S3</span> <span class=\"ds-tag ds-tag-record\">L0-Q1</span></div><div class=\"ds-paper\"><span class=\"ds-tag ds-tag-source\">S14</span> <span class=\"ds-tag ds-tag-paper\">C14</span> <span class=\"ds-accno\">S3</span></div>",
+      "css": ".ds-slate{background:var(--color-box,#2e3f4c);padding:12px}.ds-paper{background:var(--color-paper,#fcfcfa);padding:12px}.ds-tag{display:inline-flex;align-items:center;height:18px;padding:0 6px;border-radius:3px;font:600 0.6875rem/1 'Public Sans Variable',system-ui,sans-serif;letter-spacing:0.02em;font-variant-numeric:tabular-nums}.ds-tag-source{background:var(--color-buff,#e9dcbc);color:var(--color-buff-ink,#3b2f17);animation:ds-stamp 380ms cubic-bezier(0.22,1,0.36,1) both}.ds-tag-record{border:1px solid var(--color-box-line,#455866);color:var(--color-fog,#aebcc6)}.ds-tag-paper{border:1px solid var(--color-rule,#dadfe3);color:var(--color-ink-soft,#4a5662)}.ds-accno{display:inline-flex;align-items:center;height:28px;padding:0 8px;border-radius:3px;background:var(--color-buff,#e9dcbc);color:var(--color-buff-ink,#3b2f17);font:600 1.0625rem/1 'Public Sans Variable',system-ui,sans-serif;font-variant-numeric:tabular-nums}@keyframes ds-stamp{0%{opacity:0;transform:scale(1.75) rotate(-5deg)}55%{opacity:1;transform:scale(0.92) rotate(0.6deg)}100%{opacity:1;transform:none}}@media (prefers-reduced-motion:reduce){.ds-tag-source{animation-duration:1ms}}"
+    },
+    {
+      "name": "Claim Marks and Citation Tags",
+      "kind": "custom",
+      "refersTo": "citation-tag",
+      "description": "Signature: report sentences underlined by audit state in line form, with inline S# citations that open the drawer.",
+      "html": "<p class=\"ds-prose\"><span class=\"ds-claim\" data-status=\"verified\">Weight loss held for four years</span><button class=\"ds-cite\">S3</button>. <span class=\"ds-claim\" data-status=\"needs_check\">Regain is roughly two-thirds</span><button class=\"ds-cite\" aria-pressed=\"true\">S2</button><span class=\"ds-badge ds-badge-check\">needs check</span>. <span class=\"ds-claim\" data-status=\"conflicting\">The effect reverses within a month</span><button class=\"ds-cite ds-cite-unknown\">S99</button><span class=\"ds-badge ds-badge-conflict\">conflicting</span>.</p>",
+      "css": ".ds-prose{background:var(--color-paper,#fcfcfa);color:var(--color-ink,#17212b);padding:16px;max-width:68ch;font:400 1.0625rem/1.72 'Literata Variable',Georgia,serif}.ds-claim{text-decoration-line:underline;text-underline-offset:0.28em;border-radius:2px;cursor:pointer;transition:background-color 160ms cubic-bezier(0.22,1,0.36,1)}.ds-claim[data-status=verified]{text-decoration-style:solid;text-decoration-thickness:1px;text-decoration-color:color-mix(in oklab,var(--color-verified,#2c7a4b) 50%,transparent)}.ds-claim[data-status=needs_check]{text-decoration-style:dashed;text-decoration-thickness:1.5px;text-decoration-color:var(--color-check,#9a5b07);background:color-mix(in oklab,var(--color-check,#9a5b07) 7%,transparent)}.ds-claim[data-status=conflicting]{text-decoration-style:double;text-decoration-thickness:3px;text-decoration-color:var(--color-conflict,#b42318);background:color-mix(in oklab,var(--color-conflict,#b42318) 6%,transparent)}.ds-claim:hover{background:color-mix(in oklab,var(--color-buff,#e9dcbc) 45%,transparent)}.ds-cite{display:inline-flex;align-items:center;height:1.15rem;margin:0 0.1em;padding:0 0.3rem;border:0;border-radius:3px;vertical-align:middle;background:var(--color-buff,#e9dcbc);color:var(--color-buff-ink,#3b2f17);font:600 0.6875rem/1 'Public Sans Variable',system-ui,sans-serif;letter-spacing:0.02em;font-variant-numeric:tabular-nums;cursor:pointer}.ds-cite:hover{background:var(--color-buff-deep,#dccb9f)}.ds-cite[aria-pressed=true]{background:var(--color-ink,#17212b);color:var(--color-buff,#e9dcbc)}.ds-cite:focus-visible{outline:2px solid var(--color-ink,#17212b);outline-offset:2px}.ds-cite-unknown{background:transparent;border:1px dashed var(--color-conflict,#b42318);color:var(--color-conflict,#b42318)}.ds-badge{margin-left:4px;padding:0 4px;border-radius:3px;vertical-align:middle;font:600 0.6875rem/1.4 'Public Sans Variable',system-ui,sans-serif}.ds-badge-check{border:1px dashed var(--color-check,#9a5b07);color:var(--color-check,#9a5b07)}.ds-badge-conflict{border:3px double var(--color-conflict,#b42318);color:var(--color-conflict,#b42318)}"
+    },
+    {
+      "name": "Status Line Tally",
+      "kind": "custom",
+      "refersTo": "",
+      "description": "The 18px StatusLine glyph beside audit counts: solid, dashed, doubled.",
+      "html": "<ul class=\"ds-tally\"><li><svg width=\"18\" height=\"8\" aria-hidden=\"true\"><line x1=\"0\" x2=\"18\" y1=\"4\" y2=\"4\" stroke=\"#2c7a4b\" stroke-width=\"2\"/></svg>22 verified</li><li><svg width=\"18\" height=\"8\" aria-hidden=\"true\"><line x1=\"0\" x2=\"18\" y1=\"4\" y2=\"4\" stroke=\"#9a5b07\" stroke-width=\"2\" stroke-dasharray=\"4 2.5\"/></svg>0 need checking</li><li><svg width=\"18\" height=\"8\" aria-hidden=\"true\"><line x1=\"0\" x2=\"18\" y1=\"2.25\" y2=\"2.25\" stroke=\"#b42318\" stroke-width=\"1.5\"/><line x1=\"0\" x2=\"18\" y1=\"5.75\" y2=\"5.75\" stroke=\"#b42318\" stroke-width=\"1.5\"/></svg>0 conflicting</li></ul>",
+      "css": ".ds-tally{display:flex;gap:16px;margin:0;padding:12px;list-style:none;background:var(--color-paper,#fcfcfa);color:var(--color-ink-soft,#4a5662);font:400 0.75rem 'Public Sans Variable',system-ui,sans-serif;font-variant-numeric:tabular-nums}.ds-tally li{display:flex;align-items:center;gap:6px}"
+    },
+    {
+      "name": "Accession Ledger Row",
+      "kind": "custom",
+      "refersTo": "tag-source",
+      "description": "Signature: a source filed into the register on slate; the tag stamps in and the row dries from buff.",
+      "html": "<div class=\"ds-ledger\"><p class=\"ds-ledger-head\"><span>No.</span><span>Filed to the evidence register</span><span>By</span></p><button class=\"ds-ledger-row\"><span class=\"ds-tag\">S9</span><span class=\"ds-ledger-title\">LFP, NMC and Sodium-ion Compared<br><span class=\"ds-ledger-dom\">battery.mba</span></span><span class=\"ds-ledger-by\">L0-Q3</span></button></div>",
+      "css": ".ds-ledger{background:var(--color-box,#2e3f4c);padding:16px 20px;font-family:'Public Sans Variable',system-ui,sans-serif}.ds-ledger-head,.ds-ledger-row{display:grid;grid-template-columns:3rem minmax(0,1fr) auto;align-items:baseline;column-gap:8px}.ds-ledger-head{margin:0;padding-bottom:4px;border-bottom:1px solid rgb(174 188 198/0.4);color:var(--color-fog,#aebcc6);font-size:0.6875rem;font-weight:600}.ds-ledger-row{width:100%;padding:6px 0;border:0;border-bottom:1px solid rgb(69 88 102/0.7);text-align:left;cursor:pointer;animation:ds-file 1600ms cubic-bezier(0.22,1,0.36,1) both;transition:background-color 150ms}.ds-ledger-row:hover{background:var(--color-box-raise,#364957)}.ds-tag{display:inline-flex;align-items:center;height:18px;padding:0 6px;border-radius:3px;background:var(--color-buff,#e9dcbc);color:var(--color-buff-ink,#3b2f17);font-size:0.6875rem;font-weight:600;letter-spacing:0.02em;font-variant-numeric:tabular-nums;justify-self:start;animation:ds-stamp 380ms cubic-bezier(0.22,1,0.36,1) both}.ds-ledger-title{font-size:0.75rem;line-height:1.35;color:var(--color-bone,#eef1f2)}.ds-ledger-dom{color:var(--color-fog,#aebcc6)}.ds-ledger-by{font-size:0.6875rem;color:var(--color-fog,#aebcc6)}@keyframes ds-stamp{0%{opacity:0;transform:scale(1.75) rotate(-5deg)}55%{opacity:1;transform:scale(0.92) rotate(0.6deg)}100%{opacity:1;transform:none}}@keyframes ds-file{from{background-color:color-mix(in oklab,var(--color-buff,#e9dcbc) 20%,transparent)}to{background-color:transparent}}@media (prefers-reduced-motion:reduce){.ds-ledger-row,.ds-tag{animation-duration:1ms}}"
+    },
+    {
+      "name": "Cost Meter",
+      "kind": "custom",
+      "refersTo": "",
+      "description": "Spend against the cap on slate; the fill changes ink at 75% and 95% of cap.",
+      "html": "<div class=\"ds-meter\"><p class=\"ds-meter-fig\">$0.204 <span>of $0.30 cap</span></p><div class=\"ds-meter-track\" role=\"meter\" aria-valuenow=\"0.204\" aria-valuemax=\"0.3\"><div class=\"ds-meter-fill\" style=\"width:68%\"></div></div></div>",
+      "css": ".ds-meter{background:var(--color-box,#2e3f4c);padding:16px 20px;font-family:'Public Sans Variable',system-ui,sans-serif}.ds-meter-fig{margin:0;color:var(--color-bone,#eef1f2);font-size:1.375rem;font-weight:600;line-height:1;letter-spacing:-0.01em;font-variant-numeric:tabular-nums}.ds-meter-fig span{margin-left:6px;color:var(--color-fog,#aebcc6);font-size:0.875rem;font-weight:400}.ds-meter-track{margin-top:12px;height:6px;overflow:hidden;border-radius:9999px;background:var(--color-box-line,#455866)}.ds-meter-fill{height:100%;border-radius:9999px;background:var(--color-buff,#e9dcbc);transition:width 300ms ease-out}"
+    },
+    {
+      "name": "Evidence Drawer Passage",
+      "kind": "card",
+      "refersTo": "evidence-drawer",
+      "description": "The verbatim passage in the drawer, cited span highlighted in buff; the system's one shadow belongs to the drawer itself.",
+      "html": "<aside class=\"ds-drawer\"><h3 class=\"ds-drawer-h\"><span class=\"ds-accno\">S3</span> in the evidence register</h3><blockquote class=\"ds-quote\">Participants <mark>maintained a 15% weight loss after two years</mark> of continuous treatment.</blockquote></aside>",
+      "css": ".ds-drawer{max-width:32rem;padding:20px 24px;background:var(--color-paper,#fcfcfa);border-left:1px solid var(--color-rule,#dadfe3);box-shadow:-24px 0 48px -24px rgb(23 33 43/0.28);animation:ds-drawer 220ms cubic-bezier(0.22,1,0.36,1) both}.ds-drawer-h{display:flex;align-items:center;gap:10px;margin:0;color:var(--color-ink-soft,#4a5662);font:600 0.875rem 'Public Sans Variable',system-ui,sans-serif}.ds-accno{display:inline-flex;align-items:center;height:28px;padding:0 8px;border-radius:3px;background:var(--color-buff,#e9dcbc);color:var(--color-buff-ink,#3b2f17);font-size:1.0625rem}.ds-quote{margin:16px 0 0;padding:14px 16px;border:1px solid var(--color-rule,#dadfe3);border-radius:4px;background:var(--color-paper-shade,#f3f4f2);color:var(--color-ink,#17212b);font:400 0.9375rem/1.65 'Literata Variable',Georgia,serif}.ds-quote mark{padding:0 2px;border-radius:2px;background:var(--color-buff,#e9dcbc);color:var(--color-buff-ink,#3b2f17)}@keyframes ds-drawer{from{transform:translateX(24px);opacity:0}to{transform:none;opacity:1}}@media (prefers-reduced-motion:reduce){.ds-drawer{animation-duration:1ms}}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Accession Register",
+    "overview": "The run is an archive taking in evidence. The working record sits in a document box of slate (the trace pane, left); the finished document sits on bond paper (the report pane, right). Every retrieved source is accessioned: filed under a strictly sequential S-number on buff label stock, and that same label reappears in the report as the citation that opens the passage actually held. The auditor is the archivist, and its verdict on each sentence is a stamp drawn as a line under the text.\n\nThe system is dense and quiet. It is flat, ruled with hairlines, and near-rectangular. Two typefaces split the work: a records-office sans (Public Sans) for everything operational and every number, and a reading serif (Literata, optical sizes on) for the document itself. Colour carries a job or it is not used: slate and bone for the working record, ink and paper for the document, buff for what has been filed and for the one primary action, and three stamp inks for audit state, always paired with a line form. Motion is limited to the archive's own verbs: a tag stamps in, a filed line dries, the drawer slides out.\n\nRejected by the direction (unconfirmed by the owner, see status note): a chat transcript with source chips, and a dark AI dashboard with gradient accents.",
+    "keyCharacteristics": [
+      "Two surfaces with fixed jobs: slate box for the live working record, bond paper for the finished document.",
+      "Buff label stock marks accessioned sources (S#) everywhere they appear, and the primary action.",
+      "Audit state lives in line form (solid, dashed, doubled), with colour second.",
+      "A fixed reading measure (68ch) with a shoulder column for claim tallies; extra width goes to the shoulder.",
+      "Flat: hairline rules and tonal steps for structure; one shadow in the whole system, on the evidence drawer.",
+      "Tabular figures on every number: cost, tokens, counts, S-numbers, timings."
+    ],
+    "rules": [
+      {
+        "name": "The Lifted Ink Rule",
+        "body": "Each stamp ink has two strengths. Use the base ink on paper and the `-lift` ink on slate. Never put a base ink on slate or a lifted ink on paper.",
+        "section": "colors"
+      },
+      {
+        "name": "The Label Stock Rule",
+        "body": "Buff means \"filed\" or \"act here\". It marks accession numbers, the primary action, and the reader's current selection. It never decorates a heading, a panel, or a chart.",
+        "section": "colors"
+      },
+      {
+        "name": "The Stamp Ink Rule",
+        "body": "Green, ochre and red are reserved for audit and run state. A stamp ink is never a brand accent, a link colour, or a category colour.",
+        "section": "colors"
+      },
+      {
+        "name": "The Serif-Is-the-Document Rule",
+        "body": "Literata sets only what the run produced or retrieved: the report, quoted passages, the claim under review, the idle-state promise and recorded-run questions. Every control, count and status is Public Sans.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Figures Rule",
+        "body": "Every number that can change or be compared (cost, tokens, counts, timings, S-numbers) uses tabular figures.",
+        "section": "typography"
+      },
+      {
+        "name": "The Fixed Measure Rule",
+        "body": "Report prose never exceeds 68ch. Extra width goes to the shoulder column, never to the line.",
+        "section": "layout"
+      },
+      {
+        "name": "The One Shadow Rule",
+        "body": "The evidence drawer is the only element with a shadow. Popovers, buttons, tags and bars stay flat and use a border instead.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Line Form Rule",
+        "body": "Audit state is never colour alone. Solid means verified, dashed means needs check, doubled means conflicting, in the underline, the badge border and the StatusLine glyph alike.",
+        "section": "components"
+      },
+      {
+        "name": "The Nothing Disappears Rule",
+        "body": "A revised claim keeps its original, struck through, in the drawer. Failures are marked, not hidden.",
+        "section": "components"
+      },
+      {
+        "name": "The Archive Verbs Rule",
+        "body": "Motion is limited to stamp (380ms), file (1600ms) and drawer (220ms), all on the ease-out-quint curve, plus 160 to 300ms colour and transform transitions. Under reduced motion every animation and transition collapses to 1ms.",
+        "section": "components"
+      }
+    ],
+    "dos": [
+      "**Do** put the live working record on slate (box) and the finished document on paper; mark every slate container `on-box` so focus rings, carets and scrollbars switch to their slate forms.",
+      "**Do** give every retrieved source a sequential S-number on buff and reuse that exact tag wherever the source is referenced.",
+      "**Do** pair every stamp ink with its line form: solid (verified), dashed (needs check), doubled (conflicting).",
+      "**Do** use the `-lift` inks on slate and the base inks on paper.",
+      "**Do** cap report prose at 68ch and send extra width to the shoulder.",
+      "**Do** set every changing or compared number in tabular figures.",
+      "**Do** say why an action cannot run, in place, instead of disabling it silently.",
+      "**Do** show loading as the shape of what is coming (the report skeleton), and say what the run is doing."
+    ],
+    "donts": [
+      "**Don't** add shadows beyond the evidence drawer; use a hairline or a tonal step.",
+      "**Don't** use buff for decoration, headings or panels; it means filed or primary action.",
+      "**Don't** use green, ochre or red for anything but audit and run state.",
+      "**Don't** signal audit state by colour alone.",
+      "**Don't** set controls, counts or status in Literata, or report prose in Public Sans.",
+      "**Don't** build the surface as a chat transcript with source chips, or as a dark dashboard with gradient accents.",
+      "**Don't** add new pill-shaped elements; the system's corners are 2 to 6px."
+    ]
+  }
+}
