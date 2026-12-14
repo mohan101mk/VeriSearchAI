@@ -102,17 +102,17 @@ section{margin:0 0 64px}
 {
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-const status={title:"Step 6 of 8: frontend built and verified; recording demo replays, then evals",note:"Updated 15 Dec 2026, 02:35. Backend 34 tests, frontend 33 tests, strict type-checks and lint all pass. Live SSE run and recorded replay verified in the browser."};
+const status={title:"All 8 steps built; design review passed (ship); DESIGN.md and final checks",note:"Updated 15 Dec 2026, 13:40. Backend 42 tests, frontend 59 tests, strict type-checks, lint and production build all pass. Docker image build not yet run (Docker Desktop is waiting for an administrator approval)."};
 
 const steps=[
- ["Install uv, git init, scaffold repo","done"],
- ["Backend: config, schemas, search + mock providers","done"],
- ["Backend: graph nodes, builder, SSE API","done"],
- ["Backend tests (planted citation, budget cap, outages)","done"],
- ["Frontend: types, stream client, demo replays","now"],
- ["Frontend: split-screen workspace UI","done"],
- ["Evals harness + live smoke run","todo"],
- ["Docker, README, end-to-end browser check","todo"]
+ ["Install uv, git init, scaffold repo", "done"],
+ ["Backend: config, schemas, search + mock providers", "done"],
+ ["Backend: graph nodes, builder, SSE API", "done"],
+ ["Backend tests (planted citation, budget cap, outages)", "done"],
+ ["Frontend: types, stream client, three recorded runs", "done"],
+ ["Frontend: split-screen workspace UI + design review", "done"],
+ ["Evals harness + live smoke run (5 queries × 3 configs)", "done"],
+ ["Docker, README, end-to-end browser check", "now"]
 ];
 
 const models=[
@@ -126,6 +126,15 @@ const models=[
 ];
 
 const decisions=[
+ {tag: "Evals", t: "A deterministic figure check after the LLM judge", w: "In the first smoke run the judge (flash-lite, the same family that wrote the reports) marked every sentence supported, including ones whose cited source lacks the figure (\"2.38 TW\" credited to a page that says 2,380 GW; \"400 GW\" in no source at all). Now every figure in a sentence must appear in the evidence credited for it, or the verdict is lowered. Its first version over-flagged \".22\" vs \"0.22\", \"5.0\" vs \"5\" and \"2023-24\"; those forms are normalised and covered by a test.", a: "Considered: trusting the judge (scores were inflated), or a second judge model (none left in today's quota)."},
+ {tag: "Evals", t: "Score citations the way ALCE does: support and precision", w: "\"Citation support\" asks whether a sentence's own cited sources, read together, state it; \"citation precision\" asks whether each citation states at least part of it. Faithfulness (DeepEval's sense) asks whether any evidence the run had states it. The three separate a true-but-miscited sentence from an invented one.", a: "Considered: one per-citation yes/no, which over-penalised sentences that combine two sources."},
+ {tag: "Evals", t: "Planted-error probe runs the real auditor node", w: "Each audited report gets up to two misattributions (a citation swapped for a register source that doesn't state the sentence) and two altered figures, then goes through the actual auditor_node once. It also counts false alarms on unplanted claims, so a trigger-happy auditor can't score well.", a: ""},
+ {tag: "Evals", t: "Resume and re-judge without re-running research", w: "Runs are saved one file per query and config. --resume re-scores saved runs that are missing a judgement or probe; --rejudge re-scores all of them. A quota cut mid-benchmark costs only the unfinished runs.", a: ""},
+ {tag: "Design", t: "Finish review: the ledger had to be seen being filed", w: "The independent finish reviewer found the signature (sources stamped into the register) existed but sat below the fold in every run. Fixes: the trace pane follows the run like tail -f and pauses when you scroll up (a Follow run button resumes); worker cards became one ruled line each; the ledger became a ruled form with No. / Filed / By columns; tags land like a rubber stamp; each research stage shows its filed range (S1–S9 filed); the drawer is headed by the accession number; the phase sits in the cost strip.", a: "Taken from its ceiling list too: stage nodes fill when the stage closes instead of a stock pulse; recorded runs show their S1–S18 range."},
+ {tag: "Design", t: "Phone: citations never start a line, controls fold away", w: "On a 390px screen, tags were splitting from their sentence, 'GLP-1' broke at the hyphen, and the query controls pushed the report to 44% down the screen. Citation groups are now bound to the word before them, their full stop and the audit badge; codes don't break; and once a run is loaded the controls fold behind one 'New question' button.", a: ""},
+ {tag: "UX", t: "Shareable links to a recorded run", w: "?replay=<slug>&view=report&source=S14 opens a recorded run finished, with that source's drawer open; the address bar tracks the run you're watching.", a: ""},
+ {tag: "Config", t: "Blank keys count as missing", w: "Copying .env.example left GOOGLE_API_KEY= blank, which was read as an empty key, so mock mode didn't switch on and the first call failed. Blank or whitespace keys are now treated as absent; a test checks .env.example covers every setting.", a: ""},
+ {tag: "Ops", t: "Docker: two images behind nginx, SSE unbuffered", w: "The API image uses uv sync --frozen as a non-root user with a health check; the web image is a Vite build served by nginx, which proxies /api with proxy_buffering off and a 1-hour read timeout so the event stream isn't held back.", a: "Not yet built locally: Docker Desktop is waiting for an administrator-password prompt, which is yours to approve."},
  {tag:"Resilience",t:"A model outage degrades a run; it never crashes it",w:"Two demo recordings crashed when the free-tier Gemini key hit its daily cap of 20 requests per model and flash-lite returned 503s. Now every node has a fallback, and each one emits a visible notice. Scope researches the question as a single sub-question. Remediation searches the claim's key terms. Synthesis files the verbatim evidence digest. Revision keeps the audited draft. The auditor marks the claims it couldn't check as 'not checked' and finalizes with the halt reason 'models_unavailable'.",a:"Considered: retrying until quota returns (the run would hang for hours); failing the run (loses the evidence the run already paid for)."},
  {tag:"Resilience",t:"Wait out a short overload on the last model before giving up",w:"If every model in a chain is benched but one is only on a 60 s overload cooldown (not a daily quota), the client waits up to 75 s for it and tries once more. A 503 spike usually passes in seconds, so that beats degrading the report.",a:"Considered: no wait (a single 503 spike degraded a whole report); waiting on daily-quota models (pointless)."},
  {tag:"Models",t:"Flash before 3.8-Flash, and flash-lite as the last resort everywhere",w:"In the first live run, gemini-3.8-flash took 109 s for scope because of overload. 3.6-flash answers in about 16 s. Two consecutive 503s or a timeout now bench a model, so the next one is tried right away.",a:"Considered: keeping 3.8 first because it's newer. Latency and 503s made the UI feel broken."},
@@ -140,6 +149,13 @@ const decisions=[
 ];
 
 const logs=[
+ ["15 Dec · 13:55", "Reviewer verdict on the fix round: ship. All 8 fixes resolved, no regressions. Its two notes: the direction was never confirmed by you (the decision page wasn't served on this unattended run), and no recorded run happens to contain a conflicting claim, so that mark is unseen in captures."],
+ ["15 Dec · 13:40", "Finish-review fixes verified in the browser at 1440×900 and 390×844: the pane follows the ledger as S1–S9 are stamped in, scrolling up pauses it, and the drawer leads with S14. Sent to the reviewer for its verdict."],
+ ["15 Dec · 13:20", "Smoke benchmark final (5 queries × 3 configs, all on flash-lite): faithfulness 96% baseline, 89% pipeline without auditor, 100% audited; citation support 95 / 89 / 98%; 19 of 19 planted errors caught, 6% false alarms; p50 7 s / 17 s / 102 s; $0.011 / $0.036 / $0.071 per run."],
+ ["15 Dec · 03:00", "The finish reviewer returned 'fix' with 8 material fixes (signature unseen, cards over ledger, generic drawer heading, missing phase, an eyebrow label, mobile line breaks, mobile controls, a popover shadow). All 8 applied in one round."],
+ ["15 Dec · 02:50", "Re-judged the smoke runs with the figure check: scores fell from a uniform ~100% to a spread that separates the configurations. Saved the lenient-judge runs for comparison."],
+ ["15 Dec · 02:40", "Docker files, .env.example and README with a Mermaid diagram written; docker compose config validates."],
+ ["15 Dec · 02:35", "Re-recorded the sodium-ion (23/23 verified, $0.075, 1m 48s) and four-day-week (17/17, $0.090, 4m 6s) runs after the last-resort wait landed."],
  ["15 Dec · 02:30","The sodium-ion and four-day-week recordings degraded (evidence digest, and 14 claims 'not checked') when the daily caps ran out and flash-lite was overloaded. The degraded path behaved as designed, but I dropped both and am re-recording with the new last-resort wait. The record script now refuses to save a degraded run."],
  ["15 Dec · 02:22","Live end-to-end check in the browser against the SSE endpoint (mock providers): the trace streamed, the meter climbed, the planted misattribution was caught, re-researched, revised and re-verified, and badges and drawer rendered."],
  ["15 Dec · 02:15","Frontend built: trace pane, report with claim marks, evidence drawer, recorded runs. 33 vitest tests, including an anchor contract test against real reports. tsc strict + oxlint clean."],
@@ -150,8 +166,9 @@ const logs=[
 ];
 
 const issues=[
- "The Gemini key is free tier: 20 requests per day per model for 3.6-flash and 3.8-flash (both used up today, resetting in about 11 hours), and Pro is not available at all. A quick run uses roughly 10 to 25 requests. Enabling billing on the AI Studio project removes this limit; no code change is needed.",
- "Because of that cap, the live eval run will be partial today. The harness runs every query with one command, and results are written per run, so a later run can finish the rest."
+ "The Gemini key is free tier: Pro has a limit of 0, and 3.6-flash and 3.8-flash allow 20 requests a day each. The last two recordings and the whole smoke benchmark ran on gemini-3.5-flash-lite. Enabling billing restores the configured model chains with no code change.",
+ "The benchmark judge is the same model family as the writer, so the smoke numbers are a plumbing check, not a result. The full 20-query run (one command, resumable) is left for you, ideally with billing on.",
+ "The Docker images have not been built locally: starting Docker Desktop asked for an administrator password, which I left for you. docker compose config validates; run docker compose up --build to check."
 ];
 
 document.getElementById('status').innerHTML=`<b>${esc(status.title)}</b><small>${esc(status.note)}</small>`;
