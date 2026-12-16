@@ -23,7 +23,7 @@ from app.agents.base import AuditOutput, ClaimExtractionOutput
 from app.graph.emit import emit, emit_usage
 from app.graph.utils.budget import AccountingUpdate, accounting
 from app.graph.utils.text import locate_verbatim, segment_markdown, strip_citations, token_coverage
-from app.llm.gemini import LLMUnavailableError
+from app.llm.base import LLMUnavailableError
 from app.runtime import RunContext
 from app.schemas.domain import (
     AtomicClaim,

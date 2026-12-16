@@ -91,11 +91,30 @@ export function nodeLabel(node: string): string {
   return NODE_LABEL[node] ?? node.replace(/_/g, ' ')
 }
 
-/** "gemini-3.6-flash" -> "Gemini 3.6 Flash" */
+const GROQ_PREFIX = 'groq:'
+
+/**
+ * "gemini-3.6-flash" -> "Gemini 3.6 Flash"
+ * "groq:openai/gpt-oss-120b" -> "GPT-OSS 120B on Groq"
+ */
 export function modelLabel(model: string): string {
+  if (model.startsWith(GROQ_PREFIX)) {
+    const name = model.slice(GROQ_PREFIX.length).split('/').pop() ?? model
+    const words = name
+      .split('-')
+      .map((part) =>
+        /^\d+(\.\d+)?b$/i.test(part) ? part.toUpperCase() : part.charAt(0).toUpperCase() + part.slice(1),
+      )
+      .join(' ')
+      .replace(/^Gpt Oss\b/, 'GPT-OSS')
+    return `${words} on Groq`
+  }
   return model
     .split('-')
     .filter((part) => part !== 'preview')
     .map((part) => (/^\d/.test(part) ? part : part.charAt(0).toUpperCase() + part.slice(1)))
     .join(' ')
 }
+
+/** Model ids inside free text, e.g. a fallback notice (a sentence's closing period is left out). */
+export const MODEL_ID_PATTERN = /(?:groq:[\w./-]+|gemini-[\w.-]+)(?<!\.)/g

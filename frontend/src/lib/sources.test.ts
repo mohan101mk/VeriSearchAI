@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 
 import { playbackDelays } from '../data/replays'
 import { recordedRuns } from '../testing/replayFixtures'
-import { formatCap, formatDuration, formatUsd, modelLabel } from './format'
+import { formatCap, formatDuration, formatUsd, MODEL_ID_PATTERN, modelLabel } from './format'
 import { locateQuote } from './sources'
 
 describe('locateQuote', () => {
@@ -32,6 +32,12 @@ describe('format', () => {
     expect(formatDuration(468_180)).toBe('7m 48s')
     expect(formatDuration(9_400)).toBe('9s')
     expect(modelLabel('gemini-3.1-pro-preview')).toBe('Gemini 3.1 Pro')
+    expect(modelLabel('groq:openai/gpt-oss-120b')).toBe('GPT-OSS 120B on Groq')
+    expect(modelLabel('groq:qwen/qwen3.8-27b')).toBe('Qwen3.8 27B on Groq')
+    const notice = 'Judge answered by groq:qwen/qwen3.8-27b (gemini-3.6-flash unavailable), then groq:openai/gpt-oss-20b.'
+    expect(notice.replace(MODEL_ID_PATTERN, (m) => modelLabel(m))).toBe(
+      'Judge answered by Qwen3.8 27B on Groq (Gemini 3.6 Flash unavailable), then GPT-OSS 20B on Groq.',
+    )
   })
 })
 

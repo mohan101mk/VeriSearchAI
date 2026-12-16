@@ -15,7 +15,7 @@ from app.config import DEPTH_PROFILES
 from app.graph.emit import emit, emit_usage
 from app.graph.utils.budget import AccountingUpdate, accounting, search_usage
 from app.graph.utils.text import locate_verbatim, truncate_at_sentence
-from app.llm.gemini import LLMUnavailableError
+from app.llm.base import LLMUnavailableError
 from app.runtime import RunContext
 from app.schemas.domain import RawFinding, SearchHit, UsageEntry, WorkerResult
 from app.schemas.events import Notice, SourceFound, WorkerCompleted, WorkerStarted

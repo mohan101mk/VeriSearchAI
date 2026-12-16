@@ -28,7 +28,7 @@ from pathlib import Path
 from typing import Any, cast
 
 from app.config import Depth, Settings, get_settings
-from app.llm.gemini import GeminiClient
+from app.llm.client import LLMClient
 from app.runtime import RunContext, build_context
 from app.schemas.events import ErrorEvent, FinalReportEvent
 from app.schemas.report import FinalReport
@@ -109,7 +109,7 @@ async def run_one(
     query: Query,
     config: ConfigName,
     ctx: RunContext,
-    llm: GeminiClient | None,
+    llm: LLMClient | None,
     args: argparse.Namespace,
 ) -> RunOutcome:
     if config == "baseline":
@@ -140,7 +140,7 @@ def _needs_probe(outcome: RunOutcome, args: argparse.Namespace) -> bool:
 
 
 async def score(
-    outcome: RunOutcome, ctx: RunContext, llm: GeminiClient | None, args: argparse.Namespace
+    outcome: RunOutcome, ctx: RunContext, llm: LLMClient | None, args: argparse.Namespace
 ) -> RunOutcome:
     """Judge a finished run (and probe an audited one), skipping what is already done."""
     if not _has_report(outcome):
@@ -452,7 +452,7 @@ async def main(argv: list[str] | None = None) -> dict[str, Any]:
                 "(or pass --mock for an offline dry run)."
             )
     ctx = build_context(settings)
-    llm = None if ctx.mock_mode else GeminiClient(settings)
+    llm = None if ctx.mock_mode else LLMClient(settings)
     mode = "mock" if ctx.mock_mode else "live"
     out_dir: Path = args.out or (RESULTS_DIR / "mock" if args.mock else RESULTS_DIR)
     runs_dir = out_dir / "runs"

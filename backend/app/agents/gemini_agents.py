@@ -1,4 +1,4 @@
-"""Model-backed implementation of ``ResearchAgents`` on top of ``GeminiClient``."""
+"""Model-backed implementation of ``ResearchAgents`` on top of ``LLMClient`` (Gemini, Groq)."""
 
 from __future__ import annotations
 
@@ -20,7 +20,8 @@ from app.agents.base import (
     Verification,
 )
 from app.config import DepthProfile, ModelRole, Settings
-from app.llm.gemini import GeminiClient, LLMUnavailableError
+from app.llm.base import LLMUnavailableError
+from app.llm.client import LLMClient
 from app.schemas.domain import (
     AtomicClaim,
     Charged,
@@ -36,9 +37,9 @@ from app.schemas.domain import (
 
 
 class GeminiAgents:
-    def __init__(self, settings: Settings, client: GeminiClient | None = None) -> None:
+    def __init__(self, settings: Settings, client: LLMClient | None = None) -> None:
         self._settings = settings
-        self._llm = client or GeminiClient(settings)
+        self._llm = client or LLMClient(settings)
 
     async def _call[T: BaseModel](
         self, role: ModelRole, node: str, prompt: prompts.Prompt, schema: type[T]

@@ -48,6 +48,11 @@ PRICING: dict[str, ModelPrice] = {
     "gemini-3.8-flash": ModelPrice(0.75, 3.75),
     "gemini-3.6-flash": ModelPrice(0.75, 3.75),
     "gemini-3.5-flash-lite": ModelPrice(0.30, 2.50),
+    # Groq developer-plan prices, read from https://console.groq.com/docs/models
+    # on 2026-12-15. The free tier bills $0; the meter charges these list prices.
+    "groq:openai/gpt-oss-120b": ModelPrice(0.33, 0.71),
+    "groq:openai/gpt-oss-20b": ModelPrice(0.17, 0.36),
+    "groq:qwen/qwen3.8-27b": ModelPrice(0.80, 4.00),
 }
 # Unknown models are metered conservatively at Pro rates rather than at $0.
 FALLBACK_PRICE = ModelPrice(2.00, 12.00)
@@ -88,6 +93,9 @@ class Settings(BaseSettings):
 
     google_api_key: SecretStr | None = None
     tavily_api_key: SecretStr | None = None
+    # Optional. With a Groq key, chain entries prefixed "groq:" are served by
+    # Groq; without one they are skipped.
+    groq_api_key: SecretStr | None = None
 
     # When true (or when a key is missing) every LLM and search call is served
     # by the deterministic mock providers.
@@ -99,15 +107,26 @@ class Settings(BaseSettings):
     # the first model that is available and within quota answers.
     # gemini-3.8-flash sits behind 3.6-flash: in testing (Dec 2026) it returned
     # frequent 503 "high demand" errors and very slow responses.
+    # Groq models ("groq:" prefix) pool a second free tier behind Gemini. They
+    # come after Gemini where quality matters most (writing, auditing) and last
+    # for the compressor, whose prompts usually exceed Groq's free 8K-token
+    # minute. The judge starts on Groq so the benchmark is scored by a
+    # different model family from the one that wrote the reports.
     model_strong_chain: str = (
-        "gemini-3.1-pro-preview,gemini-3.6-flash,gemini-3.8-flash,gemini-3.5-flash-lite"
+        "gemini-3.1-pro-preview,gemini-3.6-flash,gemini-3.8-flash,gemini-3.5-flash-lite,"
+        "groq:openai/gpt-oss-120b,groq:qwen/qwen3.8-27b"
     )
     model_auditor_chain: str = (
-        "gemini-3.1-pro-preview,gemini-3.6-flash,gemini-3.8-flash,gemini-3.5-flash-lite"
+        "gemini-3.1-pro-preview,gemini-3.6-flash,gemini-3.8-flash,gemini-3.5-flash-lite,"
+        "groq:openai/gpt-oss-120b,groq:qwen/qwen3.8-27b"
     )
-    model_fast_chain: str = "gemini-3.6-flash,gemini-3.5-flash-lite"
-    model_cheap_chain: str = "gemini-3.5-flash-lite,gemini-3.6-flash"
-    model_judge_chain: str = "gemini-3.6-flash,gemini-3.5-flash-lite"
+    model_fast_chain: str = (
+        "gemini-3.6-flash,gemini-3.5-flash-lite,groq:openai/gpt-oss-120b,groq:openai/gpt-oss-20b"
+    )
+    model_cheap_chain: str = "gemini-3.5-flash-lite,gemini-3.6-flash,groq:openai/gpt-oss-20b"
+    model_judge_chain: str = (
+        "groq:openai/gpt-oss-120b,gemini-3.6-flash,gemini-3.5-flash-lite,groq:qwen/qwen3.8-27b"
+    )
 
     thinking_scope: ThinkingLevel = "low"
     thinking_supervisor: ThinkingLevel = "low"
@@ -121,6 +140,15 @@ class Settings(BaseSettings):
     llm_max_attempts: int = Field(default=4, ge=1)
     llm_timeout_s: float = Field(default=90.0, gt=0)
     llm_max_retry_delay_s: float = Field(default=45.0, ge=0)
+
+    # Groq (free tier, Dec 2026: ~10 requests/min, 100/day, 8K tokens/min per model).
+    groq_base_url: str = "https://api.groq.com/openai/v1"
+    groq_max_concurrency: int = Field(default=2, ge=1)
+    # Seconds between requests to one Groq model (60 / requests-per-minute).
+    groq_min_interval_s: float = Field(default=6.0, ge=0)
+    # Tokens per minute per model; a request (prompt + completion cap) must fit.
+    groq_tpm_limit: int = Field(default=8000, ge=1000)
+    groq_max_completion_tokens: int = Field(default=4096, ge=256)
 
     # Search
     tavily_cost_per_credit_usd: float = 0.008
@@ -137,7 +165,7 @@ class Settings(BaseSettings):
 
     cors_origins: str = "http://localhost:5173,http://127.0.0.1:5173,http://localhost:8080"
 
-    @field_validator("google_api_key", "tavily_api_key", mode="before")
+    @field_validator("google_api_key", "tavily_api_key", "groq_api_key", mode="before")
     @classmethod
     def _blank_key_is_missing(cls, value: object) -> object:
         # "GOOGLE_API_KEY=" copied from .env.example means "no key", not an empty key.
@@ -177,10 +205,20 @@ class Settings(BaseSettings):
             case ModelRole.JUDGE:
                 return self.thinking_judge
 
+    def has_key_for(self, model: str) -> bool:
+        """Whether this configuration can call the model's provider at all."""
+        if model.startswith("groq:"):
+            return self.groq_api_key is not None
+        return self.google_api_key is not None
+
+    def keyed_chain(self, role: ModelRole) -> tuple[str, ...]:
+        """The role's chain without models whose provider has no key."""
+        return tuple(model for model in self.chain_for(role) if self.has_key_for(model))
+
     def chain_for_role_name(self, role: str) -> str:
-        """Preferred model for a role given by name ('' if the role is unknown)."""
+        """Preferred usable model for a role given by name ('' if the role is unknown)."""
         try:
-            chain = self.chain_for(ModelRole(role))
+            chain = self.keyed_chain(ModelRole(role))
         except ValueError:
             return ""
         return chain[0] if chain else ""
@@ -188,7 +226,7 @@ class Settings(BaseSettings):
     def primary_models(self) -> dict[str, str]:
         out: dict[str, str] = {}
         for role in ModelRole:
-            chain = self.chain_for(role)
+            chain = self.keyed_chain(role) or self.chain_for(role)
             out[role.value] = chain[0] if chain else "unset"
         return out
 

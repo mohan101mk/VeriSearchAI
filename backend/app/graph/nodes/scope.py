@@ -9,7 +9,7 @@ from app.config import DEPTH_PROFILES, DepthProfile
 from app.graph.emit import emit, emit_usage
 from app.graph.utils.budget import AccountingUpdate, accounting
 from app.graph.utils.text import normalise
-from app.llm.gemini import LLMUnavailableError
+from app.llm.base import LLMUnavailableError
 from app.runtime import RunContext
 from app.schemas.domain import SubQuestion, UsageEntry
 from app.schemas.events import Notice, PhaseChange, ScopePlanned, SubQuestionView

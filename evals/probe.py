@@ -29,7 +29,7 @@ from langgraph.runtime import Runtime
 
 from app.graph.nodes.auditor import auditor_node
 from app.graph.utils.text import replace_citation, segment_markdown, strip_citations, token_coverage
-from app.llm.gemini import LLMUnavailableError
+from app.llm.base import LLMUnavailableError
 from app.runtime import RunContext
 from app.schemas.domain import EvidenceChunk, Sentence
 from app.schemas.state import initial_state

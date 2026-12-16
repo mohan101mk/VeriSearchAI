@@ -14,7 +14,8 @@ from pydantic import BaseModel, Field
 from app.config import ModelRole
 from app.graph.utils.budget import search_usage
 from app.graph.utils.text import truncate_at_sentence
-from app.llm.gemini import GeminiClient, LLMUnavailableError
+from app.llm.base import LLMUnavailableError
+from app.llm.client import LLMClient
 from app.runtime import RunContext
 from app.schemas.domain import SearchHit, UsageEntry
 
@@ -61,7 +62,7 @@ def mock_report(query: str, sources: list[Source]) -> str:
 
 
 async def run_baseline(
-    query: Query, ctx: RunContext, llm: GeminiClient | None, *, depth: str
+    query: Query, ctx: RunContext, llm: LLMClient | None, *, depth: str
 ) -> RunOutcome:
     started = time.monotonic()
     usage: list[UsageEntry] = []

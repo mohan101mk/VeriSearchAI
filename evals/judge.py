@@ -34,7 +34,8 @@ from pydantic import BaseModel, Field
 
 from app.config import ModelRole
 from app.graph.utils.text import content_tokens, segment_markdown, strip_citations, token_coverage
-from app.llm.gemini import GeminiClient, LLMUnavailableError
+from app.llm.base import LLMUnavailableError
+from app.llm.client import LLMClient
 from app.schemas.domain import Sentence
 
 from .outcome import CitationLabel, Judgement, JudgeVerdict, RunOutcome, SentenceScore, Source
@@ -205,7 +206,7 @@ def heuristic_verdict(sentence: Sentence, sources: dict[str, str]) -> SentenceVe
     )
 
 
-async def judge_run(outcome: RunOutcome, llm: GeminiClient | None) -> Judgement:
+async def judge_run(outcome: RunOutcome, llm: LLMClient | None) -> Judgement:
     sentences = segment_markdown(outcome.markdown)
     texts = {s.source_id: s.text for s in outcome.sources}
     source_figures = {sid: figures(text) for sid, text in texts.items()}

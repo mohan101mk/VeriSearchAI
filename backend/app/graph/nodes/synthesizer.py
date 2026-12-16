@@ -17,7 +17,7 @@ from app.config import DEPTH_PROFILES
 from app.graph.emit import emit, emit_usage
 from app.graph.utils.budget import AccountingUpdate, accounting, over_budget
 from app.graph.utils.text import CITATION_GROUP_RE, SOURCE_ID_RE, word_count
-from app.llm.gemini import LLMUnavailableError
+from app.llm.base import LLMUnavailableError
 from app.runtime import RunContext
 from app.schemas.domain import (
     ClaimAudit,

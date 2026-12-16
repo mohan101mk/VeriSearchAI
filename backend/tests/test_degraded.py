@@ -16,7 +16,7 @@ from app.agents.base import (
 from app.agents.mock_agents import MockAgents
 from app.config import DepthProfile
 from app.graph.nodes.auditor import auditor_node
-from app.llm.gemini import LLMUnavailableError
+from app.llm.base import LLMUnavailableError
 from app.schemas.domain import (
     AtomicClaim,
     Charged,

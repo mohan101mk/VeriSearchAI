@@ -28,7 +28,7 @@ from app.graph.nodes.scope import scope_node
 from app.graph.nodes.supervisor import route_from_supervisor, supervisor_node
 from app.graph.nodes.synthesizer import route_after_synthesis, synthesizer_node
 from app.graph.nodes.worker import researcher_worker
-from app.llm.gemini import TransientLLMError
+from app.llm.base import TransientLLMError
 from app.runtime import RunContext
 from app.schemas.state import ResearchState, WorkerState
 

@@ -16,7 +16,7 @@ from app.config import DEPTH_PROFILES
 from app.graph.emit import emit, emit_usage
 from app.graph.utils.budget import AccountingUpdate, accounting, remaining_budget
 from app.graph.utils.text import content_tokens
-from app.llm.gemini import LLMUnavailableError
+from app.llm.base import LLMUnavailableError
 from app.runtime import RunContext
 from app.schemas.domain import ClaimAudit, HaltReason, UsageEntry, Verdict, WorkerTask
 from app.schemas.events import Notice, PhaseChange, RemediationPlanned, RemediationTarget

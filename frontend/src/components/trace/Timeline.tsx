@@ -1,7 +1,7 @@
 import { AlertTriangle, Check, CircleSlash, Info, LoaderCircle, X } from 'lucide-react'
 import type { ReactNode } from 'react'
 
-import { domainOf, formatDuration, HALT_LABEL, modelLabel, PHASE_LABEL, VERDICT_LABEL } from '../../lib/format'
+import { domainOf, formatDuration, HALT_LABEL, MODEL_ID_PATTERN, modelLabel, PHASE_LABEL, VERDICT_LABEL } from '../../lib/format'
 import type {
   AuditPass,
   DraftView,
@@ -415,5 +415,5 @@ function NoticeLine({ notice }: { readonly notice: NoticeView }) {
 }
 
 function prettifyModels(message: string): string {
-  return message.replace(/gemini-[\w.-]+/g, (m) => modelLabel(m))
+  return message.replace(MODEL_ID_PATTERN, (m) => modelLabel(m))
 }

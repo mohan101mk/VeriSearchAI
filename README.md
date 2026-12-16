@@ -4,7 +4,7 @@ VeriSearch is a multi-agent research engine that checks its own citations. You a
 
 The whole run streams to a split-screen workspace. On the left is the live execution trace, with a cost meter and the evidence register filling up. On the right is the audited report, with claim marks, clickable `[S#]` citations and an evidence drawer that shows the verbatim passage beside the auditor's verdict.
 
-- **Backend:** Python 3.12, LangGraph 1.3, FastAPI with native server-sent events, Gemini through `google-genai`, Tavily search. Managed with uv.
+- **Backend:** Python 3.12, LangGraph 1.3, FastAPI with native server-sent events, Gemini through `google-genai` plus optional Groq (OpenAI-compatible) as a second free tier, Tavily search. Managed with uv.
 - **Frontend:** React 19, Vite, TypeScript (strict, `noUncheckedIndexedAccess`, zero `any`), Tailwind v4, zod-validated event stream.
 - **Works without keys.** Deterministic mock providers drive the full pipeline, and three recorded real runs replay in the browser.
 
@@ -40,15 +40,19 @@ Every conditional edge checks the budget cap. The auditor's edge also enforces t
 
 Every role has a fallback chain. The first model that is available and within quota answers. A 429 benches a model for the run; two 503s or a timeout bench it briefly. If every model in a chain is benched and the shortest wait is a short overload, the client waits it out once before giving up.
 
+Chains can mix providers. Entries starting `groq:` go to Groq and everything else to Gemini, so two free tiers pool into one: when Gemini's daily quota runs out, the run carries on with Groq instead of degrading. Groq entries are skipped when `GROQ_API_KEY` is not set.
+
 | Role | Chain (first available answers) | Why |
 |---|---|---|
-| Scope, supervisor, synthesizer | `gemini-3.1-pro-preview → 3.6-flash → 3.8-flash → 3.5-flash-lite` | Planning and long-form writing under strict citation rules. |
+| Scope, supervisor, synthesizer | `gemini-3.1-pro-preview → 3.6-flash → 3.8-flash → 3.5-flash-lite → groq:gpt-oss-120b → groq:qwen3.8-27b` | Planning and long-form writing under strict citation rules. |
 | Auditor | same strong chain | The checker has to be at least as capable as the writer. |
-| Claim extractor | `3.6-flash → 3.5-flash-lite` | Mechanical splitting. |
-| Worker compression | `3.5-flash-lite → 3.6-flash` | Runs once per worker in parallel. It only picks verbatim spans, and each one is string-checked against the page. |
-| Eval judge | `3.6-flash → 3.5-flash-lite` | Scores every claim in the benchmark. |
+| Claim extractor | `3.6-flash → 3.5-flash-lite → groq:gpt-oss-120b → groq:gpt-oss-20b` | Mechanical splitting. |
+| Worker compression | `3.5-flash-lite → 3.6-flash → groq:gpt-oss-20b` | Runs once per worker in parallel. It only picks verbatim spans, and each one is string-checked against the page. Groq is last because these prompts (up to ~10K tokens) rarely fit its free 8K-token minute. |
+| Eval judge | `groq:gpt-oss-120b → 3.6-flash → 3.5-flash-lite → groq:qwen3.8-27b` | Scores every claim in the benchmark. Groq first, so a different model family judges the reports Gemini wrote. |
 
-**Free-tier note.** A free Google AI Studio key allows 0 requests to Pro and about 20 requests per day per Flash model. A quick run makes 10–25 model calls. On a free key the strong roles therefore fall back to Flash and then Flash-Lite. Turning on billing removes the cap, and no code change is needed because Pro is already first in every chain. The cost meter always charges list prices, so the budget cap means the same thing on any key.
+Groq-specific handling (`llm/groq.py`): requests to each model are paced (6 s apart for the free 10-a-minute limit); a prompt too big for the 8K-token minute is skipped locally without spending a request; the completion cap shrinks to fit what is left of that minute; a daily limit benches the model for an hour, while a per-minute 429 waits for `retry-after`. Output uses JSON-schema mode and is validated with pydantic, falling back to JSON-object mode if a model rejects the schema.
+
+**Free-tier note.** A free Google AI Studio key allows 0 requests to Pro and about 20 requests per day per Flash model. A quick run makes 10–25 model calls. On a free key the strong roles therefore fall back to Flash and then Flash-Lite. Turning on billing removes the cap, and no code change is needed because Pro is already first in every chain. A free Groq key adds about 100 requests a day per Groq model (10 a minute, 8,000 tokens a minute; Dec 2026) behind Gemini. The cost meter always charges list prices, so the budget cap means the same thing on any key.
 
 **Graceful degradation.** A model outage never crashes a run:
 
@@ -68,7 +72,7 @@ Requirements: Python 3.12 and [uv](https://docs.astral.sh/uv/), plus Node 22 or 
 cp .env.example .env
 ```
 
-Add `GOOGLE_API_KEY` and `TAVILY_API_KEY` to `.env`. Leave them blank to run everything on the mock providers.
+Add `GOOGLE_API_KEY` and `TAVILY_API_KEY` to `.env`, and optionally `GROQ_API_KEY` (free at console.groq.com) for more daily runs. Leave the Google and Tavily keys blank to run everything on the mock providers.
 
 **Backend** (http://localhost:8000):
 
@@ -224,7 +228,9 @@ backend/
     graph/builder.py     StateGraph wiring, Send() fan-out, RetryPolicy
     graph/nodes/         scope, supervisor, worker, registry, synthesizer, auditor, finalize
     agents/              prompts, Gemini agents, deterministic mock agents
-    llm/gemini.py        structured calls, fallback chains, quota and overload breaker
+    llm/client.py        fallback chains across providers, last-resort wait
+    llm/gemini.py        Gemini attempts: quota and overload breaker, exact metering
+    llm/groq.py          Groq attempts: pacing, token-minute fit, JSON-schema output
     tools/search.py      Tavily client, URL dedup, mock search
   scripts/               replay recording and manifest
   tests/
@@ -241,6 +247,6 @@ docs/build-log.html      decisions made during the build, and why
 
 ## Limitations
 
-- On a free Gemini key, live runs are rate-limited to a handful per day, and the strong roles run on Flash or Flash-Lite. Recorded runs and the benchmark list the models that actually answered.
+- On a free Gemini key, live runs are rate-limited to a handful per day, and the strong roles run on Flash or Flash-Lite. A free Groq key raises that, but Groq's open models are weaker writers and auditors than Gemini, so a run that reaches them may audit less sharply. Recorded runs and the benchmark list the models that actually answered.
 - The auditor checks claims against the passages the workers kept, not the whole web. A claim can be faithful to a source that is itself wrong.
-- The judge and the pipeline share a model family. The judge's prompt and inputs are independent, but self-preference bias can't be ruled out without a judge from another provider.
+- Without a Groq key, the judge and the pipeline share a model family. The judge's prompt and inputs are independent, but self-preference bias can't be ruled out. With a Groq key the judge starts on gpt-oss-120b, a different family; the published smoke numbers predate this and used a Gemini judge.
