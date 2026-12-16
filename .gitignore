@@ -26,3 +26,6 @@ evals/results/runs/
 
 # offline benchmark dry runs
 evals/results/mock/
+
+# duplicate root copy of docs/build-log.html
+VeriSearch build log.html
