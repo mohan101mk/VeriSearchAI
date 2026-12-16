@@ -102,7 +102,7 @@ section{margin:0 0 64px}
 {
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-const status={title:"All 8 steps built; design review passed (ship); DESIGN.md and final checks",note:"Updated 15 Dec 2026, 13:40. Backend 42 tests, frontend 59 tests, strict type-checks, lint and production build all pass. Docker image build not yet run (Docker Desktop is waiting for an administrator approval)."};
+const status={title:"All 8 steps done; Docker images built and verified",note:"Updated 15 Dec 2026, 15:50. Backend 42 tests, frontend 59 tests, strict type-checks, lint and production build all pass. docker compose up --build runs both containers; health, the /api proxy, the event stream and a recorded run checked through nginx."};
 
 const steps=[
  ["Install uv, git init, scaffold repo", "done"],
@@ -112,7 +112,7 @@ const steps=[
  ["Frontend: types, stream client, three recorded runs", "done"],
  ["Frontend: split-screen workspace UI + design review", "done"],
  ["Evals harness + live smoke run (5 queries × 3 configs)", "done"],
- ["Docker, README, end-to-end browser check", "now"]
+ ["Docker, README, end-to-end browser check", "done"]
 ];
 
 const models=[
@@ -134,6 +134,7 @@ const decisions=[
  {tag: "Design", t: "Phone: citations never start a line, controls fold away", w: "On a 390px screen, tags were splitting from their sentence, 'GLP-1' broke at the hyphen, and the query controls pushed the report to 44% down the screen. Citation groups are now bound to the word before them, their full stop and the audit badge; codes don't break; and once a run is loaded the controls fold behind one 'New question' button.", a: ""},
  {tag: "UX", t: "Shareable links to a recorded run", w: "?replay=<slug>&view=report&source=S14 opens a recorded run finished, with that source's drawer open; the address bar tracks the run you're watching.", a: ""},
  {tag: "Config", t: "Blank keys count as missing", w: "Copying .env.example left GOOGLE_API_KEY= blank, which was read as an empty key, so mock mode didn't switch on and the first call failed. Blank or whitespace keys are now treated as absent; a test checks .env.example covers every setting.", a: ""},
+ {tag: "Ops", t: "Docker: install uv from PyPI, no ghcr.io or syntax image", w: "The API image copied uv from ghcr.io, which took 19 s per connection here, and both Dockerfiles named the docker/dockerfile:1 syntax image. Now uv comes from PyPI (which the build needs anyway for dependencies) and the syntax line is gone, since Docker's built-in frontend supports the cache mounts used. Fewer registries means fewer ways for a first build to fail on a slow network."},
  {tag: "Ops", t: "Docker: two images behind nginx, SSE unbuffered", w: "The API image uses uv sync --frozen as a non-root user with a health check; the web image is a Vite build served by nginx, which proxies /api with proxy_buffering off and a 1-hour read timeout so the event stream isn't held back.", a: "Not yet built locally: Docker Desktop is waiting for an administrator-password prompt, which is yours to approve."},
  {tag:"Resilience",t:"A model outage degrades a run; it never crashes it",w:"Two demo recordings crashed when the free-tier Gemini key hit its daily cap of 20 requests per model and flash-lite returned 503s. Now every node has a fallback, and each one emits a visible notice. Scope researches the question as a single sub-question. Remediation searches the claim's key terms. Synthesis files the verbatim evidence digest. Revision keeps the audited draft. The auditor marks the claims it couldn't check as 'not checked' and finalizes with the halt reason 'models_unavailable'.",a:"Considered: retrying until quota returns (the run would hang for hours); failing the run (loses the evidence the run already paid for)."},
  {tag:"Resilience",t:"Wait out a short overload on the last model before giving up",w:"If every model in a chain is benched but one is only on a 60 s overload cooldown (not a daily quota), the client waits up to 75 s for it and tries once more. A 503 spike usually passes in seconds, so that beats degrading the report.",a:"Considered: no wait (a single 503 spike degraded a whole report); waiting on daily-quota models (pointless)."},
@@ -149,6 +150,7 @@ const decisions=[
 ];
 
 const logs=[
+ ["15 Dec · 15:50", "Docker verified: both images built, the API is healthy, and through nginx on :8080 the page, bundle, /api/config and /health answer, the event stream delivers run_started and phase_change the moment the run starts (so it is not buffered), and the GLP-1 recorded run replays. Getting there: Docker Desktop could not reach Docker Hub on this network (first DNS failures, then TLS timeouts at ~9 s per handshake), so at your request I set Docker's registry mirror to mirror.gcr.io (2 s) and restarted Docker Desktop; the first build then took one retry after a brief DNS drop."],
  ["15 Dec · 13:55", "Reviewer verdict on the fix round: ship. All 8 fixes resolved, no regressions. Its two notes: the direction was never confirmed by you (the decision page wasn't served on this unattended run), and no recorded run happens to contain a conflicting claim, so that mark is unseen in captures."],
  ["15 Dec · 13:40", "Finish-review fixes verified in the browser at 1440×900 and 390×844: the pane follows the ledger as S1–S9 are stamped in, scrolling up pauses it, and the drawer leads with S14. Sent to the reviewer for its verdict."],
  ["15 Dec · 13:20", "Smoke benchmark final (5 queries × 3 configs, all on flash-lite): faithfulness 96% baseline, 89% pipeline without auditor, 100% audited; citation support 95 / 89 / 98%; 19 of 19 planted errors caught, 6% false alarms; p50 7 s / 17 s / 102 s; $0.011 / $0.036 / $0.071 per run."],
@@ -168,7 +170,7 @@ const logs=[
 const issues=[
  "The Gemini key is free tier: Pro has a limit of 0, and 3.6-flash and 3.8-flash allow 20 requests a day each. The last two recordings and the whole smoke benchmark ran on gemini-3.5-flash-lite. Enabling billing restores the configured model chains with no code change.",
  "The benchmark judge is the same model family as the writer, so the smoke numbers are a plumbing check, not a result. The full 20-query run (one command, resumable) is left for you, ideally with billing on.",
- "The Docker images have not been built locally: starting Docker Desktop asked for an administrator password, which I left for you. docker compose config validates; run docker compose up --build to check."
+ "Docker Desktop on this machine now pulls through the mirror.gcr.io registry mirror (set in ~/.docker/daemon.json at your request). Remove that line to go back to pulling from Docker Hub directly."
 ];
 
 document.getElementById('status').innerHTML=`<b>${esc(status.title)}</b><small>${esc(status.note)}</small>`;

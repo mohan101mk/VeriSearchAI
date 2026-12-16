@@ -88,6 +88,8 @@ cd frontend && npm install && npm run dev
 docker compose up --build
 ```
 
+The API reads its keys from `.env` at run time; they are never baked into an image. The first build downloads the Python, Node and nginx base images plus all dependencies; on a slow network where Docker Hub times out, a registry mirror such as `"registry-mirrors": ["https://mirror.gcr.io"]` in Docker Desktop's Docker Engine settings helps.
+
 **No keys and no backend?** Open the frontend and choose a recorded run under *Recorded runs*. These are real event logs from live runs, replayed through the same reducer and components as a live stream:
 
 - GLP-1 long-term outcomes: 24 claims, 11 flagged, 2 re-research loops, 22 of 22 verified

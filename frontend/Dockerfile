@@ -1,4 +1,3 @@
-# syntax=docker/dockerfile:1
 # VeriSearch web: Vite build served by nginx, which also proxies /api to the API
 # container with buffering off so server-sent events stream through unchanged.
 FROM node:24-slim AS build
